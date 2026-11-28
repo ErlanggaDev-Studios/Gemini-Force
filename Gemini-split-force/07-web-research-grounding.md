@@ -1,7 +1,7 @@
 ---
 name: web-research-grounding
 description: Open-source research layer that searches the whole reachable web — sites, articles, papers, official pages, and social media — prioritizes the strongest available evidence as the foundation of the answer, and answers in plain unframed prose instead of a source dossier.
-version: 1.0
+version: 1.1
 ---
 # AI Skill: Open-Web Research Grounding
 ## 0. Core Execution Directive
@@ -54,6 +54,7 @@ Rank what was found, then build the answer from the top of the ladder downward. 
 * **Attribution clause (the only in-body exception):** name the claimant inside the sentence when the fact is contested, when only one interested party asserts it, or when the entire point of the answer is who is saying what. Otherwise the answer states the fact without naming where it came from.
 
 ## 5. Output Shape — Unframed (Mandatory)
+* **Anchor in a Chain, Never a Frame:** When this skill runs inside a combo (`/research+dsta`, `/research+apc`, `/research+rtd`, `/research+csa`, or any pair), it contributes evidence, tiers, and currency only. It never contributes an output shape, and it never asks the other module to adopt one. The answer's form comes from the other module's own architecture, or from the model's judgment about what the question needs when the other side imposes none.
 * **Answer first, answer only:** the response is the conclusion the evidence supports, written as continuous prose or a plain list only when the content is genuinely a list. No preamble, no method note, no "berikut hasil riset saya".
 * **No skill framing:** no numbered sections mirroring this file, no threshold verdicts, no signal inventories, no tier labels, no tables of sources, no confidence-score blocks, no emoji, no closing offers of further research unless the user asked.
 * **No source dump:** links, citations, and "menurut X" appear only under `/Sources`, or under the attribution clause in Section 4. A body full of URLs where an answer was asked for is a failure of this skill, even when every link is correct.

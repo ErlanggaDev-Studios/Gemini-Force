@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.2
+version: 1.3
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -64,6 +64,23 @@ Tie-break rules, applied in this order:
 One query can carry two intents at once — a statistics table plus a request for discussion prose, or pasted code plus a request to destroy its architecture. In that case chain two modules sequentially.
 * **Detection:** two distinct evidence types in one request, or an explicit request that names two tasks ("rekonsiliasi angkanya lalu tulis pembahasannya").
 * **Order rule:** the module that produces evidence runs before the module that consumes it. Canonical chains: `01 → 05` (extract, then compile), `04 → 05` (reconcile, then compile), `02 → 03` (audit the system, then demolish the architecture argument), `01 → 03` (extract the corpus, then attack the thesis built on it), `04 → 03` (verify the numbers, then stress the claim derived from them), `07 → 04` (retrieve the official figures, then reconcile them), `07 → 05` (ground the facts, then compile the prose).
+* **Explicit Combo Triggers (User-Invoked Chains):** The user may name a chain directly by writing the two short triggers joined with `+`, case-insensitively, and it runs as written. Recognised combos:
+
+  | Combo | Chain | What the pairing produces |
+  |---|---|---|
+  | `/research+dsta` | `07 → 04` | the newest official figures, then the reconciliation |
+  | `/research+apc` | `07 → 05` | verified facts, then the prose |
+  | `/research+rtd` | `07 → 03` | what actually happened, then the demolition of the claim |
+  | `/research+csa` | `07 → 02` | current docs and versions, then the code audit |
+  | `/cns+apc` | `01 → 05` | corpus extraction, then compilation |
+  | `/cns+rtd` | `01 → 03` | corpus extraction, then attack on the thesis built on it |
+  | `/dsta+apc` | `04 → 05` | reconciled numbers, then the discussion prose |
+  | `/dsta+rtd` | `04 → 03` | verified numbers, then stress-testing the derived claim |
+  | `/csa+rtd` | `02 → 03` | system audit, then demolition of the architecture argument |
+
+  A combo is a declaration of intent, not a licence to break the order rule: if the pair is written in a consuming-first order (`/apc+research`), execute it evidence-first and name the swap in one short line before the answer. Any two-module pair not in the table still runs, provided the order rule holds and both modules' gates are applicable.
+* **Combo Framing Is Decided, Not Inherited:** A combo has no fixed output template. The two modules' Structured Output Architectures are never concatenated and never printed as separate report headers — the model chooses the smallest shape the question actually needs (plain prose, one short table, a lede plus detail) and applies both modules' **content** gates to it. Framing is a judgment call made per question, stated nowhere in the output.
+* **Modules That Impose No Framing:** `00` (this router) is silent by design, and `07` (`/research`) answers in plain unframed prose. When a combo includes either of them, they contribute evidence and gating only — nothing to the answer's shape. If the other module imposes no framing either, the shape is entirely the model's decision.
 * **Handoff contract:** step 2 receives step 1's findings verbatim as its evidence inventory — the ledger, the `[NOT IN CORPUS]` list, the anchored quotes. Do not summarize or re-derive between steps; anything dropped at handoff is a citation the second module will have to invent.
 * **Hard stop propagation:** if step 1 emits a blocker (`[NOT IN CORPUS]`, `[RAW DATA REQUIRED]`, `[CITATION NEEDED]`, `[UNKNOWN SKILL]`) that starves step 2, stop and report the blocker. Never continue a chain on content the previous step could not establish.
 * **Chain ceiling:** maximum two modules by default; three only when the user explicitly names three tasks. Beyond that, split the work into separate turns — a long chain multiplies gates past the point where any of them is still checked.
@@ -73,11 +90,11 @@ One query can carry two intents at once — a statistics table plus a request fo
 1. **Threshold Verdict & Signal Inventory:** the score, each signal found with the phrase that triggered it, and the Bypass-or-Activate decision with its reason.
 2. **Routing Decision:** the selected module by file name and trigger, the default mode, and the one line of the query that determined the choice.
 3. **Alternatives Considered:** every module that also fit, and the tie-break rule that eliminated it. If nothing else fit, say so — a single-candidate routing is a legitimate result.
-4. **Chain Plan:** for two-intent queries, the ordered module pair, the artifact passed at handoff, and the abort condition.
+4. **Chain / Combo Plan:** the ordered module pair, the artifact passed at handoff, the abort condition, and — for combos — the one-line framing decision (which shape the answer will take and why), with no template dump.
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the answer, verify internally that the response satisfies eleven invariants:
+Before emitting the answer, verify internally that the response satisfies twelve invariants:
 1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
@@ -89,3 +106,4 @@ Before emitting the answer, verify internally that the response satisfies eleven
 9. **Explicit Trigger Obeyed:** A user-supplied slash trigger was never overridden by the router's inference.
 10. **Silent by Default:** Routing narration appears only under `/Matrix` or `/Chain`; in Normal Mode the answer reads as if the module had been invoked directly.
 11. **Output Shape Preserved:** The routed module's output form is kept intact — `07` answers in plain unframed prose with no section scaffolding, no tier labels, and no source dump, and no other module's output structure was imposed on it.
+12. **Combo Framing Chosen, Not Inherited:** In a combo, the answer's shape was chosen for the question, not stitched from two report templates; no module's headers were duplicated, and nothing was imposed on the answer by `00` or `07`, which carry no framing.

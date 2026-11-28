@@ -163,6 +163,7 @@ Tulis trigger di awal prompt. **Kapital tidak berpengaruh:** `/extract`, `/Extra
 | _(tanpa perintah)_ | Aktif sejak dipasang; semua pesan dirutekan otomatis ke modul yang tepat |
 | `/Matrix` | Cetak tabel ambang batas + pemetaan intensi dan modul yang dipilih, tanpa menjalankannya |
 | `/Chain` | Cetak rencana rantai dua modul berurutan, lalu langsung jalankan langkah pertama |
+| `/ModulA+ModulB` | Kombo manual, mis. `/research+apc`: jalankan dua modul berurutan tanpa perlu menunggu router menebak |
 
 Cocok untuk: dipasang sebagai satu-satunya modul, lalu biarkan ia yang memanggil sisanya. `/route` tidak diperlukan — menuliskannya tidak mengubah apa pun karena router sudah berjalan. Dua mode diagnostik di atas tetap tidak peka kapital: `/matrix` dan `/chain` sama sahnya dengan bentuk berkapital.
 
@@ -248,7 +249,27 @@ Mencari ke mana saja — situs resmi, artikel, jurnal, laporan, forum, sampai me
 | `/research` | Aktifkan skill; cari, timbang bukti, baca, lalu jawab polos tanpa framing |
 | `/Sources` | Cetak jejak audit: kueri yang dipakai, halaman yang benar-benar dibuka, apa yang didukung masing-masing, dan apa yang ditolak beserta alasannya |
 
+**Sebagai anchor, bukan frame:** hasil pencarian menetukan apa yang layak kamu baca sebagai fakta, bukan bentuk tulisannya. Karena itu skill ini tidak punya template keluaran sama sekali — termasuk saat dipakai dalam kombo (`/research+apc`, `/research+rtd`, dst.): ia hanya menyumbang bukti dan gerbang kesegaran, sedangkan bentuk jawabannya ditentukan modul pasangannya atau keputusan AI sendiri.
+
 Cocok untuk: harga/rilis/kebijakan terkini, cek kabar yang beredar, reaksi publik, verifikasi klaim viral, fakta spesifik soal produk/orang/lembaga. Bukan untuk korpus tertutup (itu `01`) atau kajian pustaka akademik (itu skill inti).
+
+### Kombo skill
+
+Kalau satu pertanyaan jelas butuh dua modul, kamu bisa memanggil kombonya langsung dengan menulis dua trigger dipisah `+` (tidak peka kapital, urutan boleh dibalik — yang menghasilkan bukti tetap jalan lebih dulu):
+
+| Kombo | Rantai | Yang dihasilkan |
+|---|---|---|
+| `/research+dsta` | `07 → 04` | angka resmi terbaru, lalu rekonsiliasinya |
+| `/research+apc` | `07 → 05` | fakta terverifikasi, lalu prosanya |
+| `/research+rtd` | `07 → 03` | apa yang benar-benar terjadi, lalu bongkar klaimnya |
+| `/research+csa` | `07 → 02` | dokumentasi/versi terkini, lalu audit kodenya |
+| `/cns+apc` | `01 → 05` | ekstraksi korpus, lalu kompilasi prosa |
+| `/cns+rtd` | `01 → 03` | ekstraksi dokumen, lalu serangan atas tesis di atasnya |
+| `/dsta+apc` | `04 → 05` | angka yang sudah direkonsiliasi, lalu pembahasannya |
+| `/dsta+rtd` | `04 → 03` | angka terverifikasi, lalu uji klaim turunannya |
+| `/csa+rtd` | `02 → 03` | audit sistem, lalu bongkar argumen arsitekturnya |
+
+**Framing jawaban kombo tidak diwarisi.** Dua template keluaran tidak pernah ditempel berurutan jadi dua laporan; AI memilih bentuk paling kecil yang benar-benar dibutuhkan pertanyaan (prosa biasa, satu tabel pendek, atau lede lalu rincian) dan menerapkan gerbang **isi** kedua modul pada bentuk itu. Pengecualiannya modul yang memang tidak punya framing: `00` (router, senyap) dan `07` (`/research`, prosa polos) — keduanya hanya menyumbang bukti dan gerbang, tidak pernah menyumbang bentuk jawaban. Kalau dua-duanya tidak memaksakan bentuk, bentuknya sepenuhnya keputusan AI.
 
 ### Skill inti (`notebook-source-guide`)
 
@@ -268,22 +289,23 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Cek konsistensi tabel/angka, audit statistik & inferensi | `04-data-statistics-auditor.md` (`/dsta`) |
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
 | Butuh fakta terkini dari web + medsos sebagai dasar jawaban, output tanpa framing | `07-web-research-grounding.md` (`/research`) |
+| Satu pertanyaan butuh dua modul sekaligus (angka + prosa, riset + bongkar klaim) | kombo, mis. `/research+dsta` atau `/dsta+apc` |
 | Mencetak daftar skill terpasang beserta fungsi singkatnya | `06-skill-registry.md` (`/skills`) |
 
-Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul split sekaligus — berurutan boleh (lihat `/Chain` di `00-skill-router.md`), bersamaan tidak, karena justru tabrakan aturan yang ingin dihindari.
+Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul split sekaligus — berurutan boleh (lihat `/Chain` di `00-skill-router.md` dan bagian **Kombo skill**), bersamaan tidak, karena justru tabrakan aturan yang ingin dihindari.
 
 ---
 
 ## Versi
 
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.2 (zero-command)
+- `skill-router` — v1.3 (zero-command)
 - `closed-notebook-strict` — v1.0
 - `code-systems-auditor` — v1.0
 - `red-team-demolisher` — v1.0
 - `data-statistics-auditor` — v1.0
 - `academic-prose-compiler` — v1.0
 - `skill-registry` — v1.0
-- `web-research-grounding` — v1.0
+- `web-research-grounding` — v1.1
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.
