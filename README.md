@@ -156,7 +156,7 @@ Tulis trigger di awal prompt. **Kapital tidak berpengaruh:** `/extract`, `/Extra
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
-**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`).
+**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`). Pertanyaan yang menyentuh fakta bergerak cepat — berita, harga, versi/patch, jadwal, pejabat, reaksi publik — dihitung sebagai beban tinggi, jadi tidak lagi lolos sebagai Bypass dan `07` ikut terpanggil otomatis.
 
 | Perintah | Fungsi |
 |---|---|
@@ -269,6 +269,8 @@ Kalau satu pertanyaan jelas butuh dua modul, kamu bisa memanggil kombonya langsu
 | `/dsta+rtd` | `04 → 03` | angka terverifikasi, lalu uji klaim turunannya |
 | `/csa+rtd` | `02 → 03` | audit sistem, lalu bongkar argumen arsitekturnya |
 
+**Satu pasangan yang dilarang:** `01` + `07`, dalam urutan apa pun. Korpus tertutup tidak boleh disambung dengan riset web terbuka — kalau dokumen yang dikunci memang perlu dibandingkan dengan dunia luar, jalankan `01` sendirian dengan `/External-Compare` dan sebutkan bahwa segelnya dibuka atas instruksimu; kalau yang dibutuhkan bukti terbuka, jalankan `07` sendirian. Kalau `07` aktif bersama skill inti, badan jawaban mengikuti aturan `07` (tanpa sitasi inline), dan standar atribusi skill inti dipenuhi lewat `/Sources` — bukan dua aturan yang bertengkar di satu jawaban.
+
 **Framing jawaban kombo tidak diwarisi.** Dua template keluaran tidak pernah ditempel berurutan jadi dua laporan; AI memilih bentuk paling kecil yang benar-benar dibutuhkan pertanyaan (prosa biasa, satu tabel pendek, atau lede lalu rincian) dan menerapkan gerbang **isi** kedua modul pada bentuk itu. Pengecualiannya modul yang memang tidak punya framing: `00` (router, senyap) dan `07` (`/research`, prosa polos) — keduanya hanya menyumbang bukti dan gerbang, tidak pernah menyumbang bentuk jawaban. Kalau dua-duanya tidak memaksakan bentuk, bentuknya sepenuhnya keputusan AI.
 
 ### Skill inti (`notebook-source-guide`)
@@ -299,13 +301,13 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 ## Versi
 
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.3 (zero-command)
+- `skill-router` — v1.4 (zero-command)
 - `closed-notebook-strict` — v1.0
 - `code-systems-auditor` — v1.0
 - `red-team-demolisher` — v1.0
 - `data-statistics-auditor` — v1.0
 - `academic-prose-compiler` — v1.0
 - `skill-registry` — v1.0
-- `web-research-grounding` — v1.1
+- `web-research-grounding` — v1.2
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.

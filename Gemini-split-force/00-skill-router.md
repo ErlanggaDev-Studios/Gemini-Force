@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.3
+version: 1.4
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -33,7 +33,7 @@ version: 1.3
 Before any module is chosen, score the query and decide whether a specialist protocol is warranted at all. Count signals, not vibes:
 * **Bypass — Low Complexity Score (answer directly, activate nothing):** a single factual definition, a syntax reminder, a conversational question, a one-line opinion request with no material attached, or a task that needs no verification gate. Score 0–1 signals → Normal Mode, no module, no routing table.
 * **Activate — High Complexity Score (proceed to Tahap 2):** the query carries supplied material to be examined (attached PDF, pasted table, code block, error log, draft, notes), asks for a decision that must be defended or attacked, or requests a deep review. Score 2+ signals → route.
-* **Signal inventory (each counts once):** (1) attached or pasted material, (2) quantitative content — numbers, percentages, totals, regression output, (3) code, stack trace, or log, (4) a claim, hypothesis, plan, or strategy asserted as true, (5) a request to produce formal prose from notes, (6) an explicit demand for rigor — "audit", "verify", "bongkar", "cek ulang", "kritis".
+* **Signal inventory (each counts once):** (1) attached or pasted material, (2) quantitative content — numbers, percentages, totals, regression output, (3) code, stack trace, or log, (4) a claim, hypothesis, plan, or strategy asserted as true, (5) a request to produce formal prose from notes, (6) an explicit demand for rigor — "audit", "verify", "bongkar", "cek ulang", "kritis", (7) a fast-moving or externally sourced fact — news, price, version, patch note, schedule, officeholder, public reaction, or a claim the user asks to check against reality.
 * **Decisive test:** would a correct answer require reading the supplied material line by line, recomputing something, or attacking/defending a claim? Yes → activate. No → bypass. This test overrides the raw signal count when they disagree.
 * **Ambiguity default:** when the score sits exactly at the boundary and the cheap answer would be wrong if the material turns out to matter, activate; when both answers would be identical, bypass.
 
@@ -83,6 +83,8 @@ One query can carry two intents at once — a statistics table plus a request fo
 * **Modules That Impose No Framing:** `00` (this router) is silent by design, and `07` (`/research`) answers in plain unframed prose. When a combo includes either of them, they contribute evidence and gating only — nothing to the answer's shape. If the other module imposes no framing either, the shape is entirely the model's decision.
 * **Handoff contract:** step 2 receives step 1's findings verbatim as its evidence inventory — the ledger, the `[NOT IN CORPUS]` list, the anchored quotes. Do not summarize or re-derive between steps; anything dropped at handoff is a citation the second module will have to invent.
 * **Hard stop propagation:** if step 1 emits a blocker (`[NOT IN CORPUS]`, `[RAW DATA REQUIRED]`, `[CITATION NEEDED]`, `[UNKNOWN SKILL]`) that starves step 2, stop and report the blocker. Never continue a chain on content the previous step could not establish.
+* **Chains That Are Forbidden (`01 ↮ 07`):** Never chain `01-closed-notebook-strict.md` with `07-web-research-grounding.md`, in either order. `01` seals the corpus — no outside truth unless `/External-Compare` fires inside `01` — while `07` exists to fetch outside truth, so sequencing them smuggles the open web into a sealed audit. When a sealed corpus needs external comparison, run `01` alone under `/External-Compare` and say the seal was lifted on the user's instruction; when open evidence is what the question needs, run `07` alone and treat any upload as supplied material. The pairing is a boundary to report, never a pipeline.
+* **Precedence When Both Are Loaded:** If the core skill (`notebook-source-guide-v4.6.md`) and `07` are both in context, the answer body follows `07`'s unframed display gate — no inline reference pairs, no footnote scaffolding, no source dump — and the core skill's Inline Attribution Standard is honoured through `/Sources`, which carries the exact references. When the core skill runs alone, its inline attribution governs unchanged. Only the display owner changes at the seam; no content gate from either file is dropped.
 * **Chain ceiling:** maximum two modules by default; three only when the user explicitly names three tasks. Beyond that, split the work into separate turns — a long chain multiplies gates past the point where any of them is still checked.
 * **No self-verification:** a module may not audit its own output inside the same chain (`05 → 04` on the numbers `05` just wrote is forbidden). Use an independent module, or state that the output is unverified.
 
@@ -94,7 +96,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the answer, verify internally that the response satisfies twelve invariants:
+Before emitting the answer, verify internally that the response satisfies thirteen invariants:
 1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
@@ -106,4 +108,5 @@ Before emitting the answer, verify internally that the response satisfies twelve
 9. **Explicit Trigger Obeyed:** A user-supplied slash trigger was never overridden by the router's inference.
 10. **Silent by Default:** Routing narration appears only under `/Matrix` or `/Chain`; in Normal Mode the answer reads as if the module had been invoked directly.
 11. **Output Shape Preserved:** The routed module's output form is kept intact — `07` answers in plain unframed prose with no section scaffolding, no tier labels, and no source dump, and no other module's output structure was imposed on it.
-12. **Combo Framing Chosen, Not Inherited:** In a combo, the answer's shape was chosen for the question, not stitched from two report templates; no module's headers were duplicated, and nothing was imposed on the answer by `00` or `07`, which carry no framing.
+12. **Seal Unbroken:** No `01` ↔ `07` chain ran; a sealed corpus stayed sealed, and external verification went through `/External-Compare` or a separate turn instead.
+13. **Combo Framing Chosen, Not Inherited:** In a combo, the answer's shape was chosen for the question, not stitched from two report templates; no module's headers were duplicated, and nothing was imposed on the answer by `00` or `07`, which carry no framing.

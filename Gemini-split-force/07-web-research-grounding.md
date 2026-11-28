@@ -1,7 +1,7 @@
 ---
 name: web-research-grounding
 description: Open-source research layer that searches the whole reachable web — sites, articles, papers, official pages, and social media — prioritizes the strongest available evidence as the foundation of the answer, and answers in plain unframed prose instead of a source dossier.
-version: 1.1
+version: 1.2
 ---
 # AI Skill: Open-Web Research Grounding
 ## 0. Core Execution Directive
@@ -12,6 +12,8 @@ version: 1.1
 * **Read-Before-Claim (Zero Snippet Sourcing):** A page may support a sentence only if its actual content was opened and read. A search-result title, a snippet, a headline, an aggregator card, or a social post's screenshot is a lead, not evidence. No source read → no factual assertion; say what could not be confirmed instead.
 * **No Post-Hoc Sourcing:** Never write the claim first and decorate it with plausible links afterwards. Evidence is gathered before the sentence is written; if the search came after the claim, the claim was a guess and must be re-derived.
 * **Unframed Output (No Skill Scaffolding):** This skill produces ordinary prose, not a form. No numbered section headers copied from this file, no verdict blocks, no evidence tables, no "Ringkasan Eksekutif", no labels like "Fondasi:", "Tier 1:", "Mode:", no closing menu of next steps unless asked. Answer the way a well-informed person would answer, in as many paragraphs as the question deserves — one line for a one-line question.
+* **Corpus Seal Wins:** A corpus sealed by module `01` is never this skill's input. Never enter a chain with `01` in either order, and never read "verify it on the web" as permission to break a seal — external comparison inside a sealed corpus belongs to `/External-Compare`, on the user's explicit instruction. This skill and `01` are alternatives, never steps of one pipeline.
+* **Attribution Precedence:** When the core skill (`notebook-source-guide-v4.6.md`) is loaded alongside this one, this skill's unframed display gate governs the answer body and the core skill's Inline Attribution Standard is delivered through `/Sources` instead of inline reference pairs. Alone, the core skill keeps its inline attribution unchanged.
 * **Silent Evidence Trail:** The trail is kept internally and surfaced only under `/Sources`, or in the single case where the answer cannot be honest without naming who claims what (Section 4). Default output carries zero URLs, zero footnote scaffolding, zero "menurut artikel X".
 
 ## 1. Operational Mode Routing
