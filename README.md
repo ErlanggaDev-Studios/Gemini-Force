@@ -192,7 +192,7 @@ Kalau platform AI-mu belum mendukung perintah `install`, cukup:
 
 ## Cara memanggil
 
-Tulis trigger di awal prompt. **Kapital tidak berpengaruh:** `/extract`, `/Extract`, dan `/EXTRACT` memicu hal yang sama, begitu juga `/c-audit` dan `/C-audit`. Bentuk berkapital di tabel bawah adalah nama tampilan kanonisnya, bukan syarat penulisan.
+Tulis trigger di awal prompt. **Bahasa jawaban tidak ditentukan trigger:** semua file modul berbahasa Inggris, tapi jawaban dan penjelasannya keluar dalam bahasa yang sedang kamu pakai di chat — termasuk notis fallacy pada kombo — dan ikut berganti kalau kamu berganti bahasa. **Kapital tidak berpengaruh:** `/extract`, `/Extract`, dan `/EXTRACT` memicu hal yang sama, begitu juga `/c-audit` dan `/C-audit`. Bentuk berkapital di tabel bawah adalah nama tampilan kanonisnya, bukan syarat penulisan.
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
@@ -429,10 +429,10 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 - `academic-prose-compiler` — v1.0
 - `skill-registry` — v1.1
 - `web-research-grounding` — v1.2
-- `plan-builder` — v1.0
-- `concept-tutor` — v1.0
-- `option-comparator` — v1.0
-- `note-distiller` — v1.0
-- `budget-planner` — v1.0
+- `plan-builder` — v1.1
+- `concept-tutor` — v1.1
+- `option-comparator` — v1.1
+- `note-distiller` — v1.1
+- `budget-planner` — v1.1
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.
