@@ -196,7 +196,7 @@ Tulis trigger di awal prompt. **Kapital tidak berpengaruh:** `/extract`, `/Extra
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
-**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`). Pertanyaan yang menyentuh fakta bergerak cepat — berita, harga, versi/patch, jadwal, pejabat, reaksi publik — dihitung sebagai beban tinggi, jadi tidak lagi lolos sebagai Bypass dan `07` ikut terpanggil otomatis.
+**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`). Pertanyaan yang menyentuh fakta bergerak cepat — berita, harga, versi/patch, jadwal, pejabat, reaksi publik — dihitung sebagai beban tinggi, jadi tidak lagi lolos sebagai Bypass dan `07` ikut terpanggil otomatis. Bahasa keluaran mengikuti bahasamu, bukan bahasa trigger atau bahasa file: semua modul ditulis dalam bahasa Inggris, tapi penjelasan, jawaban, dan notis fallacy keluar dalam bahasa yang sedang kamu pakai di chat — dan ikut berganti kalau kamu berganti bahasa.
 
 | Perintah | Fungsi |
 |---|---|
@@ -278,7 +278,7 @@ Indeks skill yang terpasang. Mencetak satu baris per skill dalam bentuk `/trigge
 | `/Map` | Tabel penuh: trigger, full form, file sumber, versi, dan mode tiap skill |
 | `/Verify` | Audit saja: skill mana yang termuat, trigger bentrok, dan versi yang tidak sinkron |
 
-Cocok untuk: membuka sesi baru, memastikan modul mana yang sudah aktif, dan mendeteksi trigger yang saling menimpa sebelum dipakai. Pemanggilannya juga tidak peka kapital: `/skills`, `/Skills`, `/map`, dan `/verify` semuanya sah.
+Cocok untuk: membuka sesi baru, memastikan modul mana yang sudah aktif, dan mendeteksi trigger yang saling menimpa sebelum dipakai. Pemanggilannya juga tidak peka kapital: `/skills`, `/Skills`, `/map`, dan `/verify` semuanya sah. Penjelasan fungsi tiap skill dicetak dalam bahasamu, sementara trigger, nama file, dan tag seperti `[TRIGGER COLLISION]` tetap apa adanya karena itu identifier.
 
 ### 07 — Web Research Grounding (`/research`)
 
@@ -421,13 +421,13 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 ## Versi
 
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.5 (zero-command)
+- `skill-router` — v1.6 (zero-command)
 - `closed-notebook-strict` — v1.0
 - `code-systems-auditor` — v1.0
 - `red-team-demolisher` — v1.0
 - `data-statistics-auditor` — v1.0
 - `academic-prose-compiler` — v1.0
-- `skill-registry` — v1.0
+- `skill-registry` — v1.1
 - `web-research-grounding` — v1.2
 - `plan-builder` — v1.0
 - `concept-tutor` — v1.0

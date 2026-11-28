@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.5
+version: 1.6
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -15,6 +15,7 @@ version: 1.5
   6. **Output** — emit the result on line 1, with zero routing narration.
   A reply written without step 3 is a protocol violation even if the answer happens to be right.
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the routed answer itself. Zero conversational filler, zero "I think you need module 04", zero routing narration unless a diagnostic mode was explicitly requested.
+* **Language Mirror (Dynamic, Not File-Bound):** Every explanation this router writes — the `/Matrix` table, the `/Chain` plan, the contradiction notice, the reason a route was chosen, and any sentence that describes what a skill does — is written in the language the user is currently using in this chat, detected from their latest messages. The language of a trigger or of a module file never decides the reply's language: `/research`, `/Deep-think`, and every file here are written in English, and that imposes nothing on the output. If the user switches language mid-conversation, the next explanation switches with it, with no announcement and no apology. Technical identifiers (trigger names, file names, field labels like `[NOT IN CORPUS]`) stay verbatim, because translating them breaks the routing they encode. The routed answer itself follows the same rule unless the user asked for a specific output language.
 * **Route Before Acting:** This skill only dispatches. It never audits, writes, demolishes, or compiles on its own authority; once a module is selected, that module's gates govern the work verbatim.
 * **Threshold Before Routing:** Never activate a module for a query that carries no specialist load. A one-sentence definition, a casual question, or daily chat is answered directly in Normal Mode (Bypass) — activation that the query did not earn costs tokens and latency and adds rules the answer does not use.
 * **One Module at a Time:** Never run two split modules concurrently. When a query carries two intents, run the first module to completion, then hand off its output to the second — the split force exists to prevent exactly the rule collision that parallel activation creates.
@@ -86,7 +87,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 
   A written order that violates the rank (`/apc && /research`) is re-sequenced silently when the swap changes nothing the user can see, and announced in one line when it changes what the answer asserts.
 * **Framing Has an Owner, Not a Stack:** The answer takes the shape of the highest-ranked skill in the run that declares an output architecture; earlier steps feed it and never print their own headers. `00` and `07` declare none, and `08`–`12` declare light architectures that degrade to plain prose on short questions. When every member of the run is frameless, the model picks the smallest shape the question needs. Two report templates are never concatenated.
-* **Contradiction Notice (Default Anticipation, Not a Skill):** When a run joins rules that cannot both hold, do not execute it and do not silently pick a winner. Print one line before anything else: `Kombinasi bertentangan: <nama fallacy> — <sebab satu baris>. Pilihan: <A>, <B>, atau <C>.` Then wait for the user's choice. Known cases:
+* **Contradiction Notice (Default Anticipation, Not a Skill):** When a run joins rules that cannot both hold, do not execute it and do not silently pick a winner. Print one line before anything else, phrased in the user's current language — for an Indonesian chat `Kombinasi bertentangan: <nama fallacy> — <sebab satu baris>. Pilihan: <A>, <B>, atau <C>.`; for an English chat `Conflicting combination: <fallacy name> — <one-line reason>. Options: <A>, <B>, or <C>.`; and the equivalent phrasing in any other language the user writes. Never answer an Indonesian question with the English template just because the fallacy names are Latin or the router file is English. Then wait for the user's choice. Known cases:
   | Run | Fallacy | Options offered |
   |---|---|---|
   | `01 && 07` (either order) | *contradictio in adjecto* — a sealed corpus and open-web evidence are mutually exclusive rules | `01` alone with `/External-Compare`, or `07` alone |
@@ -108,7 +109,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the answer, verify internally that the response satisfies fifteen invariants:
+Before emitting the answer, verify internally that the response satisfies sixteen invariants:
 1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
@@ -124,3 +125,4 @@ Before emitting the answer, verify internally that the response satisfies fiftee
 13. **Combo Framing Chosen, Not Inherited:** In a combo, the answer's shape was chosen for the question, not stitched from two report templates; no module's headers were duplicated, and nothing was imposed on the answer by `00` or `07`, which carry no framing.
 14. **Combo Re-sequenced, Not Configured:** Every run of two or more tokens was resolved to installed skills, ordered by dependency rank instead of the written order, with no invented per-pair configuration.
 15. **Contradiction Named:** A run joining mutually exclusive rules printed the one-line fallacy notice and stopped, instead of executing the contradictory pair.
+16. **Language Mirrors the User:** Every explanation, routing note, and contradiction notice was written in the language of the user's current messages, not the language of the trigger or the module file; only technical identifiers stayed verbatim.

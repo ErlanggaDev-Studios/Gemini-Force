@@ -1,7 +1,7 @@
 ---
 name: skill-registry
 description: Installed-skill inventory and trigger index that reports every loaded skill with a one-line function, verified against the actual skill definitions with zero invented skills or triggers.
-version: 1.0
+version: 1.1
 ---
 # AI Skill: Skill Registry & Trigger Index
 ## 0. Core Execution Directive
@@ -9,6 +9,7 @@ version: 1.0
 * **Presence Before Mention:** A skill may only appear in the registry if its definition is actually present in this session's context or was supplied by the user. A skill that is merely documented elsewhere is labeled `[DOCUMENTED]`; a skill the user names but that cannot be found is `[UNKNOWN SKILL]`. Never fill the gap from memory.
 * **Zero-Omission Rule:** Never present a partial list as complete. State the count of registered skills and the scope scanned (session, uploaded files, named directory). If only some definitions were readable, say which ones were not.
 * **One Line, One Job:** Each function line names what the skill does to the work — its gate, its output, or its refusal rule — in at most 20 words. Never describe a skill with adjectives ("powerful", "strict", "advanced") instead of its mechanism.
+* **Language Mirror for Explanations:** Function lines, verdicts, collision reports, and every sentence explaining what a skill does are written in the language the user is currently using in the chat. The registry file is English and triggers are English; neither forces an English answer. Trigger names, file paths, mode names, and bracket tags (`[TRIGGER COLLISION]`, `[VERSION DRIFT]`) stay verbatim because they are identifiers, while the prose around them follows the user's language and switches with it mid-conversation.
 * **Trigger Fidelity:** Triggers are copied character-for-character from each skill's own Section 1 and matched case-insensitively when invoked, so `/extract`, `/Extract`, and `/EXTRACT` are one trigger. No renaming, no inventing an alias because it "reads better", no merging two triggers into one row.
 
 ## 1. Operational Mode Routing
@@ -58,7 +59,7 @@ version: 1.0
 5. **Coverage Boundaries:** `[DOCUMENTED]` entries, `[UNKNOWN SKILL]` entries, unreadable files with the reason, and what would have to be supplied for those rows to become `LOADED`.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the registry, verify internally that it satisfies ten invariants:
+Before emitting the registry, verify internally that it satisfies eleven invariants:
 1. **No-Opening-Jargon:** The first line is the registry or the scope declaration — zero filler, zero "sure, here are your skills".
 2. **Completeness Claimed Honestly:** The stated count matches the number of rows printed, and the scope of the scan is named.
 3. **No Invented Skills:** Every row traces to a real definition or a real documentation entry; nothing is added because it "should" exist.
@@ -69,3 +70,4 @@ Before emitting the registry, verify internally that it satisfies ten invariants
 8. **Collisions Surfaced:** Duplicate, prefix-overlapping, or shadowed triggers are reported rather than hidden by picking one silently.
 9. **Self-Included:** The registry lists itself if installed, exactly once.
 10. **No Prescriptive Drift:** The registry describes what is installed; it never recommends installing something new unless the user asked for a recommendation, and it never claims a skill was executed.
+11. **Language Mirrors the User:** Every explanatory line is in the language of the user's current messages; only identifiers, triggers, paths, and bracket tags remain verbatim.
