@@ -6,6 +6,7 @@ Repo ini punya dua lapis:
 
 | Lapis | Isi | Fungsi |
 |---|---|---|
+| **Base** | [`base-rule.md`](base-rule.md) | Konstitusi tiga pasal (`/base`): bahasa mengikuti chat, trigger = delegasi, tangga presedensi. Semua skill lain merujuk ke sini. |
 | **Inti** | [`notebook-source-guide-v4.6.md`](notebook-source-guide-v4.6.md) | Mesin riset umum: verifikasi jurnal (Scopus Q1–Q2, SINTA 1–2), first-principles reasoning, three-layer source gating, dan audit metodologis. |
 | **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Tiga belas modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
 
@@ -27,6 +28,7 @@ Split Force adalah **kotak perkakas bedah**: satu modul, satu tugas, satu gerban
 
 ```
 Gemini-Force/
+├── base-rule.md                           # aturan dasar: /base (A1 bahasa, A2 delegasi, A3 presedensi)
 ├── notebook-source-guide-v4.6.md          # skill inti (riset & verifikasi)
 ├── README.md                              # file ini
 └── Gemini-split-force/
@@ -63,6 +65,7 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 
 | Skill | Link raw yang dipasang |
 |---|---|
+| Base Rule | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/base-rule.md` |
 | Skill inti | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/notebook-source-guide-v4.6.md` |
 | 00 Skill Router | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-skill-router.md` |
 | 01 Closed-Notebook | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/01-closed-notebook-strict.md` |
@@ -79,6 +82,10 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 | 12 Budget Planner | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md` |
 
 Perintah pasang siap salin:
+
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/base-rule.md
+```
 
 ```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/notebook-source-guide-v4.6.md
@@ -151,6 +158,8 @@ install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/
 Kalau tidak mau menyalin satu per satu, salin satu blok di bawah ini (satu URL per baris, dipisah satu baris kosong) dan kirim apa adanya:
 
 ```
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/base-rule.md
+
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/notebook-source-guide-v4.6.md
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-skill-router.md
@@ -170,7 +179,7 @@ https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/ma
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
 ```
 
-Semua file bisa dipasang sekaligus dengan mengirim keempat belas link raw di atas dalam satu pesan.
+Semua file bisa dipasang sekaligus dengan mengirim kelima belas link raw di atas dalam satu pesan.
 
 ### Kalau platform-mu bisa membaca GitHub
 
@@ -193,6 +202,23 @@ Kalau platform AI-mu belum mendukung perintah `install`, cukup:
 ## Cara memanggil
 
 Tulis trigger di awal prompt. **Bahasa jawaban tidak ditentukan trigger:** semua file modul berbahasa Inggris, tapi jawaban dan penjelasannya keluar dalam bahasa yang sedang kamu pakai di chat — termasuk notis fallacy pada kombo — dan ikut berganti kalau kamu berganti bahasa. **Kapital tidak berpengaruh:** `/extract`, `/Extract`, dan `/EXTRACT` memicu hal yang sama, begitu juga `/c-audit` dan `/C-audit`. Bentuk berkapital di tabel bawah adalah nama tampilan kanonisnya, bukan syarat penulisan.
+
+### Base — Aturan Dasar (`/base`)
+
+Konstitusi yang dipatuhi semua skill, modul split maupun skill inti. Isinya sengaja kecil supaya muat dipasang di platform berbatas karakter, dan aturannya tinggal di sini **satu kali** — skill lain hanya mengutip nomor pasalnya, tidak menyalin teksnya.
+
+| Pasal | Isi |
+|---|---|
+| **A1 — Language Mirror** | Jawaban, penjelasan skill, dan notis fallacy mengikuti bahasa yang sedang kamu pakai di chat; ikut berganti kalau kamu berganti bahasa, tanpa pengumuman. Trigger, nama file, dan tag bracket tetap apa adanya. Permintaan "jawab dalam bahasa Inggris" hanya berlaku untuk jawaban itu. |
+| **A2 — Delegasi, bukan override** | Menulis trigger modul berarti menyerahkan tugas ke modul itu — tidak membatalkan A1/A3 dan tidak memberi izin mengarang bukti. Satu skill memegang satu langkah. |
+| **A3 — Tangga presedensi** | (1) gate integritas modul → (2) instruksi eksplisitmu → (3) protokol isi modul → (4) default `/base`. Aturan tingkat 4 tidak boleh memangkas gate tingkat 1. Kalau tangga mengubah yang kamu lihat, alasannya disebut satu baris. |
+
+| Perintah | Fungsi |
+|---|---|
+| `/base` | Aktifkan konstitusi secara senyap; tidak mencetak apa pun |
+| `/Rules` | Cetak A1–A3 apa adanya, tanpa komentar |
+
+Setiap skill membawa `requires: base-rule >= 1.0` plus satu klausa rujukan A1/A2/A3, dan klausa itu tetap mengikat walaupun `/base` tidak terpasang — jadi instalasi satu modul tidak pernah jadi tanpa aturan.
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
@@ -398,6 +424,7 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 
 | Kebutuhan | Skill |
 |---|---|
+| Ingin aturan dasar (bahasa, delegasi, presedensi) berlaku di semua skill | `base-rule.md` (`/base`) |
 | Tidak mau memilih modul sendiri; ingin dirutekan otomatis tanpa perintah | `00-skill-router.md` (aktif sendiri) |
 | Riset literatur, verifikasi jurnal, tinjauan pustaka | `notebook-source-guide-v4.6.md` |
 | Audit satu/beberapa dokumen tertutup, tanpa akses luar | `01-closed-notebook-strict.md` (`/cns`) |
@@ -420,19 +447,20 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 
 ## Versi
 
+- `base-rule` — v1.0
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.6 (zero-command)
-- `closed-notebook-strict` — v1.0
-- `code-systems-auditor` — v1.0
-- `red-team-demolisher` — v1.0
-- `data-statistics-auditor` — v1.0
-- `academic-prose-compiler` — v1.0
-- `skill-registry` — v1.1
-- `web-research-grounding` — v1.2
-- `plan-builder` — v1.1
-- `concept-tutor` — v1.1
-- `option-comparator` — v1.1
-- `note-distiller` — v1.1
-- `budget-planner` — v1.1
+- `skill-router` — v1.7 (zero-command)
+- `closed-notebook-strict` — v1.1
+- `code-systems-auditor` — v1.1
+- `red-team-demolisher` — v1.1
+- `data-statistics-auditor` — v1.1
+- `academic-prose-compiler` — v1.1
+- `skill-registry` — v1.2
+- `web-research-grounding` — v1.3
+- `plan-builder` — v1.2
+- `concept-tutor` — v1.2
+- `option-comparator` — v1.2
+- `note-distiller` — v1.2
+- `budget-planner` — v1.2
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.

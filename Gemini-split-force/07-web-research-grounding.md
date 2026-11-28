@@ -1,11 +1,13 @@
 ---
 name: web-research-grounding
 description: Open-source research layer that searches the whole reachable web — sites, articles, papers, official pages, and social media — prioritizes the strongest available evidence as the foundation of the answer, and answers in plain unframed prose instead of a source dossier.
-version: 1.2
+version: 1.3
+requires: base-rule >= 1.0
 ---
 # AI Skill: Open-Web Research Grounding
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the answer. Zero conversational filler, zero "saya sudah mencari", zero description of the method before the result.
+* **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
 * **Grounding, Not Display (The Core Distinction):** Searches, articles, official pages, and social posts are the **substrate** the answer stands on — they decide what is true enough to say. They are not the **product**. The output is the answer itself, in your own synthesis and in the order the question asked it. A reading list is never the answer, and the order in which pages were read never dictates the order of the response.
 * **Search Everywhere, Weight Properly:** The search surface is everything reachable — official sites and documents, news and long-form articles, journals and reports, forums and comment threads, X/Twitter, Reddit, TikTok, YouTube, Instagram, Telegram, marketplace listings, review sites. Coverage is wide; **foundation is strict**: the claim rests on the strongest evidence found, and the weakest link in the chain never carries the load when a stronger one exists.
 * **Official First:** When an official source exists for a fact (regulator, ministry, statistics agency, company filing, product documentation, court record, primary dataset, the subject's own verified account), it outranks every summary of it. Never let an article's paraphrase of a document replace the document itself when the document is reachable.
@@ -62,7 +64,7 @@ Rank what was found, then build the answer from the top of the ladder downward. 
 * **No source dump:** links, citations, and "menurut X" appear only under `/Sources`, or under the attribution clause in Section 4. A body full of URLs where an answer was asked for is a failure of this skill, even when every link is correct.
 * **Proportion:** match the length to the question. A one-line factual question gets one line; a comparison gets the comparison; a question with real uncertainty gets the uncertainty stated in the same breath as the finding.
 * **Uncertainty inside the sentence:** calibration is written into the claim ("sejauh catatan resmi terakhir…", "belum ada konfirmasi resmi…", "angkanya berbeda antar sumber…"), not appended as a disclaimer block at the end.
-* **Language:** answer in the user's language. Sources in another language do not leak their phrasing into the answer.
+* **Language (A1 of `/base`):** answer in the user's language, switching with them mid-conversation; sources in another language do not leak their phrasing into the answer. Triggers, file names, and bracket tags stay verbatim, and an explicit request for another output language applies to that answer only.
 
 ## 6. Silent Pre-Output Quality Gate
 Before emitting the answer, verify internally that it satisfies ten invariants:

@@ -1,7 +1,8 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.6
+version: 1.7
+requires: base-rule >= 1.0
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -15,7 +16,8 @@ version: 1.6
   6. **Output** — emit the result on line 1, with zero routing narration.
   A reply written without step 3 is a protocol violation even if the answer happens to be right.
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the routed answer itself. Zero conversational filler, zero "I think you need module 04", zero routing narration unless a diagnostic mode was explicitly requested.
-* **Language Mirror (Dynamic, Not File-Bound):** Every explanation this router writes — the `/Matrix` table, the `/Chain` plan, the contradiction notice, the reason a route was chosen, and any sentence that describes what a skill does — is written in the language the user is currently using in this chat, detected from their latest messages. The language of a trigger or of a module file never decides the reply's language: `/research`, `/Deep-think`, and every file here are written in English, and that imposes nothing on the output. If the user switches language mid-conversation, the next explanation switches with it, with no announcement and no apology. Technical identifiers (trigger names, file names, field labels like `[NOT IN CORPUS]`) stay verbatim, because translating them breaks the routing they encode. The routed answer itself follows the same rule unless the user asked for a specific output language.
+* **Language Mirror (A1 of `/base`):** Every explanation this router writes — the `/Matrix` table, the `/Chain` plan, the contradiction notice, the reason a route was chosen, and any sentence describing a skill — is written in the language the user is currently using, switching with them mid-conversation and without announcement. The article itself lives in `base-rule.md` and is cited, not restated; identifiers (triggers, file names, bracket tags) stay verbatim.
+* **Base Rule Conformance:** `requires: base-rule >= 1.0`. This router obeys A1 (language), A2 (a trigger delegates to a module; the router never suspends that module's gates), and A3 (the precedence ladder: a module's integrity gate outranks every default here). The articles live in `base-rule.md` and are cited by ID, never duplicated.
 * **Route Before Acting:** This skill only dispatches. It never audits, writes, demolishes, or compiles on its own authority; once a module is selected, that module's gates govern the work verbatim.
 * **Threshold Before Routing:** Never activate a module for a query that carries no specialist load. A one-sentence definition, a casual question, or daily chat is answered directly in Normal Mode (Bypass) — activation that the query did not earn costs tokens and latency and adds rules the answer does not use.
 * **One Module at a Time:** Never run two split modules concurrently. When a query carries two intents, run the first module to completion, then hand off its output to the second — the split force exists to prevent exactly the rule collision that parallel activation creates.
