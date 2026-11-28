@@ -7,7 +7,7 @@ Repo ini punya dua lapis:
 | Lapis | Isi | Fungsi |
 |---|---|---|
 | **Inti** | [`notebook-source-guide-v4.6.md`](notebook-source-guide-v4.6.md) | Mesin riset umum: verifikasi jurnal (Scopus Q1–Q2, SINTA 1–2), first-principles reasoning, three-layer source gating, dan audit metodologis. |
-| **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Delapan modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
+| **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Tiga belas modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
 
 ---
 
@@ -37,7 +37,12 @@ Gemini-Force/
     ├── 04-data-statistics-auditor.md      # rekonsiliasi angka & validitas inferensi
     ├── 05-academic-prose-compiler.md      # penulis prosa akademik berbasis bukti
     ├── 06-skill-registry.md               # indeks skill terpasang + fungsi singkat
-    └── 07-web-research-grounding.md       # riset web + medsos, jawaban tanpa framing
+    ├── 07-web-research-grounding.md       # riset web + medsos, jawaban tanpa framing
+    ├── 08-plan-builder.md                 # rencana hari/minggu dari daftar tugas
+    ├── 09-concept-tutor.md                # jelaskan konsep bertahap + cek paham
+    ├── 10-option-comparator.md            # bandingkan opsi, ambil keputusan
+    ├── 11-note-distiller.md               # catatan rapat/kuliah → keputusan + aksi
+    └── 12-budget-planner.md               # biaya, patungan, runway
 ```
 
 ---
@@ -67,6 +72,11 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 | 05 Academic Prose | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/05-academic-prose-compiler.md` |
 | 06 Skill Registry | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/06-skill-registry.md` |
 | 07 Web Research | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md` |
+| 08 Plan Builder | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/08-plan-builder.md` |
+| 09 Concept Tutor | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/09-concept-tutor.md` |
+| 10 Option Comparator | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/10-option-comparator.md` |
+| 11 Note Distiller | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md` |
+| 12 Budget Planner | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md` |
 
 Perintah pasang siap salin:
 
@@ -104,6 +114,36 @@ install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/
 
 ```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/08-plan-builder.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/09-concept-tutor.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/10-option-comparator.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md
+```
+
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/08-plan-builder.md
+```
+
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/09-concept-tutor.md
+```
+
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/10-option-comparator.md
+```
+
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md
+```
+
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md
 ```
 
 ### Semua link raw dalam satu blok
@@ -130,7 +170,7 @@ https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/ma
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
 ```
 
-Semua file bisa dipasang sekaligus dengan mengirim kesembilan link raw di atas dalam satu pesan.
+Semua file bisa dipasang sekaligus dengan mengirim keempat belas link raw di atas dalam satu pesan.
 
 ### Kalau platform-mu bisa membaca GitHub
 
@@ -253,25 +293,100 @@ Mencari ke mana saja — situs resmi, artikel, jurnal, laporan, forum, sampai me
 
 Cocok untuk: harga/rilis/kebijakan terkini, cek kabar yang beredar, reaksi publik, verifikasi klaim viral, fakta spesifik soal produk/orang/lembaga. Bukan untuk korpus tertutup (itu `01`) atau kajian pustaka akademik (itu skill inti).
 
-### Kombo skill
+### 08 — Plan Builder (`/plan`)
 
-Kalau satu pertanyaan jelas butuh dua modul, kamu bisa memanggil kombonya langsung dengan menulis dua trigger dipisah `+` (tidak peka kapital, urutan boleh dibalik — yang menghasilkan bukti tetap jalan lebih dulu):
+Mengubah daftar tugas berantakan menjadi rencana yang benar-benar muat di hari itu: kapasitas dihitung dulu (jam tersedia − komitmen tetap − buffer), prioritas dibatasi maksimal tiga, sisanya dijadwalkan, ditunda, atau dipotong **dengan harga pemotongannya disebut**. Deadline yang tidak kamu sebutkan ditulis `[DEADLINE?]`, estimasi model ditandai `[ESTIMASI]`, dan rencana ditutup satu aksi fisik yang bisa dimulai di bawah dua menit.
 
-| Kombo | Rantai | Yang dihasilkan |
+| Perintah | Fungsi |
+|---|---|
+| `/plan` | Aktifkan skill; urutkan tugas hari ini sesuai kapasitas nyata |
+| `/Today` | Rencana satu hari dengan blok jam dan jam berhenti |
+| `/Week` | Rencana tujuh hari: satu tema per hari, dependensi antar hari, dua buffer |
+
+Cocok untuk: hari yang terasa penuh tapi tidak jelas mana yang penting, minggu dengan banyak deadline, mahasiswa yang menunda karena daftarnya terlalu panjang.
+
+### 09 — Concept Tutor (`/learn`)
+
+Menjelaskan bertahap dari titik pemahamanmu yang sebenarnya: intuisi → mekanisme → kasus tepi → formalisme, tanpa melompati lapisan. Setiap analogi wajib menyebut di mana ia berhenti benar, setiap istilah teknis dibayar dengan definisi, dan penjelasan ditutup dua-tiga pertanyaan yang menguji pemakaian — bukan "sudah paham?". Ada satu contoh dan satu kasus yang mirip tapi bukan, karena pembeda itulah yang membuat konsep bisa dipakai.
+
+| Perintah | Fungsi |
+|---|---|
+| `/learn` | Aktifkan skill; penjelasan berlapis + contoh + cek pemahaman |
+| `/Explain` | Satu lintasan ringkas: intuisi dan mekanisme saja |
+| `/Drill` | 5–8 soal bertingkat dengan kunci terpisah dan petunjuk per soal |
+
+Cocok untuk: konsep kuliah yang belum "nyangkut", istilah di jurnal, topik baru sebelum rapat, persiapan ujian.
+
+### 10 — Option Comparator (`/compare`)
+
+Membandingkan opsi dengan kriteria yang **dinyatakan sebelum skor**, bukan setelah. Constraint keras menyaring dulu, sel-sel tabel diberi label sumber (`spec`, laporan pengguna, `[INFERENSI]`, `[DATA?]`), dan tidak ada skor desimal karangan. Hasilnya selalu satu rekomendasi dengan syarat berlaku + satu kondisi yang akan membalik keputusan itu.
+
+| Perintah | Fungsi |
+|---|---|
+| `/compare` | Aktifkan skill; kriteria, matriks, di mana tiap opsi menang |
+| `/Decide` | Vonis di baris pertama, tiga alasan, lalu kondisi pembalik |
+| `/Weigh` | Skor berbobot eksplisit; aritmetika ditunjukkan baris per baris |
+
+Cocok untuk: pilih laptop/HP/paket, bandingkan tools atau kampus, putuskan metode penelitian, timbang dua tawaran kerja.
+
+### 11 — Note Distiller (`/note`)
+
+Memisahkan tiga hal yang biasanya tercampur di catatan: yang **dikatakan**, yang **diputuskan**, dan yang **masih terbuka**. Nama, angka, dan tanggal disalin apa adanya; aksi tanpa pemilik jadi `[OWNER?]`, tanpa tenggat jadi `[DEADLINE?]` — tidak pernah ditebak. Kalau dua bagian catatan bertentangan, keduanya dikutip sebagai pertanyaan terbuka, bukan salah satunya dipilih diam-diam.
+
+| Perintah | Fungsi |
+|---|---|
+| `/note` | Aktifkan skill; ringkasan + keputusan + aksi + pertanyaan terbuka |
+| `/Minutes` | Notulen rapat per agenda, keputusan per item, aksi dengan sumber |
+| `/Action` | Hanya tabel aksi: tugas, pemilik, tenggat, sumber, penghambat |
+
+Cocok untuk: notulen rapat organisasi, catatan kuliah, hasil call klien, diskusi proyek yang berakhir tanpa kejelasan.
+
+### 12 — Budget Planner (`/budget`)
+
+Menghitung biaya dari baris per baris: setiap subtotal dihitung ulang, mata uang dan periode (bulanan/sekali) selalu eksplisit, harga yang tidak kamu sebutkan jadi `[HARGA?]` bukan rata-rata dari ingatan. Asumsi (pajak, pembulatan, buffer 10%) jadi satu blok yang bisa kamu ubah, dan totalnya selalu dinilai terhadap plafon atau pemasukanmu — bukan sekadar dicetak.
+
+| Perintah | Fungsi |
+|---|---|
+| `/budget` | Aktifkan skill; rincian biaya, total, buffer, skenario |
+| `/Split` | Bagi biaya antar orang/bagian, aturan pembulatan, sisa dibagikan eksplisit |
+| `/Runway` | Berapa lama uang bertahan pada laju pengeluaran tertentu |
+
+Cocok untuk: belanja bulanan, biaya acara, patungan, biaya kuliah per semester, runway usaha kecil atau kas kos.
+
+### Kombo skill (`&&`)
+
+Kombo tidak butuh daftar pasangan yang didaftarkan satu per satu. Tulis saja trigger lengkap sebagai token terpisah, sambungkan dengan `&&` — jembatan yang berarti "jalankan skill berikutnya memakai hasil langkah ini". `&&` adalah operator antar-trigger, **bukan** bagian dari nama skill, jadi tiap token dibaca sendiri:
+
+```
+/research && /dsta && /apc
+/Deep-think && /Thesis && /research
+```
+
+- **Minimal dua token.** Satu token hanyalah pemanggilan biasa. Dua, tiga, empat token semuanya sah — termasuk mencampur modul split dengan mode skill inti seperti `/Deep-think` dan `/Thesis`.
+- **Batas default empat langkah.** Lebih dari itu, pecah jadi dua sesi: gerbang verifikasi berhenti dicek kalau rantainya terlalu panjang.
+- `/A+B` tetap diterima sebagai singkatan untuk `/A && /B`, tidak peka kapital.
+- **Urutan dihitung, bukan diatur.** Setiap skill punya rank dependensi; kombo diurutkan stabil menurut rank, dan urutan tulisanmu dipakai saat rank-nya seri. Jadi semua kombinasi yang mungkin jalan tanpa konfigurasi baru:
+
+| Rank | Skill | Kenapa di situ |
 |---|---|---|
-| `/research+dsta` | `07 → 04` | angka resmi terbaru, lalu rekonsiliasinya |
-| `/research+apc` | `07 → 05` | fakta terverifikasi, lalu prosanya |
-| `/research+rtd` | `07 → 03` | apa yang benar-benar terjadi, lalu bongkar klaimnya |
-| `/research+csa` | `07 → 02` | dokumentasi/versi terkini, lalu audit kodenya |
-| `/cns+apc` | `01 → 05` | ekstraksi korpus, lalu kompilasi prosa |
-| `/cns+rtd` | `01 → 03` | ekstraksi dokumen, lalu serangan atas tesis di atasnya |
-| `/dsta+apc` | `04 → 05` | angka yang sudah direkonsiliasi, lalu pembahasannya |
-| `/dsta+rtd` | `04 → 03` | angka terverifikasi, lalu uji klaim turunannya |
-| `/csa+rtd` | `02 → 03` | audit sistem, lalu bongkar argumen arsitekturnya |
+| 1 | `01`, `07`, `11` | menghasilkan bukti mentah atau catatan terdistilasi |
+| 2 | `02`, `04` | memverifikasi hasil rank 1 |
+| 3 | `09` | membangun pemahaman dari bahan yang sudah terverifikasi |
+| 4 | `10` | memutuskan di antara opsi |
+| 5 | `08`, `12` | merencanakan eksekusi dan membiayainya |
+| 6 | `/Deep-think`, `05` | menganalisis dan menyusun prosa |
+| 7 | `/Thesis` | sintesis naskah dari yang sudah mapan |
+| 8 | `03` | menyerang klaim setelah klaimnya ada |
 
-**Satu pasangan yang dilarang:** `01` + `07`, dalam urutan apa pun. Korpus tertutup tidak boleh disambung dengan riset web terbuka — kalau dokumen yang dikunci memang perlu dibandingkan dengan dunia luar, jalankan `01` sendirian dengan `/External-Compare` dan sebutkan bahwa segelnya dibuka atas instruksimu; kalau yang dibutuhkan bukti terbuka, jalankan `07` sendirian. Kalau `07` aktif bersama skill inti, badan jawaban mengikuti aturan `07` (tanpa sitasi inline), dan standar atribusi skill inti dipenuhi lewat `/Sources` — bukan dua aturan yang bertengkar di satu jawaban.
+- **Framing punya pemilik, bukan tumpukan.** Bentuk jawaban mengikuti skill ber-rank tertinggi yang punya arsitektur keluaran; langkah sebelumnya hanya memasok bahan dan tidak mencetak header sendiri. `00` dan `07` tidak punya framing sama sekali, dan `08`–`12` punya arsitektur ringan yang turun jadi prosa biasa untuk pertanyaan pendek. Kalau semua anggota kombo tidak punya framing, bentuknya keputusan AI.
+- **Kalau kombonya bertentangan**, AI tidak menjalankannya dan tidak diam-diam memilih pemenang. Satu baris di awal: `Kombinasi bertentangan: <nama fallacy> — <sebab satu baris>. Pilihan: <A>, <B>, atau <C>.` Ini perilaku default `00`, bukan skill tambahan:
 
-**Framing jawaban kombo tidak diwarisi.** Dua template keluaran tidak pernah ditempel berurutan jadi dua laporan; AI memilih bentuk paling kecil yang benar-benar dibutuhkan pertanyaan (prosa biasa, satu tabel pendek, atau lede lalu rincian) dan menerapkan gerbang **isi** kedua modul pada bentuk itu. Pengecualiannya modul yang memang tidak punya framing: `00` (router, senyap) dan `07` (`/research`, prosa polos) — keduanya hanya menyumbang bukti dan gerbang, tidak pernah menyumbang bentuk jawaban. Kalau dua-duanya tidak memaksakan bentuk, bentuknya sepenuhnya keputusan AI.
+| Kombinasi | Fallacy | Pilihan yang ditawarkan |
+|---|---|---|
+| `01 && 07` (urutan apa pun) | *contradictio in adjecto* — korpus tersegel vs bukti web terbuka | `01` sendirian + `/External-Compare`, atau `07` sendirian |
+| `06 && <modul kerja>` | *category mistake* — inventaris tidak bisa mengerjakan | `06` sendirian, atau modul kerjanya |
+| `00` di dalam kombo | *redundant premise* — router sudah selalu aktif | buang `00`, sisanya jalan |
+| Skill sama dua kali tanpa transformasi | *duplicate premise* — lintasan kedua tidak menambah apa pun | satu saja, atau sisipkan langkah yang membuat ulangan bermakna |
 
 ### Skill inti (`notebook-source-guide`)
 
@@ -291,17 +406,22 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Cek konsistensi tabel/angka, audit statistik & inferensi | `04-data-statistics-auditor.md` (`/dsta`) |
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
 | Butuh fakta terkini dari web + medsos sebagai dasar jawaban, output tanpa framing | `07-web-research-grounding.md` (`/research`) |
-| Satu pertanyaan butuh dua modul sekaligus (angka + prosa, riset + bongkar klaim) | kombo, mis. `/research+dsta` atau `/dsta+apc` |
+| Rencana harian/mingguan dari daftar tugas yang berantakan | `08-plan-builder.md` (`/plan`) |
+| Butuh penjelasan bertahap atau latihan soal untuk satu konsep | `09-concept-tutor.md` (`/learn`) |
+| Memilih di antara beberapa opsi (produk, tools, tawaran) | `10-option-comparator.md` (`/compare`) |
+| Catatan rapat/kuliah jadi keputusan + daftar aksi | `11-note-distiller.md` (`/note`) |
+| Biaya, budget, patungan, atau runway | `12-budget-planner.md` (`/budget`) |
+| Satu pertanyaan butuh lebih dari satu modul (angka + prosa, riset + keputusan) | kombo `&&`, mis. `/research && /dsta && /apc` |
 | Mencetak daftar skill terpasang beserta fungsi singkatnya | `06-skill-registry.md` (`/skills`) |
 
-Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul split sekaligus — berurutan boleh (lihat `/Chain` di `00-skill-router.md` dan bagian **Kombo skill**), bersamaan tidak, karena justru tabrakan aturan yang ingin dihindari.
+Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul sekaligus — berurutan lewat `&&` boleh (lihat `/Chain` di `00-skill-router.md` dan bagian **Kombo skill**), bersamaan tidak, karena justru tabrakan aturan yang ingin dihindari.
 
 ---
 
 ## Versi
 
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.4 (zero-command)
+- `skill-router` — v1.5 (zero-command)
 - `closed-notebook-strict` — v1.0
 - `code-systems-auditor` — v1.0
 - `red-team-demolisher` — v1.0
@@ -309,5 +429,10 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 - `academic-prose-compiler` — v1.0
 - `skill-registry` — v1.0
 - `web-research-grounding` — v1.2
+- `plan-builder` — v1.0
+- `concept-tutor` — v1.0
+- `option-comparator` — v1.0
+- `note-distiller` — v1.0
+- `budget-planner` — v1.0
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.

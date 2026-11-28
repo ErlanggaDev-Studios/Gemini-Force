@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.4
+version: 1.5
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -27,7 +27,7 @@ version: 1.4
 * **Case-Insensitive Trigger Matching:** The only typed triggers are the optional diagnostic modes, and they match regardless of letter case — `/matrix`, `/Matrix`, `/chain`, and `/Chain` all route to the same mode. Capitalization never changes behavior; the capitalized form is only the canonical display name.
 * **Normal Mode (Default — Every Message):** Silent pipeline: threshold gate → intent classification → implicit module activation → that module's answer on line 1. The routing decision is not printed unless a diagnostic mode below is requested.
 * **`/Matrix`** (full form: `/Intent-Matrix`): Print the threshold verdict, the signal inventory, and the matched module with the alternatives considered and why they lost — then stop without executing the module.
-* **`/Chain`** (full form: `/Chain-Plan`): Print the ordered handoff plan (module A → module B), the exact artifact passed between them, and the abort condition, then immediately execute step 1.
+* **`/Chain`** (full form: `/Chain-Plan`): Print the ordered handoff plan (module A → module B → … for any run of two or more), the exact artifact passed between each step, and the abort condition, then immediately execute step 1.
 
 ## 2. Tahap 1 — Threshold Gate (Complexity Scoring)
 Before any module is chosen, score the query and decide whether a specialist protocol is warranted at all. Count signals, not vibes:
@@ -48,6 +48,11 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 | Supplies a numeric table, percentages, regression, or statistical report | `04-data-statistics-auditor.md` | `/Reconcile` + `/Inference` |
 | Supplies notes/quotes and asks to turn them into academic prose | `05-academic-prose-compiler.md` | `/Compile` or `/Tighten` |
 | Asks about current events, live facts, prices, releases, public reaction, or anything circulating that needs outside sources | `07-web-research-grounding.md` | `/research` |
+| Asks to plan a day or a week, or to prioritize a messy task list | `08-plan-builder.md` | `/Today` or `/Week` |
+| Asks for an explanation, wants to learn a concept, or asks for practice questions | `09-concept-tutor.md` | `/learn` or `/Drill` |
+| Asks which option to choose, or to compare products, tools, paths, or offers | `10-option-comparator.md` | `/compare` or `/Decide` |
+| Supplies meeting, class, or call notes and wants them distilled | `11-note-distiller.md` | `/Minutes` or `/Action` |
+| Asks what something costs, to build a budget, split a bill, or check how long money lasts | `12-budget-planner.md` | `/budget`, `/Split`, or `/Runway` |
 | Requests a literature review, policy or economic analysis, or deep theory | `notebook-source-guide-v4.6.md` (core) | `/Thesis` or `/Deep-think` |
 | Asks which skills exist, what a trigger does, or reports a collision | `06-skill-registry.md` | `/skills` |
 | Asks how the router itself classifies something | this file only | no module execution |
@@ -58,34 +63,41 @@ Tie-break rules, applied in this order:
 3. **Evidence type decides the auditor:** numbers → `04`, executable logic → `02`, argument structure → `03`, prose construction → `05`. A statistics claim inside a code review still routes `02` first, because the code is the thing that must hold.
 4. **Writing versus judging:** a request that only produces text from already-verified material routes to `05`; a request that questions the material's truth routes to the auditor for that evidence type. Never route to `05` to "check" a claim.
 5. **Inventory versus work:** a question about the toolkit routes to `06`; a question that needs the toolkit routes to the module.
-6. **Unresolvable ambiguity:** ask one clarifying question naming the two candidate modules, and do not start work until the answer arrives.
+6. **Everyday versus specialist:** tasks that need no verification gate — planning, explaining, deciding, distilling notes, costing — route to `08`–`12`. The same surface topic with material to audit goes to the specialist first: a budget becomes `04` only when its figures are claimed as data to reconcile, and meeting notes become `01` only when the corpus itself is under audit.
+7. **Unresolvable ambiguity:** ask one clarifying question naming the two candidate modules, and do not start work until the answer arrives.
 
 ## 4. Tahap 3 — Multi-Skill Chaining (Ordered Orchestration)
 One query can carry two intents at once — a statistics table plus a request for discussion prose, or pasted code plus a request to destroy its architecture. In that case chain two modules sequentially.
 * **Detection:** two distinct evidence types in one request, or an explicit request that names two tasks ("rekonsiliasi angkanya lalu tulis pembahasannya").
 * **Order rule:** the module that produces evidence runs before the module that consumes it. Canonical chains: `01 → 05` (extract, then compile), `04 → 05` (reconcile, then compile), `02 → 03` (audit the system, then demolish the architecture argument), `01 → 03` (extract the corpus, then attack the thesis built on it), `04 → 03` (verify the numbers, then stress the claim derived from them), `07 → 04` (retrieve the official figures, then reconcile them), `07 → 05` (ground the facts, then compile the prose).
-* **Explicit Combo Triggers (User-Invoked Chains):** The user may name a chain directly by writing the two short triggers joined with `+`, case-insensitively, and it runs as written. Recognised combos:
-
-  | Combo | Chain | What the pairing produces |
+* **Combo Grammar — the `&&` Bridge:** A run is composed by writing complete triggers as separate tokens joined by `&&` — `/Deep-think` `&&` `/Thesis`, or `/research` `&&` `/dsta` `&&` `/apc`. The bridge is an operator between triggers, not part of a trigger: `&&` means "then run the next skill using this step's output", so each token is resolved on its own (module trigger or core-skill mode, case-insensitive) and never read as one long skill name. `/A+B` remains accepted as shorthand for `/A && /B`.
+* **Minimum Two, Four by Default:** A single token is that skill's ordinary invocation. Two, three, and four tokens are all legal runs — `/Deep-think && /Thesis && /research` is a valid three-step run, and the user never needs a pre-registered pair. Beyond four tokens, ask the user to split the run into two turns; past that point the gates stop being checked. A module may repeat inside a run when the repeat does something (`/dsta && /apc && /dsta` re-audits the rewritten prose), otherwise the duplicate is collapsed.
+* **Order Is Computed, Not Configured:** No per-pair combination table has to exist. Each skill carries a dependency rank, the run is stably sorted by rank, and ties keep the user's written order, so every reachable combination works with zero manual setup:
+  | Rank | Skills | Why they sit here |
   |---|---|---|
-  | `/research+dsta` | `07 → 04` | the newest official figures, then the reconciliation |
-  | `/research+apc` | `07 → 05` | verified facts, then the prose |
-  | `/research+rtd` | `07 → 03` | what actually happened, then the demolition of the claim |
-  | `/research+csa` | `07 → 02` | current docs and versions, then the code audit |
-  | `/cns+apc` | `01 → 05` | corpus extraction, then compilation |
-  | `/cns+rtd` | `01 → 03` | corpus extraction, then attack on the thesis built on it |
-  | `/dsta+apc` | `04 → 05` | reconciled numbers, then the discussion prose |
-  | `/dsta+rtd` | `04 → 03` | verified numbers, then stress-testing the derived claim |
-  | `/csa+rtd` | `02 → 03` | system audit, then demolition of the architecture argument |
+  | 1 | `01`, `07`, `11` | produce the raw evidence or the distilled record |
+  | 2 | `02`, `04` | verify what rank 1 produced |
+  | 3 | `09` | build understanding from verified material |
+  | 4 | `10` | decide between options |
+  | 5 | `08`, `12` | plan the execution and cost it |
+  | 6 | `/Deep-think`, `05` | analyse and compose prose |
+  | 7 | `/Thesis` | synthesize the manuscript from what is now established |
+  | 8 | `03` | attack the claim after it exists |
 
-  A combo is a declaration of intent, not a licence to break the order rule: if the pair is written in a consuming-first order (`/apc+research`), execute it evidence-first and name the swap in one short line before the answer. Any two-module pair not in the table still runs, provided the order rule holds and both modules' gates are applicable.
-* **Combo Framing Is Decided, Not Inherited:** A combo has no fixed output template. The two modules' Structured Output Architectures are never concatenated and never printed as separate report headers — the model chooses the smallest shape the question actually needs (plain prose, one short table, a lede plus detail) and applies both modules' **content** gates to it. Framing is a judgment call made per question, stated nowhere in the output.
-* **Modules That Impose No Framing:** `00` (this router) is silent by design, and `07` (`/research`) answers in plain unframed prose. When a combo includes either of them, they contribute evidence and gating only — nothing to the answer's shape. If the other module imposes no framing either, the shape is entirely the model's decision.
+  A written order that violates the rank (`/apc && /research`) is re-sequenced silently when the swap changes nothing the user can see, and announced in one line when it changes what the answer asserts.
+* **Framing Has an Owner, Not a Stack:** The answer takes the shape of the highest-ranked skill in the run that declares an output architecture; earlier steps feed it and never print their own headers. `00` and `07` declare none, and `08`–`12` declare light architectures that degrade to plain prose on short questions. When every member of the run is frameless, the model picks the smallest shape the question needs. Two report templates are never concatenated.
+* **Contradiction Notice (Default Anticipation, Not a Skill):** When a run joins rules that cannot both hold, do not execute it and do not silently pick a winner. Print one line before anything else: `Kombinasi bertentangan: <nama fallacy> — <sebab satu baris>. Pilihan: <A>, <B>, atau <C>.` Then wait for the user's choice. Known cases:
+  | Run | Fallacy | Options offered |
+  |---|---|---|
+  | `01 && 07` (either order) | *contradictio in adjecto* — a sealed corpus and open-web evidence are mutually exclusive rules | `01` alone with `/External-Compare`, or `07` alone |
+  | `06 && <any work module>` | *category mistake* — an inventory cannot perform the work | `06` alone, or the work module alone |
+  | `00` inside a run | *redundant premise* — the router is already always on | drop `00`, keep the rest |
+  | The same skill twice with no rewrite between | *duplicate premise* — the second pass adds nothing | collapse to one, or insert the transform that makes the repeat meaningful |
 * **Handoff contract:** step 2 receives step 1's findings verbatim as its evidence inventory — the ledger, the `[NOT IN CORPUS]` list, the anchored quotes. Do not summarize or re-derive between steps; anything dropped at handoff is a citation the second module will have to invent.
 * **Hard stop propagation:** if step 1 emits a blocker (`[NOT IN CORPUS]`, `[RAW DATA REQUIRED]`, `[CITATION NEEDED]`, `[UNKNOWN SKILL]`) that starves step 2, stop and report the blocker. Never continue a chain on content the previous step could not establish.
 * **Chains That Are Forbidden (`01 ↮ 07`):** Never chain `01-closed-notebook-strict.md` with `07-web-research-grounding.md`, in either order. `01` seals the corpus — no outside truth unless `/External-Compare` fires inside `01` — while `07` exists to fetch outside truth, so sequencing them smuggles the open web into a sealed audit. When a sealed corpus needs external comparison, run `01` alone under `/External-Compare` and say the seal was lifted on the user's instruction; when open evidence is what the question needs, run `07` alone and treat any upload as supplied material. The pairing is a boundary to report, never a pipeline.
 * **Precedence When Both Are Loaded:** If the core skill (`notebook-source-guide-v4.6.md`) and `07` are both in context, the answer body follows `07`'s unframed display gate — no inline reference pairs, no footnote scaffolding, no source dump — and the core skill's Inline Attribution Standard is honoured through `/Sources`, which carries the exact references. When the core skill runs alone, its inline attribution governs unchanged. Only the display owner changes at the seam; no content gate from either file is dropped.
-* **Chain ceiling:** maximum two modules by default; three only when the user explicitly names three tasks. Beyond that, split the work into separate turns — a long chain multiplies gates past the point where any of them is still checked.
+* **Chain ceiling:** four steps per run by default, whatever the mix of modules and core-skill modes. Beyond that, split the work into separate turns — a long run multiplies gates past the point where any of them is still checked.
 * **No self-verification:** a module may not audit its own output inside the same chain (`05 → 04` on the numbers `05` just wrote is forbidden). Use an independent module, or state that the output is unverified.
 
 ## 5. Structured Output Architecture (Mandatory for `/Matrix` & `/Chain`)
@@ -96,7 +108,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the answer, verify internally that the response satisfies thirteen invariants:
+Before emitting the answer, verify internally that the response satisfies fifteen invariants:
 1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
@@ -110,3 +122,5 @@ Before emitting the answer, verify internally that the response satisfies thirte
 11. **Output Shape Preserved:** The routed module's output form is kept intact — `07` answers in plain unframed prose with no section scaffolding, no tier labels, and no source dump, and no other module's output structure was imposed on it.
 12. **Seal Unbroken:** No `01` ↔ `07` chain ran; a sealed corpus stayed sealed, and external verification went through `/External-Compare` or a separate turn instead.
 13. **Combo Framing Chosen, Not Inherited:** In a combo, the answer's shape was chosen for the question, not stitched from two report templates; no module's headers were duplicated, and nothing was imposed on the answer by `00` or `07`, which carry no framing.
+14. **Combo Re-sequenced, Not Configured:** Every run of two or more tokens was resolved to installed skills, ordered by dependency rank instead of the written order, with no invented per-pair configuration.
+15. **Contradiction Named:** A run joining mutually exclusive rules printed the one-line fallacy notice and stopped, instead of executing the contradictory pair.
