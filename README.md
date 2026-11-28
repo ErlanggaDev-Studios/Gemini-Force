@@ -223,7 +223,7 @@ Setiap skill membawa `requires: base-rule >= 1.0` plus satu klausa rujukan A1/A2
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
-**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`). Pertanyaan yang menyentuh fakta bergerak cepat — berita, harga, versi/patch, jadwal, pejabat, reaksi publik — dihitung sebagai beban tinggi, jadi tidak lagi lolos sebagai Bypass dan `07` ikut terpanggil otomatis. Bahasa keluaran mengikuti bahasamu, bukan bahasa trigger atau bahasa file: semua modul ditulis dalam bahasa Inggris, tapi penjelasan, jawaban, dan notis fallacy keluar dalam bahasa yang sedang kamu pakai di chat — dan ikut berganti kalau kamu berganti bahasa.
+**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01` **hanya bila kamu menulis `/cns`**, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`). Pertanyaan yang menyentuh fakta bergerak cepat — berita, harga, versi/patch, jadwal, pejabat, reaksi publik — dihitung sebagai beban tinggi, jadi tidak lagi lolos sebagai Bypass dan `07` ikut terpanggil otomatis. Bahasa keluaran mengikuti bahasamu, bukan bahasa trigger atau bahasa file: semua modul ditulis dalam bahasa Inggris, tapi penjelasan, jawaban, dan notis fallacy keluar dalam bahasa yang sedang kamu pakai di chat — dan ikut berganti kalau kamu berganti bahasa.
 
 | Perintah | Fungsi |
 |---|---|
@@ -235,6 +235,8 @@ Setiap skill membawa `requires: base-rule >= 1.0` plus satu klausa rujukan A1/A2
 Cocok untuk: dipasang sebagai satu-satunya modul, lalu biarkan ia yang memanggil sisanya. `/route` tidak diperlukan — menuliskannya tidak mengubah apa pun karena router sudah berjalan. Dua mode diagnostik di atas tetap tidak peka kapital: `/matrix` dan `/chain` sama sahnya dengan bentuk berkapital.
 
 ### 01 — Closed-Notebook Strict (`/cns`)
+
+**Tidak aktif sendiri:** mengunggah PDF atau meminta "ekstrak dokumen ini" tidak memicu skill ini. Ia hanya jalan saat kamu menulis `/cns` (atau menyebut nama skill-nya), karena mengunci korpus adalah keputusanmu, bukan tebakan router.
 
 AI hanya bicara berdasarkan dokumen yang kamu unggah. Tidak ada internet, tidak ada memori luar. Setiap klaim wajib punya jangkar lokasi (`[Sumber, Bagian, Halaman X, Tabel Y, Catatan Kaki Z]`), dan data yang tidak ada di dokumen dijawab `[NOT IN CORPUS]`.
 
@@ -428,7 +430,7 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Ingin aturan dasar (bahasa, delegasi, presedensi) berlaku di semua skill | `base-rule.md` (`/base`) |
 | Tidak mau memilih modul sendiri; ingin dirutekan otomatis tanpa perintah | `00-skill-router.md` (aktif sendiri) |
 | Riset literatur, verifikasi jurnal, tinjauan pustaka | `notebook-source-guide-v4.6.md` |
-| Audit satu/beberapa dokumen tertutup, tanpa akses luar | `01-closed-notebook-strict.md` (`/cns`) |
+| Audit satu/beberapa dokumen tertutup, tanpa akses luar — **hanya manual**, tulis `/cns` | `01-closed-notebook-strict.md` (`/cns`) |
 | Review kode, performa, keamanan, desain sistem | `02-code-systems-auditor.md` (`/csa`) |
 | Uji argumen, cari titik lemah tesis/rencana | `03-red-team-demolisher.md` (`/rtd`) |
 | Cek konsistensi tabel/angka, audit statistik & inferensi | `04-data-statistics-auditor.md` (`/dsta`) |
@@ -450,8 +452,8 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 
 - `base-rule` — v1.1
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.7 (zero-command)
-- `closed-notebook-strict` — v1.2
+- `skill-router` — v1.8 (zero-command, kecuali `01`)
+- `closed-notebook-strict` — v1.3 (manual only)
 - `code-systems-auditor` — v1.1
 - `red-team-demolisher` — v1.1
 - `data-statistics-auditor` — v1.1

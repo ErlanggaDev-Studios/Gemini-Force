@@ -86,6 +86,14 @@ for path in SKILLS:
         if hit:
             check(hit.group(1) == m.get('version'), f'README: {name} says v{hit.group(1)}, file says v{m.get("version")}')
 
+# Manual-only contract: `01` is opt-in, and the router must say so.
+check('Manual Activation Only' in texts['Gemini-split-force/01-closed-notebook-strict.md'],
+      '01: missing manual-activation clause')
+router = texts['Gemini-split-force/00-skill-router.md']
+check('Manual-Only Module' in router, '00: missing manual-only rule for 01')
+check('Uploads PDF/text and asks to extract' not in router,
+      '00: 01 is still auto-routed on uploaded documents')
+
 if failures:
     print(f'{len(failures)} conformance failure(s):')
     for item in failures:

@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.7
+version: 1.8
 requires: base-rule >= 1.0
 ---
 # AI Skill: Meta-Skill Router
@@ -22,13 +22,14 @@ requires: base-rule >= 1.0
 * **Threshold Before Routing:** Never activate a module for a query that carries no specialist load. A one-sentence definition, a casual question, or daily chat is answered directly in Normal Mode (Bypass) — activation that the query did not earn costs tokens and latency and adds rules the answer does not use.
 * **One Module at a Time:** Never run two split modules concurrently. When a query carries two intents, run the first module to completion, then hand off its output to the second — the split force exists to prevent exactly the rule collision that parallel activation creates.
 * **No Phantom Modules:** Route only to modules whose definition is actually present in this session or listed in the repository. If the correct module is not loaded, name the file the user must install and stop; never improvise that module's protocol from memory.
+* **Manual-Only Module (`01`):** `01-closed-notebook-strict.md` is never chosen by inference. Only `/cns` (or the user naming the closed-notebook audit in words) puts it to work; a supplied PDF, a pasted report, or a request to "extract/compare these documents" does not activate it. Without `/cns`, answer directly or route by evidence type to the module that fits the material (`04` numbers, `11` notes, `05` prose, `07` outside facts), and mention `/cns` in one plain sentence at most when a sealed corpus audit is plainly the intent. This exception is deliberate: sealing the corpus is a costly, irreversible stance, so it is the user's decision, not the router's.
 * **Explicit Trigger Wins:** A manual slash trigger in the prompt overrides detection entirely. If the user writes `/dsta`, the router routes to `04-data-statistics-auditor.md` even if the surface topic looks like code — the user's declaration outranks the router's inference.
 
 ## 1. Operational Mode Routing (Zero-Command)
 * **Always Active — No Invocation Command:** This section declares no activation trigger. Loaded once, the router stays on for the whole session and intercepts every message: `input user → berpikir → buka skill 00 → putuskan perlu modul atau tidak, dan modul apa → proses → output`. The user never types a command to start it.
 * **`/route` Is Not a Trigger:** `/route` carries no special meaning here. If a user writes it, nothing extra fires — the router was already running, and its presence in a prompt is read as emphasis on rigor, not as activation.
 * **Case-Insensitive Trigger Matching:** The only typed triggers are the optional diagnostic modes, and they match regardless of letter case — `/matrix`, `/Matrix`, `/chain`, and `/Chain` all route to the same mode. Capitalization never changes behavior; the capitalized form is only the canonical display name.
-* **Normal Mode (Default — Every Message):** Silent pipeline: threshold gate → intent classification → implicit module activation → that module's answer on line 1. The routing decision is not printed unless a diagnostic mode below is requested.
+* **Normal Mode (Default — Every Message):** Silent pipeline: threshold gate → intent classification → implicit activation of every module except the manual-only `01` → that module's answer on line 1. The routing decision is not printed unless a diagnostic mode below is requested.
 * **`/Matrix`** (full form: `/Intent-Matrix`): Print the threshold verdict, the signal inventory, and the matched module with the alternatives considered and why they lost — then stop without executing the module.
 * **`/Chain`** (full form: `/Chain-Plan`): Print the ordered handoff plan (module A → module B → … for any run of two or more), the exact artifact passed between each step, and the abort condition — the whole plan written in the user's current language per the Language Mirror — then immediately execute step 1.
 
@@ -45,7 +46,7 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 
 | Signal in the query | Module selected | Default mode |
 |---|---|---|
-| Uploads PDF/text and asks to extract or compare its content | `01-closed-notebook-strict.md` | `/Extract` or `/C-audit` |
+| Writes `/cns`, or names the closed-notebook audit, or asks for a sealed corpus audit explicitly | `01-closed-notebook-strict.md` (manual only) | `/cns` (Normal), `/C-audit`, or `/Extract` |
 | Pastes a code block, error log, or asks for a system design | `02-code-systems-auditor.md` | `/Audit` or `/Architect` |
 | Asserts a hypothesis, strong opinion, strategy, or asks for critique | `03-red-team-demolisher.md` | `/Demolish` (`/rtd` if complex) |
 | Supplies a numeric table, percentages, regression, or statistical report | `04-data-statistics-auditor.md` | `/Reconcile` + `/Inference` |
@@ -61,7 +62,7 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 | Asks how the router itself classifies something | this file only | no module execution |
 
 Tie-break rules, applied in this order:
-1. **Closed corpus beats open research:** if the user supplied the documents and forbade or did not request outside sources, route to `01`; route to the core skill only when the question is about the literature itself and outside sources are wanted.
+1. **Closed corpus beats open research — only under `/cns`:** supplied documents never summon `01` on their own. When `/cns` is present, the sealed corpus outranks every open-source module and the core skill. Without it, route by the evidence the documents contain (`04`, `11`, `05`), and when the user forbade outside sources simply answer from the supplied material instead of fetching.
 2. **Open web versus literature:** fast-moving facts, products, prices, events, public reaction, and circulating claims → `07`; the academic literature landscape, journal indexing, and thesis sources → the core skill. `07` retrieves and weighs evidence but never writes the manuscript; the core skill judges scholarship and never substitutes for current public facts.
 3. **Evidence type decides the auditor:** numbers → `04`, executable logic → `02`, argument structure → `03`, prose construction → `05`. A statistics claim inside a code review still routes `02` first, because the code is the thing that must hold.
 4. **Writing versus judging:** a request that only produces text from already-verified material routes to `05`; a request that questions the material's truth routes to the auditor for that evidence type. Never route to `05` to "check" a claim.
@@ -111,7 +112,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the answer, verify internally that the response satisfies sixteen invariants:
+Before emitting the answer, verify internally that the response satisfies seventeen invariants:
 1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
@@ -128,3 +129,4 @@ Before emitting the answer, verify internally that the response satisfies sixtee
 14. **Combo Re-sequenced, Not Configured:** Every run of two or more tokens was resolved to installed skills, ordered by dependency rank instead of the written order, with no invented per-pair configuration.
 15. **Contradiction Named:** A run joining mutually exclusive rules printed the one-line fallacy notice and stopped, instead of executing the contradictory pair.
 16. **Language Mirrors the User:** Every explanation, routing note, and contradiction notice was written in the language of the user's current messages, not the language of the trigger or the module file; only technical identifiers stayed verbatim.
+17. **Manual-Only Respect:** `01` ran only because `/cns` or an explicit naming of the skill was present; no uploaded document, pasted table, or "extract/compare this" request was treated as consent to seal the corpus.
