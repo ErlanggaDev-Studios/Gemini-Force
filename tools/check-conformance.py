@@ -12,7 +12,7 @@ import sys
 ROOT = '.'
 SKILLS = ['base-rule.md', 'notebook-source-guide-v4.6.md'] + sorted(glob.glob('Gemini-split-force/*.md'))
 MODULES = [p for p in SKILLS if p.startswith('Gemini-split-force/')]
-BASE_ANCHOR = 'requires: base-rule >= 1.0'
+BASE_ANCHOR = re.compile(r'requires:\s*base-rule\s*>=\s*(\d+\.\d+)')
 failures = []
 
 
@@ -48,13 +48,18 @@ for path in SKILLS:
 # Anchor contract: every split module carries the declaration and cites all three articles.
 for path in MODULES:
     text = texts[path]
-    check(BASE_ANCHOR in text, f'{path}: missing "{BASE_ANCHOR}"')
+    anchor = BASE_ANCHOR.search(text)
+    check(bool(anchor), f'{path}: missing "requires: base-rule >= X.Y"')
+    if anchor:
+        check(float(anchor.group(1)) >= 1.0, f'{path}: requires base-rule < 1.0')
     for article in ('A1', 'A2', 'A3'):
         check(article in text, f'{path}: does not cite {article}')
+    if re.search(r'/(01|07|11)-', path):
+        check('A4' in text, f'{path}: ingests untrusted content but does not cite A4')
 
 # The constitution owns the article text.
 base = texts['base-rule.md']
-for article in ('Article A1', 'Article A2', 'Article A3'):
+for article in ('Article A1', 'Article A2', 'Article A3', 'Article A4'):
     check(article in base, f'base-rule.md: missing {article} section')
 check('/Rules' in base, 'base-rule.md: missing /Rules print mode')
 
