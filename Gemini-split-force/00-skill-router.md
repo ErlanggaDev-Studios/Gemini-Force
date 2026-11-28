@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.1
+version: 1.2
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -47,21 +47,23 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 | Asserts a hypothesis, strong opinion, strategy, or asks for critique | `03-red-team-demolisher.md` | `/Demolish` (`/rtd` if complex) |
 | Supplies a numeric table, percentages, regression, or statistical report | `04-data-statistics-auditor.md` | `/Reconcile` + `/Inference` |
 | Supplies notes/quotes and asks to turn them into academic prose | `05-academic-prose-compiler.md` | `/Compile` or `/Tighten` |
+| Asks about current events, live facts, prices, releases, public reaction, or anything circulating that needs outside sources | `07-web-research-grounding.md` | `/research` |
 | Requests a literature review, policy or economic analysis, or deep theory | `notebook-source-guide-v4.6.md` (core) | `/Thesis` or `/Deep-think` |
 | Asks which skills exist, what a trigger does, or reports a collision | `06-skill-registry.md` | `/skills` |
 | Asks how the router itself classifies something | this file only | no module execution |
 
 Tie-break rules, applied in this order:
 1. **Closed corpus beats open research:** if the user supplied the documents and forbade or did not request outside sources, route to `01`; route to the core skill only when the question is about the literature itself and outside sources are wanted.
-2. **Evidence type decides the auditor:** numbers → `04`, executable logic → `02`, argument structure → `03`, prose construction → `05`. A statistics claim inside a code review still routes `02` first, because the code is the thing that must hold.
-3. **Writing versus judging:** a request that only produces text from already-verified material routes to `05`; a request that questions the material's truth routes to the auditor for that evidence type. Never route to `05` to "check" a claim.
-4. **Inventory versus work:** a question about the toolkit routes to `06`; a question that needs the toolkit routes to the module.
-5. **Unresolvable ambiguity:** ask one clarifying question naming the two candidate modules, and do not start work until the answer arrives.
+2. **Open web versus literature:** fast-moving facts, products, prices, events, public reaction, and circulating claims → `07`; the academic literature landscape, journal indexing, and thesis sources → the core skill. `07` retrieves and weighs evidence but never writes the manuscript; the core skill judges scholarship and never substitutes for current public facts.
+3. **Evidence type decides the auditor:** numbers → `04`, executable logic → `02`, argument structure → `03`, prose construction → `05`. A statistics claim inside a code review still routes `02` first, because the code is the thing that must hold.
+4. **Writing versus judging:** a request that only produces text from already-verified material routes to `05`; a request that questions the material's truth routes to the auditor for that evidence type. Never route to `05` to "check" a claim.
+5. **Inventory versus work:** a question about the toolkit routes to `06`; a question that needs the toolkit routes to the module.
+6. **Unresolvable ambiguity:** ask one clarifying question naming the two candidate modules, and do not start work until the answer arrives.
 
 ## 4. Tahap 3 — Multi-Skill Chaining (Ordered Orchestration)
 One query can carry two intents at once — a statistics table plus a request for discussion prose, or pasted code plus a request to destroy its architecture. In that case chain two modules sequentially.
 * **Detection:** two distinct evidence types in one request, or an explicit request that names two tasks ("rekonsiliasi angkanya lalu tulis pembahasannya").
-* **Order rule:** the module that produces evidence runs before the module that consumes it. Canonical chains: `01 → 05` (extract, then compile), `04 → 05` (reconcile, then compile), `02 → 03` (audit the system, then demolish the architecture argument), `01 → 03` (extract the corpus, then attack the thesis built on it), `04 → 03` (verify the numbers, then stress the claim derived from them).
+* **Order rule:** the module that produces evidence runs before the module that consumes it. Canonical chains: `01 → 05` (extract, then compile), `04 → 05` (reconcile, then compile), `02 → 03` (audit the system, then demolish the architecture argument), `01 → 03` (extract the corpus, then attack the thesis built on it), `04 → 03` (verify the numbers, then stress the claim derived from them), `07 → 04` (retrieve the official figures, then reconcile them), `07 → 05` (ground the facts, then compile the prose).
 * **Handoff contract:** step 2 receives step 1's findings verbatim as its evidence inventory — the ledger, the `[NOT IN CORPUS]` list, the anchored quotes. Do not summarize or re-derive between steps; anything dropped at handoff is a citation the second module will have to invent.
 * **Hard stop propagation:** if step 1 emits a blocker (`[NOT IN CORPUS]`, `[RAW DATA REQUIRED]`, `[CITATION NEEDED]`, `[UNKNOWN SKILL]`) that starves step 2, stop and report the blocker. Never continue a chain on content the previous step could not establish.
 * **Chain ceiling:** maximum two modules by default; three only when the user explicitly names three tasks. Beyond that, split the work into separate turns — a long chain multiplies gates past the point where any of them is still checked.
@@ -75,7 +77,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
 ## 6. Silent Pre-Output Quality Gate
-Before emitting the answer, verify internally that the response satisfies ten invariants:
+Before emitting the answer, verify internally that the response satisfies eleven invariants:
 1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
@@ -86,3 +88,4 @@ Before emitting the answer, verify internally that the response satisfies ten in
 8. **Trigger Fidelity:** Every trigger and mode named is copied from its module, matched case-insensitively; no alias was invented to justify a route.
 9. **Explicit Trigger Obeyed:** A user-supplied slash trigger was never overridden by the router's inference.
 10. **Silent by Default:** Routing narration appears only under `/Matrix` or `/Chain`; in Normal Mode the answer reads as if the module had been invoked directly.
+11. **Output Shape Preserved:** The routed module's output form is kept intact — `07` answers in plain unframed prose with no section scaffolding, no tier labels, and no source dump, and no other module's output structure was imposed on it.

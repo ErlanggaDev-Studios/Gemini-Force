@@ -7,7 +7,7 @@ Repo ini punya dua lapis:
 | Lapis | Isi | Fungsi |
 |---|---|---|
 | **Inti** | [`notebook-source-guide-v4.6.md`](notebook-source-guide-v4.6.md) | Mesin riset umum: verifikasi jurnal (Scopus Q1–Q2, SINTA 1–2), first-principles reasoning, three-layer source gating, dan audit metodologis. |
-| **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Tujuh modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
+| **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Delapan modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
 
 ---
 
@@ -36,7 +36,8 @@ Gemini-Force/
     ├── 03-red-team-demolisher.md          # penghancur argumen / anti-sycophancy
     ├── 04-data-statistics-auditor.md      # rekonsiliasi angka & validitas inferensi
     ├── 05-academic-prose-compiler.md      # penulis prosa akademik berbasis bukti
-    └── 06-skill-registry.md               # indeks skill terpasang + fungsi singkat
+    ├── 06-skill-registry.md               # indeks skill terpasang + fungsi singkat
+    └── 07-web-research-grounding.md       # riset web + medsos, jawaban tanpa framing
 ```
 
 ---
@@ -65,6 +66,7 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 | 04 Data & Statistics | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/04-data-statistics-auditor.md` |
 | 05 Academic Prose | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/05-academic-prose-compiler.md` |
 | 06 Skill Registry | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/06-skill-registry.md` |
+| 07 Web Research | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md` |
 
 Perintah pasang siap salin:
 
@@ -100,6 +102,10 @@ install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/06-skill-registry.md
 ```
 
+```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
+```
+
 ### Semua link raw dalam satu blok
 
 Kalau tidak mau menyalin satu per satu, salin satu blok di bawah ini (satu URL per baris, dipisah satu baris kosong) dan kirim apa adanya:
@@ -120,9 +126,11 @@ https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/ma
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/05-academic-prose-compiler.md
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/06-skill-registry.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
 ```
 
-Semua file bisa dipasang sekaligus dengan mengirim kedelapan link raw di atas dalam satu pesan.
+Semua file bisa dipasang sekaligus dengan mengirim kesembilan link raw di atas dalam satu pesan.
 
 ### Kalau platform-mu bisa membaca GitHub
 
@@ -148,7 +156,7 @@ Tulis trigger di awal prompt. **Kapital tidak berpengaruh:** `/extract`, `/Extra
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
-**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`).
+**Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01`, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`).
 
 | Perintah | Fungsi |
 |---|---|
@@ -231,6 +239,17 @@ Indeks skill yang terpasang. Mencetak satu baris per skill dalam bentuk `/trigge
 
 Cocok untuk: membuka sesi baru, memastikan modul mana yang sudah aktif, dan mendeteksi trigger yang saling menimpa sebelum dipakai. Pemanggilannya juga tidak peka kapital: `/skills`, `/Skills`, `/map`, dan `/verify` semuanya sah.
 
+### 07 — Web Research Grounding (`/research`)
+
+Mencari ke mana saja — situs resmi, artikel, jurnal, laporan, forum, sampai media sosial (X/Twitter, Reddit, TikTok, YouTube, Instagram, Telegram) — lalu memakai temuan itu sebagai **fondasi** jawaban, bukan sebagai isi jawaban. Bukti terkuat yang menopang klaim, dan sumber resmi selalu didahulukan di atas artikel yang merangkumnya. Yang keluar adalah jawaban langsung dalam prosa biasa: tanpa blok bagian, tanpa label tier, tanpa daftar tautan, tanpa basa-basi metode. Tautan hanya muncul kalau kamu memintanya.
+
+| Perintah | Fungsi |
+|---|---|
+| `/research` | Aktifkan skill; cari, timbang bukti, baca, lalu jawab polos tanpa framing |
+| `/Sources` | Cetak jejak audit: kueri yang dipakai, halaman yang benar-benar dibuka, apa yang didukung masing-masing, dan apa yang ditolak beserta alasannya |
+
+Cocok untuk: harga/rilis/kebijakan terkini, cek kabar yang beredar, reaksi publik, verifikasi klaim viral, fakta spesifik soal produk/orang/lembaga. Bukan untuk korpus tertutup (itu `01`) atau kajian pustaka akademik (itu skill inti).
+
 ### Skill inti (`notebook-source-guide`)
 
 Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `/Thesis`, `/Deep-think`, serta kombinasinya (`/Deep-think && /Thesis`) untuk sintesis akademik dan audit atribusi.
@@ -248,6 +267,7 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Uji argumen, cari titik lemah tesis/rencana | `03-red-team-demolisher.md` (`/rtd`) |
 | Cek konsistensi tabel/angka, audit statistik & inferensi | `04-data-statistics-auditor.md` (`/dsta`) |
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
+| Butuh fakta terkini dari web + medsos sebagai dasar jawaban, output tanpa framing | `07-web-research-grounding.md` (`/research`) |
 | Mencetak daftar skill terpasang beserta fungsi singkatnya | `06-skill-registry.md` (`/skills`) |
 
 Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul split sekaligus — berurutan boleh (lihat `/Chain` di `00-skill-router.md`), bersamaan tidak, karena justru tabrakan aturan yang ingin dihindari.
@@ -257,12 +277,13 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 ## Versi
 
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.1 (zero-command)
+- `skill-router` — v1.2 (zero-command)
 - `closed-notebook-strict` — v1.0
 - `code-systems-auditor` — v1.0
 - `red-team-demolisher` — v1.0
 - `data-statistics-auditor` — v1.0
 - `academic-prose-compiler` — v1.0
 - `skill-registry` — v1.0
+- `web-research-grounding` — v1.0
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.
