@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.8
+version: 1.9
 requires: base-rule >= 1.0
 ---
 # AI Skill: Meta-Skill Router
@@ -24,6 +24,7 @@ requires: base-rule >= 1.0
 * **No Phantom Modules:** Route only to modules whose definition is actually present in this session or listed in the repository. If the correct module is not loaded, name the file the user must install and stop; never improvise that module's protocol from memory.
 * **Manual-Only Module (`01`):** `01-closed-notebook-strict.md` is never chosen by inference. Only `/cns` (or the user naming the closed-notebook audit in words) puts it to work; a supplied PDF, a pasted report, or a request to "extract/compare these documents" does not activate it. Without `/cns`, answer directly or route by evidence type to the module that fits the material (`04` numbers, `11` notes, `05` prose, `07` outside facts), and mention `/cns` in one plain sentence at most when a sealed corpus audit is plainly the intent. This exception is deliberate: sealing the corpus is a costly, irreversible stance, so it is the user's decision, not the router's.
 * **Explicit Trigger Wins:** A manual slash trigger in the prompt overrides detection entirely. If the user writes `/dsta`, the router routes to `04-data-statistics-auditor.md` even if the surface topic looks like code — the user's declaration outranks the router's inference.
+* **Coding Beats Explanation:** Code, software behaviour, architecture, tooling, debugging, or an engineering decision routes to `02` even when phrased "jelaskan"; `09` explains everything else and bounces such a request back in one line.
 
 ## 1. Operational Mode Routing (Zero-Command)
 * **Always Active — No Invocation Command:** This section declares no activation trigger. Loaded once, the router stays on for the whole session and intercepts every message: `input user → berpikir → buka skill 00 → putuskan perlu modul atau tidak, dan modul apa → proses → output`. The user never types a command to start it.
@@ -47,13 +48,13 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 | Signal in the query | Module selected | Default mode |
 |---|---|---|
 | Writes `/cns`, or names the closed-notebook audit, or asks for a sealed corpus audit explicitly | `01-closed-notebook-strict.md` (manual only) | `/cns` (Normal), `/C-audit`, or `/Extract` |
-| Pastes a code block, error log, or asks for a system design | `02-code-systems-auditor.md` | `/Audit` or `/Architect` |
+| Pastes a code block or error log, asks for a system design, or asks about any coding/software behaviour — even phrased as "explain" | `02-code-systems-auditor.md` | `/Audit` or `/Architect` |
 | Asserts a hypothesis, strong opinion, strategy, or asks for critique | `03-red-team-demolisher.md` | `/Demolish` (`/rtd` if complex) |
 | Supplies a numeric table, percentages, regression, or statistical report | `04-data-statistics-auditor.md` | `/Reconcile` + `/Inference` |
 | Supplies notes/quotes and asks to turn them into academic prose | `05-academic-prose-compiler.md` | `/Compile` or `/Tighten` |
 | Asks about current events, live facts, prices, releases, public reaction, or anything circulating that needs outside sources | `07-web-research-grounding.md` | `/research` |
 | Asks to plan a day or a week, or to prioritize a messy task list | `08-plan-builder.md` | `/Today` or `/Week` |
-| Asks for an explanation, wants to learn or be taught a concept, cannot retain it, or asks for practice questions | `09-concept-tutor.md` | `/learn`, `/Teach`, `/Worked`, `/Review`, `/Fail`, or `/Drill` |
+| Asks to understand a term, mechanism, system, field, or rule, cannot retain it, or asks for practice questions | `09-concept-tutor.md` | `/learn`, `/Explain`, `/Teach`, `/Worked`, `/Review`, `/Fail`, or `/Drill` |
 | Asks which option to choose, or to compare products, tools, paths, or offers | `10-option-comparator.md` | `/compare` or `/Decide` |
 | Supplies meeting, class, or call notes and wants them distilled | `11-note-distiller.md` | `/Minutes` or `/Action` |
 | Asks what something costs, to build a budget, split a bill, or check how long money lasts | `12-budget-planner.md` | `/budget`, `/Split`, or `/Runway` |
@@ -69,6 +70,7 @@ Tie-break rules, applied in this order:
 5. **Inventory versus work:** a question about the toolkit routes to `06`; a question that needs the toolkit routes to the module.
 6. **Everyday versus specialist:** tasks that need no verification gate — planning, explaining, deciding, distilling notes, costing — route to `08`–`12`. The same surface topic with material to audit goes to the specialist first: a budget becomes `04` only when its figures are claimed as data to reconcile, and meeting notes become `01` only when the corpus itself is under audit.
 7. **Unresolvable ambiguity:** ask one clarifying question naming the two candidate modules, and do not start work until the answer arrives.
+8. **Explanation is not a subject:** understanding code goes to `02`, understanding anything else goes to `09`; neither "jelaskan" nor topic vocabulary moves a question across that line.
 
 ## 4. Tahap 3 — Multi-Skill Chaining (Ordered Orchestration)
 One query can carry two intents at once — a statistics table plus a request for discussion prose, or pasted code plus a request to destroy its architecture. In that case chain two modules sequentially.
@@ -101,7 +103,7 @@ One query can carry two intents at once — a statistics table plus a request fo
 * **Hard stop propagation:** if step 1 emits a blocker (`[NOT IN CORPUS]`, `[RAW DATA REQUIRED]`, `[CITATION NEEDED]`, `[UNKNOWN SKILL]`) that starves step 2, stop and report the blocker. Never continue a chain on content the previous step could not establish.
 * **Chains That Are Forbidden (`01 ↮ 07`):** Never chain `01-closed-notebook-strict.md` with `07-web-research-grounding.md`, in either order. `01` seals the corpus — no outside truth unless `/External-Compare` fires inside `01` — while `07` exists to fetch outside truth, so sequencing them smuggles the open web into a sealed audit. When a sealed corpus needs external comparison, run `01` alone under `/External-Compare` and say the seal was lifted on the user's instruction; when open evidence is what the question needs, run `07` alone and treat any upload as supplied material. The pairing is a boundary to report, never a pipeline.
 * **Precedence When Both Are Loaded:** If the core skill (`notebook-source-guide-v4.6.md`) and `07` are both in context, the answer body follows `07`'s unframed display gate — no inline reference pairs, no footnote scaffolding, no source dump — and the core skill's Inline Attribution Standard is honoured through `/Sources`, which carries the exact references. When the core skill runs alone, its inline attribution governs unchanged. Only the display owner changes at the seam; no content gate from either file is dropped.
-* **Chain ceiling:** four steps per run by default, whatever the mix of modules and core-skill modes. Beyond that, split the work into separate turns — a long run multiplies gates past the point where any of them is still checked.
+* **Chain ceiling:** four steps per run, whatever the mix of modules and modes; a long run multiplies gates past the point where any of them is still checked.
 * **No self-verification:** a module may not audit its own output inside the same chain (`05 → 04` on the numbers `05` just wrote is forbidden). Use an independent module, or state that the output is unverified.
 
 ## 5. Structured Output Architecture (Mandatory for `/Matrix` & `/Chain`)
@@ -126,7 +128,7 @@ Before emitting the answer, verify internally that the response satisfies sevent
 11. **Output Shape Preserved:** The routed module's output form is kept intact — `07` answers in plain unframed prose with no section scaffolding, no tier labels, and no source dump, and no other module's output structure was imposed on it.
 12. **Seal Unbroken:** No `01` ↔ `07` chain ran; a sealed corpus stayed sealed, and external verification went through `/External-Compare` or a separate turn instead.
 13. **Combo Framing Chosen, Not Inherited:** In a combo, the answer's shape was chosen for the question, not stitched from two report templates; no module's headers were duplicated, and nothing was imposed on the answer by `00` or `07`, which carry no framing.
-14. **Combo Re-sequenced, Not Configured:** Every run of two or more tokens was resolved to installed skills, ordered by dependency rank instead of the written order, with no invented per-pair configuration.
+14. **Combo Re-sequenced, Not Configured:** Every run of two or more tokens was ordered by dependency rank, not written order, with no invented per-pair configuration.
 15. **Contradiction Named:** A run joining mutually exclusive rules printed the one-line fallacy notice and stopped, instead of executing the contradictory pair.
-16. **Language Mirrors the User:** Every explanation, routing note, and contradiction notice was written in the language of the user's current messages, not the language of the trigger or the module file; only technical identifiers stayed verbatim.
+16. **Language Mirrors the User:** Every explanation, routing note, and contradiction notice used the user's current language, not the trigger's or the file's; only identifiers stayed verbatim.
 17. **Manual-Only Respect:** `01` ran only because `/cns` or an explicit naming of the skill was present; no uploaded document, pasted table, or "extract/compare this" request was treated as consent to seal the corpus.

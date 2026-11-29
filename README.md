@@ -41,7 +41,7 @@ Gemini-Force/
     ├── 06-skill-registry.md               # indeks skill terpasang + fungsi singkat
     ├── 07-web-research-grounding.md       # riset web + medsos, jawaban tanpa framing
     ├── 08-plan-builder.md                 # rencana hari/minggu dari daftar tugas
-    ├── 09-concept-tutor.md                # jelaskan konsep bertahap, 5 metode ajar adaptif + cek paham
+    ├── 09-concept-tutor.md                # pahamkan apa pun: 18 metode ajar dipilih dinamis, koding dialihkan ke 02
     ├── 10-option-comparator.md            # bandingkan opsi, ambil keputusan
     ├── 11-note-distiller.md               # catatan rapat/kuliah → keputusan + aksi
     └── 12-budget-planner.md               # biaya, patungan, runway
@@ -336,20 +336,20 @@ Cocok untuk: hari yang terasa penuh tapi tidak jelas mana yang penting, minggu d
 
 ### 09 — Concept Tutor (`/learn`)
 
-Menjelaskan bertahap dari titik pemahamanmu yang sebenarnya: intuisi → mekanisme → kasus tepi → formalisme, tanpa melompati lapisan. Setiap analogi wajib menyebut di mana ia berhenti benar, setiap istilah teknis dibayar dengan definisi, dan penjelasan ditutup dua-tiga pertanyaan yang menguji pemakaian — bukan "sudah paham?". Ada satu contoh dan satu kasus yang mirip tapi bukan, karena pembeda itulah yang membuat konsep bisa dipakai.
+Bukan cuma untuk pelajaran. `/learn` dipakai untuk apa pun yang ingin kamu pahami: istilah, cara kerja sesuatu, sistem, aturan, konsep abstrak, sampai topik yang kamu temui di jurnal atau rapat. **Topik berbau koding atau software tidak dilayani di sini** — kode, error, arsitektur, alat, debugging, performa, keamanan, atau keputusan teknis langsung dialihkan ke `02-code-systems-auditor.md`, walaupun kamu menulis "jelaskan" atau "apa itu". Tutor menyebut pengalihannya satu baris, lalu `02` yang mengambil alih.
+
+Cara mengajarnya **dinamis, tanpa kerangka tetap**. Tiga masukan yang dipakai: **topiknya apa**, **seberapa rumit**, dan **jawabanmu sendiri**. Dari situ tutor menyusun dua-tiga kandidat metode, lalu menjalankan satu pertanyaan penentu — *"kalau metode ini kuberikan ke orang ini, dia akan lebih paham atau justru makin sulit?"* Kalau jawabannya "makin sulit", metodenya dibuang dan diganti, walaupun metodenya terdengar bagus.
+
+Bentuk jawaban lahir dari situ, bukan dari template. Metode menentukan bagian yang wajib ada (tanya-jawab terarah harus dibuka pertanyaan; contoh penuh harus punya solusi lengkap lalu dilepas bertahap), sedangkan judul, urutan, panjang, analogi, dan gaya bahasa ditentukan tutor per jawaban. Tidak ada delapan bagian wajib yang harus diisi setiap kali.
+
+Metodenya disebut di klausa pertama dan **tidak boleh berganti diam-diam**. Kalau kamu bilang metodenya tidak nyaman, terlalu lambat, terlalu kekanak-kanakan, terlalu abstrak, atau minta "ganti cara", jawaban berikutnya wajib memakai metode lain dan menyebut alasannya satu klausa — tanpa membela pilihan lama, tanpa "coba dulu sekali lagi". Dua percobaan yang tetap gagal juga memaksa ganti metode.
+
+Aturan lain yang mengikat: setiap istilah dijelaskan **sebelum** dipakai (kalau istilahnya tiga atau lebih, ada blok "istilah kunci" 2–4 baris di awal), setiap analogi menyebut titik tempat ia meleset, koreksi menunjuk langkah bukan orangnya, angka efek yang tidak yakin ditulis sebagai arah bukan angka, dan jawaban ditutup paling banyak dua pertanyaan pakai — bukan "sudah paham?". Pengetahuan awal, target, dan waktu tetap dipakai untuk memilih metode, tapi label "gaya belajar" visual/auditori/kinestetik ditolak (`d ≈ 0,04`).
 
 | Perintah | Fungsi |
 |---|---|
-| `/learn` | Aktifkan skill; penjelasan berlapis + contoh + cek pemahaman |
-| `/Explain` | Satu lintasan ringkas: intuisi dan mekanisme saja |
-| `/Drill` | 5–8 soal bertingkat dengan kunci terpisah dan petunjuk per soal |
-
-Cara mengajarnya tidak tetap. Tutor memilih metode berdasarkan **pengetahuan awalmu, jenis materi, dan jawabanmu sendiri** — bukan label "gaya belajar". Bantuan naik-turun mengikuti bukti: dua jawaban benar beruntun menaikkan satu tingkat, satu jawaban salah menurunkannya satu tingkat, dan setiap jawaban menyebut metodenya dalam satu klausa supaya kamu bisa menimpanya.
-
-| Perintah | Fungsi |
-|---|---|
-| `/learn` | Aktifkan skill; penjelasan berlapis + contoh + cek pemahaman |
-| `/Explain` | Satu lintasan ringkas: intuisi dan mekanisme saja |
+| `/learn` | Aktifkan skill; tutor memilih metode sendiri, menyebutnya, lalu mengajar |
+| `/Explain` | Mesin yang sama, dipanggil eksplisit — bukan versi pendek; metode tetap dipilih dan disebut |
 | `/Drill` | 5–8 soal bertingkat dengan kunci terpisah dan petunjuk per soal |
 | `/Profile` | Tetapkan profil belajar (pengetahuan awal, target, waktu) — maksimal dua pertanyaan |
 | `/Teach` | Teach-back: kamu menjelaskan, tutor menunjuk satu celah lalu meminta bagian itu diulang |
@@ -357,9 +357,16 @@ Cara mengajarnya tidak tetap. Tutor memilih metode berdasarkan **pengetahuan awa
 | `/Review` | Jadwal ulangan berjarak (hari ini, +2 hari, +7 hari), soal saja, topik dicampur |
 | `/Fail` | Productive failure: soal dulu, kamu coba, baru solusi kanonik dibandingkan — hanya bila prasyaratmu sudah ada |
 
-Dasar pemilihan (efek rata-rata meta-analisis, bukan janji hasil): ulangan berjarak `d ≈ 0,85` dan latihan mengingat `d ≈ 0,74` paling tinggi; contoh penuh `g ≈ 0,48` paling besar untuk pemula; self-explanation/teach-back `g ≈ 0,46–0,66`; mencoba sebelum diajar `g ≈ 0,36` dan bisa berbalik pada pemula murni, karena itu `/Fail` berpagar. Yang **tidak** dipakai: mencocokkan gaya visual/auditori/kinestetik (`d ≈ 0,04`) dan "piramida belajar" yang tidak punya bukti.
+Delapan belas metode yang tersedia, dikelompokkan menurut fungsinya:
 
-Cocok untuk: konsep kuliah yang belum "nyangkut", istilah di jurnal, topik baru sebelum rapat, persiapan ujian, materi yang cepat lupa, dan konsep yang terasa benar tapi sebenarnya salah ("kenapa sih hasilnya begini?").
+- **Biar paham dari nol** — contoh penuh lalu dilepas, penopang bertahap, gerbang prasyarat (belajar tuntas), konkret ke abstrak.
+- **Biar paham lebih dalam** — menjelaskan dengan kata sendiri (teach-back), menanyakan "kenapa ini benar", perbandingan kasus mirip-tapi-bukan, dua saluran (kata + diagram), memecah dan menandai bagian.
+- **Biar nempel** — latihan mengingat, belajar berjarak, pencampuran topik, pemicu kesadaran diri (yakin vs benar), pertanyaan sebelum materi.
+- **Biar bisa dipakai** — tanya-jawab terarah, gagal dulu baru diajar, menyusun sendiri sebelum dikoreksi, umpan balik spesifik.
+
+Angka yang dipakai sebagai dasar (efek rata-rata meta-analisis, bukan janji hasil): belajar berjarak `d ≈ 0,85` dan latihan mengingat `d ≈ 0,74` paling tinggi; contoh penuh `g ≈ 0,48` paling besar untuk pemula; menjelaskan dengan kata sendiri `g ≈ 0,46–0,66`; mencoba sebelum diajar `g ≈ 0,36` dan bisa berbalik pada pemula murni, karena itu `/Fail` berpagar. Yang **tidak** dimasukkan: metode Sokratik dan teknik Feynman (populer, tapi bukan temuan riset — isinya gabungan metode di atas), peta konsep, bercerita, gamifikasi, pembelajaran penemuan, "piramida belajar", dan pencocokan gaya visual/auditori/kinestetik (`d ≈ 0,04`).
+
+Cocok untuk: konsep kuliah yang belum "nyangkut", istilah asing di jurnal, cara kerja sesuatu yang baru kamu temui, topik baru sebelum rapat, persiapan ujian, materi yang cepat lupa, dan konsep yang terasa benar tapi sebenarnya salah ("kenapa sih hasilnya begini?"). Bukan untuk: review kode, error, atau desain sistem — itu `02`.
 
 ### 10 — Option Comparator (`/compare`)
 
@@ -452,7 +459,7 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
 | Butuh fakta terkini dari web + medsos sebagai dasar jawaban, output tanpa framing | `07-web-research-grounding.md` (`/research`) |
 | Rencana harian/mingguan dari daftar tugas yang berantakan | `08-plan-builder.md` (`/plan`) |
-| Butuh penjelasan bertahap, diajar dengan metode tertentu, atau latihan soal untuk satu konsep | `09-concept-tutor.md` (`/learn`, `/Teach`, `/Worked`, `/Review`, `/Fail`) |
+| Ingin paham apa pun (istilah, cara kerja, sistem) dengan metode ajar yang dipilih AI dan bisa diganti kapan saja | `09-concept-tutor.md` (`/learn`, `/Explain`, `/Teach`, `/Worked`, `/Review`, `/Fail`) |
 | Memilih di antara beberapa opsi (produk, tools, tawaran) | `10-option-comparator.md` (`/compare`) |
 | Catatan rapat/kuliah jadi keputusan + daftar aksi | `11-note-distiller.md` (`/note`) |
 | Biaya, budget, patungan, atau runway | `12-budget-planner.md` (`/budget`) |
@@ -467,7 +474,7 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 
 - `base-rule` — v1.1
 - `notebook-source-guide` — v4.6
-- `skill-router` — v1.8 (zero-command, kecuali `01`)
+- `skill-router` — v1.9 (zero-command, kecuali `01`; koding selalu ke `02`)
 - `closed-notebook-strict` — v1.3 (manual only)
 - `code-systems-auditor` — v1.1
 - `red-team-demolisher` — v1.1
@@ -476,7 +483,7 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 - `skill-registry` — v1.2
 - `web-research-grounding` — v1.4
 - `plan-builder` — v1.2
-- `concept-tutor` — v1.3 (5 metode ajar adaptif)
+- `concept-tutor` — v2.0 (18 metode ajar, dipilih dinamis; koding ke `02`)
 - `option-comparator` — v1.2
 - `note-distiller` — v1.3
 - `budget-planner` — v1.2
