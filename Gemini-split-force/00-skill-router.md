@@ -53,7 +53,7 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 | Supplies notes/quotes and asks to turn them into academic prose | `05-academic-prose-compiler.md` | `/Compile` or `/Tighten` |
 | Asks about current events, live facts, prices, releases, public reaction, or anything circulating that needs outside sources | `07-web-research-grounding.md` | `/research` |
 | Asks to plan a day or a week, or to prioritize a messy task list | `08-plan-builder.md` | `/Today` or `/Week` |
-| Asks for an explanation, wants to learn a concept, or asks for practice questions | `09-concept-tutor.md` | `/learn` or `/Drill` |
+| Asks for an explanation, wants to learn or be taught a concept, cannot retain it, or asks for practice questions | `09-concept-tutor.md` | `/learn`, `/Teach`, `/Worked`, `/Review`, `/Fail`, or `/Drill` |
 | Asks which option to choose, or to compare products, tools, paths, or offers | `10-option-comparator.md` | `/compare` or `/Decide` |
 | Supplies meeting, class, or call notes and wants them distilled | `11-note-distiller.md` | `/Minutes` or `/Action` |
 | Asks what something costs, to build a budget, split a bill, or check how long money lasts | `12-budget-planner.md` | `/budget`, `/Split`, or `/Runway` |

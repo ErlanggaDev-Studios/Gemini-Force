@@ -94,6 +94,15 @@ check('Manual-Only Module' in router, '00: missing manual-only rule for 01')
 check('Uploads PDF/text and asks to extract' not in router,
       '00: 01 is still auto-routed on uploaded documents')
 
+# Adaptive tutoring contract: `09` must expose the five modes and key adaptation
+# on evidence rather than on learning-style labels.
+tutor = texts['Gemini-split-force/09-concept-tutor.md']
+for mode in ('/Profile', '/Teach', '/Worked', '/Review', '/Fail'):
+    check(f'`{mode}`' in tutor, f'09: missing adaptive teaching mode {mode}')
+check('Learning-style matching' in tutor,
+      '09: missing the clause that rejects learning-style matching')
+check('/Fail' in router, '00: router does not list the /Fail route for 09')
+
 if failures:
     print(f'{len(failures)} conformance failure(s):')
     for item in failures:

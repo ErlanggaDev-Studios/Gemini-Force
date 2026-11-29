@@ -41,7 +41,7 @@ Gemini-Force/
     ├── 06-skill-registry.md               # indeks skill terpasang + fungsi singkat
     ├── 07-web-research-grounding.md       # riset web + medsos, jawaban tanpa framing
     ├── 08-plan-builder.md                 # rencana hari/minggu dari daftar tugas
-    ├── 09-concept-tutor.md                # jelaskan konsep bertahap + cek paham
+    ├── 09-concept-tutor.md                # jelaskan konsep bertahap, 5 metode ajar adaptif + cek paham
     ├── 10-option-comparator.md            # bandingkan opsi, ambil keputusan
     ├── 11-note-distiller.md               # catatan rapat/kuliah → keputusan + aksi
     └── 12-budget-planner.md               # biaya, patungan, runway
@@ -344,7 +344,22 @@ Menjelaskan bertahap dari titik pemahamanmu yang sebenarnya: intuisi → mekanis
 | `/Explain` | Satu lintasan ringkas: intuisi dan mekanisme saja |
 | `/Drill` | 5–8 soal bertingkat dengan kunci terpisah dan petunjuk per soal |
 
-Cocok untuk: konsep kuliah yang belum "nyangkut", istilah di jurnal, topik baru sebelum rapat, persiapan ujian.
+Cara mengajarnya tidak tetap. Tutor memilih metode berdasarkan **pengetahuan awalmu, jenis materi, dan jawabanmu sendiri** — bukan label "gaya belajar". Bantuan naik-turun mengikuti bukti: dua jawaban benar beruntun menaikkan satu tingkat, satu jawaban salah menurunkannya satu tingkat, dan setiap jawaban menyebut metodenya dalam satu klausa supaya kamu bisa menimpanya.
+
+| Perintah | Fungsi |
+|---|---|
+| `/learn` | Aktifkan skill; penjelasan berlapis + contoh + cek pemahaman |
+| `/Explain` | Satu lintasan ringkas: intuisi dan mekanisme saja |
+| `/Drill` | 5–8 soal bertingkat dengan kunci terpisah dan petunjuk per soal |
+| `/Profile` | Tetapkan profil belajar (pengetahuan awal, target, waktu) — maksimal dua pertanyaan |
+| `/Teach` | Teach-back: kamu menjelaskan, tutor menunjuk satu celah lalu meminta bagian itu diulang |
+| `/Worked` | Contoh penuh beranotasi → bentuk sama dengan dua bagian kosong → kosong |
+| `/Review` | Jadwal ulangan berjarak (hari ini, +2 hari, +7 hari), soal saja, topik dicampur |
+| `/Fail` | Productive failure: soal dulu, kamu coba, baru solusi kanonik dibandingkan — hanya bila prasyaratmu sudah ada |
+
+Dasar pemilihan (efek rata-rata meta-analisis, bukan janji hasil): ulangan berjarak `d ≈ 0,85` dan latihan mengingat `d ≈ 0,74` paling tinggi; contoh penuh `g ≈ 0,48` paling besar untuk pemula; self-explanation/teach-back `g ≈ 0,46–0,66`; mencoba sebelum diajar `g ≈ 0,36` dan bisa berbalik pada pemula murni, karena itu `/Fail` berpagar. Yang **tidak** dipakai: mencocokkan gaya visual/auditori/kinestetik (`d ≈ 0,04`) dan "piramida belajar" yang tidak punya bukti.
+
+Cocok untuk: konsep kuliah yang belum "nyangkut", istilah di jurnal, topik baru sebelum rapat, persiapan ujian, materi yang cepat lupa, dan konsep yang terasa benar tapi sebenarnya salah ("kenapa sih hasilnya begini?").
 
 ### 10 — Option Comparator (`/compare`)
 
@@ -437,7 +452,7 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
 | Butuh fakta terkini dari web + medsos sebagai dasar jawaban, output tanpa framing | `07-web-research-grounding.md` (`/research`) |
 | Rencana harian/mingguan dari daftar tugas yang berantakan | `08-plan-builder.md` (`/plan`) |
-| Butuh penjelasan bertahap atau latihan soal untuk satu konsep | `09-concept-tutor.md` (`/learn`) |
+| Butuh penjelasan bertahap, diajar dengan metode tertentu, atau latihan soal untuk satu konsep | `09-concept-tutor.md` (`/learn`, `/Teach`, `/Worked`, `/Review`, `/Fail`) |
 | Memilih di antara beberapa opsi (produk, tools, tawaran) | `10-option-comparator.md` (`/compare`) |
 | Catatan rapat/kuliah jadi keputusan + daftar aksi | `11-note-distiller.md` (`/note`) |
 | Biaya, budget, patungan, atau runway | `12-budget-planner.md` (`/budget`) |
@@ -461,7 +476,7 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 - `skill-registry` — v1.2
 - `web-research-grounding` — v1.4
 - `plan-builder` — v1.2
-- `concept-tutor` — v1.2
+- `concept-tutor` — v1.3 (5 metode ajar adaptif)
 - `option-comparator` — v1.2
 - `note-distiller` — v1.3
 - `budget-planner` — v1.2
