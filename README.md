@@ -479,20 +479,20 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 
 ## Versi
 
-- `base-rule` — v1.1
-- `notebook-source-guide` — v4.7 (kontrak `/base` A1–A4; nama berkas tetap `-v4.6` agar tautan instalasi lama tidak putus)
-- `skill-router` — v1.11 (zero-command, kecuali `01`; koding ke `02`, atau mundur bila `02` tak terpasang)
+- `base-rule` — v1.2
+- `notebook-source-guide` — v4.8 (kontrak `/base` A1–A4; nama berkas tetap `-v4.6` agar tautan instalasi lama tidak putus)
+- `skill-router` — v1.12 (zero-command, kecuali `01`; koding ke `02`, atau mundur bila `02` tak terpasang)
 - `closed-notebook-strict` — v1.4 (manual only; `/External-Compare` membuka segel untuk satu perbandingan)
-- `code-systems-auditor` — v1.2 (audit + zona belajar `/learn-code`, `/explain-code`, `/teach-code`)
+- `code-systems-auditor` — v1.3 (audit + zona belajar `/learn-code`, `/explain-code`, `/teach-code`)
 - `red-team-demolisher` — v1.1
 - `data-statistics-auditor` — v1.1
-- `academic-prose-compiler` — v1.1
+- `academic-prose-compiler` — v1.2
 - `skill-registry` — v1.2
-- `web-research-grounding` — v1.4
-- `plan-builder` — v1.2
-- `concept-tutor` — v2.2 (18 metode ajar, dipilih dinamis; koding ke `02` lewat `/learn-code`, atau mundur bila `02` tak terpasang)
-- `option-comparator` — v1.2
-- `note-distiller` — v1.3
-- `budget-planner` — v1.2
+- `web-research-grounding` — v1.5
+- `plan-builder` — v1.3
+- `concept-tutor` — v2.3 (18 metode ajar, dipilih dinamis; koding ke `02` lewat `/learn-code`, atau mundur bila `02` tak terpasang)
+- `option-comparator` — v1.3
+- `note-distiller` — v1.4
+- `budget-planner` — v1.3
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.

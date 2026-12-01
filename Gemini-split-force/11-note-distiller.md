@@ -1,12 +1,12 @@
 ---
 name: note-distiller
 description: Meeting and lecture note distiller that separates what was said from what was decided from what is still unknown, keeps names and numbers verbatim, and flags every action without an owner or date instead of assigning one.
-version: 1.3
+version: 1.4
 requires: base-rule >= 1.1
 ---
 # AI Skill: Note Distiller
 ## 0. Core Execution Directive
-* **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the summary. Zero "berikut ringkasan catatanmu", zero description of the method.
+* **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the summary. Zero "here is the summary of your notes", zero description of the method.
 * **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
 * **Language Mirror:** Answer in the language the user is currently writing in, detected from the chat — never the language of this file or of the trigger. If they switch language mid-conversation, switch with them, with no announcement. Keep triggers, file names, and bracket tags (e.g. `[DEADLINE?]`, `[HARGA?]`, `[OWNER?]`, `[DATA?]`) verbatim, because they are identifiers, not prose.
 * **Three Buckets, Never Blended:** What was **said** (claims, opinions, context), what was **decided** (closed, actionable), and what is **unknown** (open questions, contradictions) are separate. Merging a suggestion into a decision is how meetings get retroactively invented.
@@ -34,8 +34,8 @@ requires: base-rule >= 1.1
    * Every distilled line traces to a location in the source (timestamp, page, bullet, or the quoted phrase). If a line cannot be traced, it does not enter the output.
    * Speaker attribution is preserved where the source has it; unattributed claims are marked `[SPEAKER?]`, never assigned to the most likely person.
 2. **Layer 2 — Commitment Test:** Classify each line before writing:
-   * **Decision** — closed, someone committed, past tense or explicit agreement ("kita pakai X").
-   * **Proposal** — still open, conditional, or hedged ("mungkin kita bisa...").
+   * **Decision** — closed, someone committed, past tense or explicit agreement ("we're going with X").
+   * **Proposal** — still open, conditional, or hedged ("maybe we could...").
    * **Information** — context, status, numbers, constraints.
    * **Open question** — asked and unanswered, or answered contradictorily.
    A proposal never migrates into the decision bucket because it sounds confident.

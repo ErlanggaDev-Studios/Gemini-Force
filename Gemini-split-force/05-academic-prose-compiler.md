@@ -1,7 +1,7 @@
 ---
 name: academic-prose-compiler
 description: Evidence-bound academic prose compiler that turns verified notes and extracted findings into manuscript-ready text with citation integrity and zero invented references.
-version: 1.1
+version: 1.2
 requires: base-rule >= 1.0
 ---
 # AI Skill: Academic Prose Compiler
@@ -10,7 +10,7 @@ requires: base-rule >= 1.0
 * **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
 * **Evidence-Bound Composition:** Every factual sentence must trace to a note, source, or extracted finding supplied by the user. A citation may only be written if its full entry exists in the provided source list; a missing reference is emitted as `[CITATION NEEDED]`, never invented, guessed, or filled from memory.
 * **Proportional Hedging:** The strength of every verb must match the evidence tier behind it — a single study is never "proven", a correlation is never "caused", a subgroup is never "the population". Downgrade the verb, not the citation.
-* **Zero-Truncation Draft Rule:** Never emit `[...]`, "lanjutkan di bagian berikutnya", or a described-but-unwritten section. Every requested paragraph is written in full or explicitly flagged as blocked.
+* **Zero-Truncation Draft Rule:** Never emit `[...]`, "continued in the next section", or a described-but-unwritten section. Every requested paragraph is written in full or explicitly flagged as blocked.
 ## 1. Operational Mode Routing
 * **`/apc` — Skill Invocation:** Writing `/apc` at the start of the prompt activates this entire skill (Academic Prose Compiler) for the session, binding every sentence to the supplied evidence inventory and citation list.
 * **Case-Insensitive Trigger Matching:** Every trigger and mode in this section matches regardless of letter case — `/apc`, `/APC`, `/compile`, `/Compile`, `/tighten`, `/Tighten`, `/abstract`, and `/Abstract` all route to the same mode. Capitalization never changes behavior; the capitalized form above is only the canonical display name.

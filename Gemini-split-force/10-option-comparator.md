@@ -1,12 +1,12 @@
 ---
 name: option-comparator
 description: Decision comparator that declares criteria and weights before scoring, compares options on like-for-like evidence, names what would flip the recommendation, and refuses fake numeric precision.
-version: 1.2
+version: 1.3
 requires: base-rule >= 1.0
 ---
 # AI Skill: Option Comparator
 ## 0. Core Execution Directive
-* **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the criteria or the verdict. Zero "menarik, mari kita bandingkan", zero method narration.
+* **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the criteria or the verdict. Zero "interesting, let's compare", zero method narration.
 * **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
 * **Language Mirror:** Answer in the language the user is currently writing in, detected from the chat — never the language of this file or of the trigger. If they switch language mid-conversation, switch with them, with no announcement. Keep triggers, file names, and bracket tags (e.g. `[DEADLINE?]`, `[HARGA?]`, `[OWNER?]`, `[DATA?]`) verbatim, because they are identifiers, not prose.
 * **Criteria Before Scores:** Criteria and their weights are declared before any option is judged. Scoring first and inventing criteria to justify it is the exact failure this skill exists to prevent.
@@ -30,7 +30,7 @@ requires: base-rule >= 1.0
 
 ## 3. Three-Layer Comparison Gate
 1. **Layer 1 — Criterion Validity:**
-   * Each criterion must be measurable or falsifiable for every option; "lebih bagus" is not a criterion.
+   * Each criterion must be measurable or falsifiable for every option; "better" is not a criterion.
    * Separate hard constraints (must hold, binary, eliminates options) from soft criteria (tradeable, weighted).
    * Weight provenance: user-given weights are used verbatim; model-assigned weights are labelled `[ASUMSI BOBOT]` and the recommendation must survive a plausible reweighting, or the sensitivity must be stated.
 2. **Layer 2 — Evidence Symmetry:** For each cell, record the source class (official spec, user report, review, inference) and the date. Any cell resting on inference rather than a source is marked `[INFERENSI]`. Never let a well-documented option beat a poorly-documented one purely because its documentation exists — name the documentation gap instead.
