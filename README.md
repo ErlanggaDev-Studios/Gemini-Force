@@ -34,7 +34,7 @@ Gemini-Force/
 └── Gemini-split-force/
     ├── 00-skill-router.md                 # router otomatis: deteksi intensi → modul
     ├── 01-closed-notebook-strict.md       # audit korpus tertutup
-    ├── 02-code-systems-auditor.md         # audit kode & arsitektur sistem
+    ├── 02-code-systems-auditor.md         # audit + belajar kode & arsitektur
     ├── 03-red-team-demolisher.md          # penghancur argumen / anti-sycophancy
     ├── 04-data-statistics-auditor.md      # rekonsiliasi angka & validitas inferensi
     ├── 05-academic-prose-compiler.md      # penulis prosa akademik berbasis bukti
@@ -245,20 +245,26 @@ AI hanya bicara berdasarkan dokumen yang kamu unggah. Tidak ada internet, tidak 
 | `/cns` | Aktifkan skill; jawaban langsung terikat korpus yang diunggah |
 | `/C-audit` | Sintesis multi-dokumen: bandingkan metodologi, temukan kontradiksi antar-file |
 | `/Extract` | Ekstraksi penuh tanpa potong: semua tabel, persamaan, definisi, footnote |
+| `/External-Compare` | Buka segel untuk satu perbandingan; fakta luar ditandai `[EXTERNAL: sumber, tanggal]` dan tidak menutupi `[NOT IN CORPUS]` |
 
 Cocok untuk: audit kontrak, naskah sensitif, NotebookLM, telaah PDF tertutup.
 
 ### 02 — Code & Systems Auditor (`/csa`)
 
-Mengubah AI menjadi auditor arsitektur perangkat lunak: menolak kode malas/terpotong, menurunkan kompleksitas Big-O secara eksplisit, dan menekan kasus tepi (null, overflow, race condition, deadlock).
+Mengubah AI menjadi auditor arsitektur perangkat lunak: menolak kode malas/terpotong, menurunkan kompleksitas Big-O secara eksplisit, dan menekan kasus tepi (null, overflow, race condition, deadlock). Sejak v1.2 berkas ini juga punya zona belajar untuk koding, arsitektur, dan alur kerja aplikasi — cara kerjanya mirip `09`, tapi metode ajar dan aturan buktinya khas kode.
 
 | Perintah | Fungsi |
 |---|---|
 | `/csa` | Aktifkan skill; diagnosis akar masalah + implementasi utuh |
 | `/Audit` | Audit baris-per-baris: kerentanan, konkurensi, memori, edge case |
 | `/Architect` | Desain sistem dari batasan hardware/jaringan & modus kegagalan, sebelum menulis kode |
+| `/learn-code` | Pahami kode/arsitektur/alur kerja aplikasi; satu metode ajar dipilih dan disebut alasannya |
+| `/explain-code` | Sama seperti `/learn-code`, tapi dipanggil eksplisit dan pertanyaan penutup opsional |
+| `/teach-code` | Kamu menjelaskan dulu, AI menunjuk satu celah lalu meminta bagian itu diulang |
 
-Cocok untuk: code review, refactor, desain sistem, analisis performa.
+Aturan penting di zona belajar: kode yang diklaim bisa dijalankan harus utuh, potongan kode harus diberi label, dan AI dilarang mengarang nama fungsi, flag, config, atau perilaku library. Kalau kode contoh bukan milikmu, ia harus disebut "contoh".
+
+Cocok untuk: code review, refactor, desain sistem, analisis performa, belajar koding, dan memahami cara kerja aplikasi orang lain.
 
 ### 03 — Red-Team Demolisher (`/rtd`)
 
@@ -336,7 +342,7 @@ Cocok untuk: hari yang terasa penuh tapi tidak jelas mana yang penting, minggu d
 
 ### 09 — Concept Tutor (`/learn`)
 
-Bukan cuma untuk pelajaran. `/learn` dipakai untuk apa pun yang ingin kamu pahami: istilah, cara kerja sesuatu, sistem, aturan, konsep abstrak, sampai topik yang kamu temui di jurnal atau rapat. **Topik berbau koding atau software tidak dilayani di sini** — kode, error, arsitektur, alat, debugging, performa, keamanan, atau keputusan teknis langsung dialihkan ke `02-code-systems-auditor.md`, walaupun kamu menulis "jelaskan" atau "apa itu". Tutor menyebut pengalihannya satu baris, lalu `02` yang mengambil alih.
+Bukan cuma untuk pelajaran. `/learn` dipakai untuk apa pun yang ingin kamu pahami: istilah, cara kerja sesuatu, sistem, aturan, konsep abstrak, sampai topik yang kamu temui di jurnal atau rapat. **Topik berbau koding atau software tidak dilayani di sini** — kode, error, arsitektur, alat, debugging, performa, keamanan, atau keputusan teknis langsung dialihkan ke `02-code-systems-auditor.md`, walaupun kamu menulis "jelaskan" atau "apa itu". Tutor menyebut pengalihannya satu baris, lalu `02` yang mengambil alih. Kalau file `02` tidak terpasang, tutor tidak memblokir: untuk permintaan itu skill ini mundur sepenuhnya dan AI menjawab dengan kemampuannya sendiri — tanpa label metode, tanpa menyuruh memasang file, tanpa pura-pura menjadi auditor.
 
 Cara mengajarnya **dinamis, tanpa kerangka tetap**. Tiga masukan yang dipakai: **topiknya apa**, **seberapa rumit**, dan **jawabanmu sendiri**. Dari situ tutor menyusun dua-tiga kandidat metode, lalu menjalankan satu pertanyaan penentu — *"kalau metode ini kuberikan ke orang ini, dia akan lebih paham atau justru makin sulit?"* Kalau jawabannya "makin sulit", metodenya dibuang dan diganti, walaupun metodenya terdengar bagus.
 
@@ -454,12 +460,13 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Riset literatur, verifikasi jurnal, tinjauan pustaka | `notebook-source-guide-v4.6.md` |
 | Audit satu/beberapa dokumen tertutup, tanpa akses luar — **hanya manual**, tulis `/cns` | `01-closed-notebook-strict.md` (`/cns`) |
 | Review kode, performa, keamanan, desain sistem | `02-code-systems-auditor.md` (`/csa`) |
+| Ingin paham kode, arsitektur, atau alur kerja aplikasi | `02-code-systems-auditor.md` (`/learn-code`, `/explain-code`, `/teach-code`) |
 | Uji argumen, cari titik lemah tesis/rencana | `03-red-team-demolisher.md` (`/rtd`) |
 | Cek konsistensi tabel/angka, audit statistik & inferensi | `04-data-statistics-auditor.md` (`/dsta`) |
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
 | Butuh fakta terkini dari web + medsos sebagai dasar jawaban, output tanpa framing | `07-web-research-grounding.md` (`/research`) |
 | Rencana harian/mingguan dari daftar tugas yang berantakan | `08-plan-builder.md` (`/plan`) |
-| Ingin paham apa pun (istilah, cara kerja, sistem) dengan metode ajar yang dipilih AI dan bisa diganti kapan saja | `09-concept-tutor.md` (`/learn`, `/Explain`, `/Teach`, `/Worked`, `/Review`, `/Fail`) |
+| Ingin paham apa pun selain koding (istilah, cara kerja, sistem) dengan metode ajar yang dipilih AI dan bisa diganti kapan saja | `09-concept-tutor.md` (`/learn`, `/Explain`, `/Teach`, `/Worked`, `/Review`, `/Fail`) |
 | Memilih di antara beberapa opsi (produk, tools, tawaran) | `10-option-comparator.md` (`/compare`) |
 | Catatan rapat/kuliah jadi keputusan + daftar aksi | `11-note-distiller.md` (`/note`) |
 | Biaya, budget, patungan, atau runway | `12-budget-planner.md` (`/budget`) |
@@ -473,17 +480,17 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 ## Versi
 
 - `base-rule` — v1.1
-- `notebook-source-guide` — v4.6
-- `skill-router` — v1.9 (zero-command, kecuali `01`; koding selalu ke `02`)
-- `closed-notebook-strict` — v1.3 (manual only)
-- `code-systems-auditor` — v1.1
+- `notebook-source-guide` — v4.7 (kontrak `/base` A1–A4; nama berkas tetap `-v4.6` agar tautan instalasi lama tidak putus)
+- `skill-router` — v1.11 (zero-command, kecuali `01`; koding ke `02`, atau mundur bila `02` tak terpasang)
+- `closed-notebook-strict` — v1.4 (manual only; `/External-Compare` membuka segel untuk satu perbandingan)
+- `code-systems-auditor` — v1.2 (audit + zona belajar `/learn-code`, `/explain-code`, `/teach-code`)
 - `red-team-demolisher` — v1.1
 - `data-statistics-auditor` — v1.1
 - `academic-prose-compiler` — v1.1
 - `skill-registry` — v1.2
 - `web-research-grounding` — v1.4
 - `plan-builder` — v1.2
-- `concept-tutor` — v2.0 (18 metode ajar, dipilih dinamis; koding ke `02`)
+- `concept-tutor` — v2.2 (18 metode ajar, dipilih dinamis; koding ke `02` lewat `/learn-code`, atau mundur bila `02` tak terpasang)
 - `option-comparator` — v1.2
 - `note-distiller` — v1.3
 - `budget-planner` — v1.2

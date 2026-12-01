@@ -11,7 +11,7 @@ import sys
 
 ROOT = '.'
 SKILLS = ['base-rule.md', 'notebook-source-guide-v4.6.md'] + sorted(glob.glob('Gemini-split-force/*.md'))
-MODULES = [p for p in SKILLS if p.startswith('Gemini-split-force/')]
+MODULES = [p for p in SKILLS if p != 'base-rule.md']
 BASE_ANCHOR = re.compile(r'requires:\s*base-rule\s*>=\s*(\d+\.\d+)')
 failures = []
 
@@ -54,7 +54,7 @@ for path in MODULES:
         check(float(anchor.group(1)) >= 1.0, f'{path}: requires base-rule < 1.0')
     for article in ('A1', 'A2', 'A3'):
         check(article in text, f'{path}: does not cite {article}')
-    if re.search(r'/(01|07|11)-', path):
+    if re.search(r'/(01|07|11)-|notebook-source-guide', path):
         check('A4' in text, f'{path}: ingests untrusted content but does not cite A4')
 
 # The constitution owns the article text.

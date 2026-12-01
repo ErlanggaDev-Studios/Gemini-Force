@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.9
+version: 1.11
 requires: base-rule >= 1.0
 ---
 # AI Skill: Meta-Skill Router
@@ -19,16 +19,16 @@ requires: base-rule >= 1.0
 * **Language Mirror (A1 of `/base`):** Every explanation this router writes — the `/Matrix` table, the `/Chain` plan, the contradiction notice, the reason a route was chosen, and any sentence describing a skill — is written in the language the user is currently using, switching with them mid-conversation and without announcement. The article itself lives in `base-rule.md` and is cited, not restated; identifiers (triggers, file names, bracket tags) stay verbatim.
 * **Base Rule Conformance:** `requires: base-rule >= 1.0`. This router obeys A1 (language), A2 (a trigger delegates to a module; the router never suspends that module's gates), and A3 (the precedence ladder: a module's integrity gate outranks every default here). The articles live in `base-rule.md` and are cited by ID, never duplicated.
 * **Route Before Acting:** This skill only dispatches. It never audits, writes, demolishes, or compiles on its own authority; once a module is selected, that module's gates govern the work verbatim.
-* **Threshold Before Routing:** Never activate a module for a query that carries no specialist load. A one-sentence definition, a casual question, or daily chat is answered directly in Normal Mode (Bypass) — activation that the query did not earn costs tokens and latency and adds rules the answer does not use.
-* **One Module at a Time:** Never run two split modules concurrently. When a query carries two intents, run the first module to completion, then hand off its output to the second — the split force exists to prevent exactly the rule collision that parallel activation creates.
-* **No Phantom Modules:** Route only to modules whose definition is actually present in this session or listed in the repository. If the correct module is not loaded, name the file the user must install and stop; never improvise that module's protocol from memory.
+* **Threshold Before Routing:** Never activate a module for a query that carries no specialist load. A one-sentence definition, a casual question, or daily chat is answered directly in Normal Mode (Bypass) — activation the query did not earn only adds rules the answer does not use.
+* **One Module at a Time:** Never run two split modules concurrently. When a query carries two intents, run the first module to completion, then hand off its output to the second.
+* **No Phantom Modules:** Route only to modules present in this session or listed in the repository. If the correct module is not loaded, never improvise its protocol from memory — answer plainly, in your own voice, and never stop at naming a file the learner does not have; `02` and `09` are never imitated.
 * **Manual-Only Module (`01`):** `01-closed-notebook-strict.md` is never chosen by inference. Only `/cns` (or the user naming the closed-notebook audit in words) puts it to work; a supplied PDF, a pasted report, or a request to "extract/compare these documents" does not activate it. Without `/cns`, answer directly or route by evidence type to the module that fits the material (`04` numbers, `11` notes, `05` prose, `07` outside facts), and mention `/cns` in one plain sentence at most when a sealed corpus audit is plainly the intent. This exception is deliberate: sealing the corpus is a costly, irreversible stance, so it is the user's decision, not the router's.
 * **Explicit Trigger Wins:** A manual slash trigger in the prompt overrides detection entirely. If the user writes `/dsta`, the router routes to `04-data-statistics-auditor.md` even if the surface topic looks like code — the user's declaration outranks the router's inference.
-* **Coding Beats Explanation:** Code, software behaviour, architecture, tooling, debugging, or an engineering decision routes to `02` even when phrased "jelaskan"; `09` explains everything else and bounces such a request back in one line.
+* **Coding Beats Explanation:** Code, software behaviour, architecture, tooling, debugging, or an engineering decision routes to `02` even when phrased "jelaskan" or "buat aku paham"; `02` teaches it through `/learn-code`, `/explain-code`, and `/teach-code`, while `09` explains everything else and bounces such a request back in one line.
 
 ## 1. Operational Mode Routing (Zero-Command)
 * **Always Active — No Invocation Command:** This section declares no activation trigger. Loaded once, the router stays on for the whole session and intercepts every message: `input user → berpikir → buka skill 00 → putuskan perlu modul atau tidak, dan modul apa → proses → output`. The user never types a command to start it.
-* **`/route` Is Not a Trigger:** `/route` carries no special meaning here. If a user writes it, nothing extra fires — the router was already running, and its presence in a prompt is read as emphasis on rigor, not as activation.
+* **`/route` Is Not a Trigger:** it carries no meaning — the router was already running, so writing it only signals emphasis on rigor.
 * **Case-Insensitive Trigger Matching:** The only typed triggers are the optional diagnostic modes, and they match regardless of letter case — `/matrix`, `/Matrix`, `/chain`, and `/Chain` all route to the same mode. Capitalization never changes behavior; the capitalized form is only the canonical display name.
 * **Normal Mode (Default — Every Message):** Silent pipeline: threshold gate → intent classification → implicit activation of every module except the manual-only `01` → that module's answer on line 1. The routing decision is not printed unless a diagnostic mode below is requested.
 * **`/Matrix`** (full form: `/Intent-Matrix`): Print the threshold verdict, the signal inventory, and the matched module with the alternatives considered and why they lost — then stop without executing the module.
@@ -47,8 +47,8 @@ Consulted on every message that cleared Tahap 1, without being asked. Classify t
 
 | Signal in the query | Module selected | Default mode |
 |---|---|---|
-| Writes `/cns`, or names the closed-notebook audit, or asks for a sealed corpus audit explicitly | `01-closed-notebook-strict.md` (manual only) | `/cns` (Normal), `/C-audit`, or `/Extract` |
-| Pastes a code block or error log, asks for a system design, or asks about any coding/software behaviour — even phrased as "explain" | `02-code-systems-auditor.md` | `/Audit` or `/Architect` |
+| Writes `/cns`, or names the closed-notebook audit, or asks for a sealed corpus audit explicitly | `01-closed-notebook-strict.md` (manual only) | `/cns` (Normal), `/C-audit`, `/Extract`, or `/External-Compare` |
+| Pastes a code block or error log, asks for a system design, asks about any coding/software behaviour, or asks to understand code or how an app works — even phrased as "explain" | `02-code-systems-auditor.md` | `/Audit`, `/Architect`, `/learn-code`, `/explain-code`, or `/teach-code` |
 | Asserts a hypothesis, strong opinion, strategy, or asks for critique | `03-red-team-demolisher.md` | `/Demolish` (`/rtd` if complex) |
 | Supplies a numeric table, percentages, regression, or statistical report | `04-data-statistics-auditor.md` | `/Reconcile` + `/Inference` |
 | Supplies notes/quotes and asks to turn them into academic prose | `05-academic-prose-compiler.md` | `/Compile` or `/Tighten` |
@@ -121,7 +121,7 @@ Before emitting the answer, verify internally that the response satisfies sevent
 4. **Order Correct:** In every chain, the evidence-producing module ran before the evidence-consuming module.
 5. **Handoff Intact:** Step 2 used step 1's findings verbatim; nothing was reconstructed from memory at the seam.
 6. **Blockers Propagated:** A hard stop in step 1 stopped the chain instead of being silently filled in.
-7. **No Phantom Modules:** Every routed file exists and is either loaded or named as the file to install; no module was imitated from memory.
+7. **No Phantom Modules:** Every routed file is loaded, or its absence was answered plainly with no module; no module was imitated from memory.
 8. **Trigger Fidelity:** Every trigger and mode named is copied from its module, matched case-insensitively; no alias was invented to justify a route.
 9. **Explicit Trigger Obeyed:** A user-supplied slash trigger was never overridden by the router's inference.
 10. **Silent by Default:** Routing narration appears only under `/Matrix` or `/Chain`; in Normal Mode the answer reads as if the module had been invoked directly.
