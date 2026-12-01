@@ -29,7 +29,7 @@ RULE_BUDGET = {
     '00-diagnostics.md': 14,
     '01-closed-notebook-strict.md': 12,
     '02-code-systems-auditor.md': 12,
-    '02-learning-zone.md': 24,
+    '02-learning-zone.md': 25,  # Increased by 1 for beginner-first calibration rule
     '03-red-team-demolisher.md': 7,
     '04-data-statistics-auditor.md': 28,
     '05-academic-prose-compiler.md': 22,
