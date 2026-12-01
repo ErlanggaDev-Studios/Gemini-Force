@@ -35,7 +35,8 @@ Gemini-Force/
 ├── evals/                                 # set uji 200 prompt + skrip penilai
 ├── tools/                                 # check-conformance.py, build-plaintext.py
 └── Gemini-split-force/
-    ├── 00-skill-router.md                 # router otomatis: deteksi intensi → modul
+    ├── 00-skill-router.md                 # router otomatis: deteksi intensi → modul (selalu termuat)
+    ├── 00-diagnostics.md                  # lampiran opsional: /Matrix, /Chain, tabel fallacy, gerbang penuh
     ├── 01-closed-notebook-strict.md       # audit korpus tertutup
     ├── 02-code-systems-auditor.md         # audit kode: diagnosis, Big-O, keamanan, desain
     ├── 02-learning-zone.md                # zona belajar kode: 10 metode ajar, arsitektur, alur kerja
@@ -72,6 +73,7 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 | Base Rule | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/base-rule.md` |
 | Skill inti | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/notebook-source-guide-v4.6.md` |
 | 00 Skill Router | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-skill-router.md` |
+| 00 Diagnostics (opsional) | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-diagnostics.md` |
 | 01 Closed-Notebook | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/01-closed-notebook-strict.md` |
 | 02 Code & Systems | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-code-systems-auditor.md` |
 | 02 Learning Zone | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-learning-zone.md` |
@@ -169,6 +171,8 @@ https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/ma
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-skill-router.md
 
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-diagnostics.md
+
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/01-closed-notebook-strict.md
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-code-systems-auditor.md
@@ -226,17 +230,19 @@ Konstitusi yang dipatuhi semua skill, modul split maupun skill inti. Isinya seng
 | `/base` | Aktifkan konstitusi secara senyap; tidak mencetak apa pun |
 | `/Rules` | Cetak A1–A3 apa adanya, tanpa komentar |
 
-Setiap skill membawa `requires: base-rule >= 1.0` plus satu klausa rujukan A1/A2/A3, dan klausa itu tetap mengikat walaupun `/base` tidak terpasang — jadi instalasi satu modul tidak pernah jadi tanpa aturan.
+Setiap skill membawa `requires: base-rule >= 1.3` plus satu klausa rujukan A1–A4, dan klausa itu tetap mengikat walaupun `/base` tidak terpasang — jadi instalasi satu modul tidak pernah jadi tanpa aturan.
 
 ### 00 — Skill Router (otomatis, tanpa perintah)
 
 **Zero-command:** cukup pasang file ini sekali, tidak ada perintah untuk mengaktifkannya. Setiap pesan yang kamu kirim lewat alur yang sama: `input → AI berpikir → membuka skill 00 → memutuskan perlu modul atau tidak, dan modul apa → proses → output`. Router menilai dulu apakah pertanyaan memang butuh protokol berat: obrolan ringan dan definisi satu kalimat dijawab langsung (Bypass) supaya token tidak habis untuk aturan yang tidak dipakai. Kalau perlu, ia memetakan intensi ke modul yang tepat — dokumen tertutup ke `01` **hanya bila kamu menulis `/cns`**, kode ke `02`, argumen ke `03`, angka ke `04`, catatan jadi prosa ke `05`, tinjauan literatur ke skill inti — fakta terkini dan yang beredar ke `07`, dan merangkai dua modul berurutan kalau satu pertanyaan membawa dua intensi (misalnya `04` lalu `05`, atau `02` lalu `03`). Pertanyaan yang menyentuh fakta bergerak cepat — berita, harga, versi/patch, jadwal, pejabat, reaksi publik — dihitung sebagai beban tinggi, jadi tidak lagi lolos sebagai Bypass dan `07` ikut terpanggil otomatis. Bahasa keluaran mengikuti bahasamu, bukan bahasa trigger atau bahasa file: semua modul ditulis dalam bahasa Inggris, tapi penjelasan, jawaban, dan notis fallacy keluar dalam bahasa yang sedang kamu pakai di chat — dan ikut berganti kalau kamu berganti bahasa.
 
-| Perintah | Fungsi |
-|---|---|
-| _(tanpa perintah)_ | Aktif sejak dipasang; semua pesan dirutekan otomatis ke modul yang tepat |
-| `/Matrix` | Cetak tabel ambang batas + pemetaan intensi dan modul yang dipilih, tanpa menjalankannya |
-| `/Chain` | Cetak rencana rantai dua modul berurutan, lalu langsung jalankan langkah pertama |
+Sejak v2.0 router dipecah dua. `00-skill-router.md` adalah bagian yang **selalu termuat** — ambang batas, tabel rute, urutan rantai, dan gerbang 10 butir — dan sudah cukup untuk pemakaian normal. `00-diagnostics.md` berisi mode diagnostik dan tabel kasus fallacy; pasang hanya kalau kamu memakai `/Matrix` atau `/Chain`, karena file itu tidak pernah dibuka untuk pesan biasa.
+
+| Perintah | Berkas | Fungsi |
+|---|---|---|
+| _(tanpa perintah)_ | `00-skill-router.md` | Aktif sejak dipasang; semua pesan dirutekan otomatis ke modul yang tepat |
+| `/Matrix` | `00-diagnostics.md` | Cetak tabel ambang batas + pemetaan intensi dan modul yang dipilih, tanpa menjalankannya |
+| `/Chain` | `00-diagnostics.md` | Cetak rencana rantai dua modul berurutan, lalu langsung jalankan langkah pertama |
 | `/ModulA+ModulB` | Kombo manual, mis. `/research+apc`: jalankan dua modul berurutan tanpa perlu menunggu router menebak |
 
 Cocok untuk: dipasang sebagai satu-satunya modul, lalu biarkan ia yang memanggil sisanya. `/route` tidak diperlukan — menuliskannya tidak mengubah apa pun karena router sudah berjalan. Dua mode diagnostik di atas tetap tidak peka kapital: `/matrix` dan `/chain` sama sahnya dengan bentuk berkapital.
@@ -524,7 +530,8 @@ Skrip memakai endpoint yang kompatibel OpenAI (`OPENAI_API_KEY`, opsional `OPENA
 
 - `base-rule` — v1.3 (A1–A4 + tangga prioritas isi + pintu keluar anti-macet; kontrak hanya hidup di sini)
 - `notebook-source-guide` — v4.9 (kontrak `/base` A1–A4; nama berkas tetap `-v4.6` agar tautan instalasi lama tidak putus)
-- `skill-router` — v1.13 (zero-command, kecuali `01`; audit ke `02`, belajar kode ke `02-learning-zone.md`)
+- `skill-router` — v2.0 (inti selalu termuat: ambang batas, tabel rute, urutan rantai, gerbang 10 butir)
+- `skill-router-diagnostics` — v1.0 (opsional: `/Matrix`, `/Chain`, tabel fallacy, gerbang penuh 17 butir)
 - `closed-notebook-strict` — v1.5 (manual only; `/External-Compare` membuka segel untuk satu perbandingan)
 - `code-systems-auditor` — v1.4 (audit saja; mengajar kode pindah ke `code-learning-zone`)
 - `code-learning-zone` — v1.0 (10 metode ajar kode, tiga sumber sah, gerbang 10 invarian)

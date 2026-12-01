@@ -25,7 +25,8 @@ MAX_BYTES = 24000
 RULE_BUDGET = {
     'base-rule.md': 36,
     'notebook-source-guide-v4.6.md': 38,
-    '00-skill-router.md': 35,
+    '00-skill-router.md': 30,
+    '00-diagnostics.md': 14,
     '01-closed-notebook-strict.md': 12,
     '02-code-systems-auditor.md': 12,
     '02-learning-zone.md': 24,
