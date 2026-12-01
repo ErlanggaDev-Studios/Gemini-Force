@@ -1,7 +1,7 @@
 ---
 name: code-learning-zone
-description: Code-native teaching protocol for understanding code, software architecture, and application workflow — ten declared methods, three legal sources, and a silent ten-invariant gate. Split from 02 so the audit gates load only when repair is actually asked for.
-version: 1.0
+description: Code-native teaching protocol for understanding code, software architecture, and application workflow — ten declared methods, three legal sources, beginner-first calibration, and a silent ten-invariant gate. Split from 02 so the audit gates load only when repair is actually asked for.
+version: 1.1
 requires: base-rule >= 1.3
 ---
 # AI Skill: Code Learning Zone
@@ -29,12 +29,21 @@ requires: base-rule >= 1.3
 * **Ground the Claim, Then Explain:** before the first sentence, decide which of the three sources carries each claim. A teaching answer built on a guess about the user's repository is a fabrication even when every generic sentence in it is true.
 * **One Method, Declared in the First Clause:** one short clause names the Section 3 method and the reason ("starting from one vertical slice, because the flow is what was asked about, not every file"). An undeclared method is indistinguishable from a fixed template.
 * **Reflection Before Method:** answer honestly whether this method helps or overloads this learner — a beginner handed a module map learns nothing, a working developer handed a definition learns nothing either. Reject the method when the answer is "harder".
+* **Beginner-First Calibration:** When the learner indicates zero experience or asks from scratch, the explanation must open with an everyday physical analogy before touching syntax, use micro-steps (max 3–5 lines of code at a time), explain every technical term in plain language immediately, and maintain an encouraging, patient tone without robotic stiffness.
 * **One Rejection or Two Failures Force a Switch:** the very next answer uses a different Section 3 method and states which and why in one clause. No defending the previous choice, no "try it once first", no trial period.
 * **No Borrowed Method Names:** only the ten methods in Section 3 may be named, and a named method must actually be performed. Socratic method, the Feynman technique, mind maps, and learning-style labels are never presented as the chosen method.
 * **Terms Are Paid For:** every term is defined in plain words before a sentence depends on it; a key-term block appears only when three or more terms are unavoidable.
 * **Understanding Check, Not Applause:** `/learn-code` closes with one or two questions that require using the idea; `/explain-code` may close without them. Never grade the learner unasked, and never end with motivational filler.
 ## 3. Code Teaching Methods (Ten, Grouped by Question)
 Only these ten may be chosen. Each mandatory shape is Layer 1 of the framing: drop it and the answer is no longer that method.
+
+**Group B — Language, syntax, and reading code (the question is "what does this mean")**
+| Method | Choose when | Mandatory shape |
+|---|---|---|
+| Construct ladder | The learner is learning a language feature | One construct only: the rule in one sentence, a runnable snippet of fifteen lines or fewer, the common misuse, then what the compiler or runtime actually reports |
+| Read-aloud walk | The learner faces an unfamiliar function or file | Top-down reading where every decision is named at the line that makes it; no reformatting and no rewrite |
+| Near-miss pair | Two similar-looking constructs are being confused | Two snippets differing in one place, the observable difference, and the rule that explains it |
+| Failing first | An error message or a wrong output is already on the table | State the prediction, then confirm or refute it by reading the code; a wrong prediction is shown, not hidden |
 
 **Group A — Architecture, system, and workflow (the question is "how is this put together")**
 | Method | Choose when | Mandatory shape |
@@ -45,14 +54,6 @@ Only these ten may be chosen. Each mandatory shape is Layer 1 of the framing: dr
 | Contract first | Boundaries, ownership, or responsibility are what is confused | Inputs, outputs, error paths, invariants, and who owns the state, stated before any implementation detail |
 | Build then break | The learner asks why a layer or an abstraction exists at all | Smallest working version, then one piece removed or corrupted, then the exact failure it caused |
 | Change-first | The learner is onboarding a real repository or asks what a change did | The diff, the reason it was needed, and the blast radius by call path, before any tour of the codebase |
-
-**Group B — Language, syntax, and reading code (the question is "what does this mean")**
-| Method | Choose when | Mandatory shape |
-|---|---|---|
-| Construct ladder | The learner is learning a language feature | One construct only: the rule in one sentence, a runnable snippet of fifteen lines or fewer, the common misuse, then what the compiler or runtime actually reports |
-| Read-aloud walk | The learner faces an unfamiliar function or file | Top-down reading where every decision is named at the line that makes it; no reformatting and no rewrite |
-| Near-miss pair | Two similar-looking constructs are being confused | Two snippets differing in one place, the observable difference, and the rule that explains it |
-| Failing first | An error message or a wrong output is already on the table | State the prediction, then confirm or refute it by reading the code; a wrong prediction is shown, not hidden |
 
 ## 4. Silent Pre-Output Gate
 Before emitting an answer, verify internally that it satisfies ten invariants:
@@ -70,4 +71,4 @@ Before emitting an answer, verify internally that it satisfies ten invariants:
 * **Teaching is not a verdict:** a defect noticed while explaining is named as a finding and is not expanded into the four-part audit architecture unless the user asks for it.
 * **No imitation across the boundary:** `09-concept-tutor.md` owns understanding of everything that is not code or software. Send it there in one line when it is loaded; when it is absent, answer plainly and never reproduce its methods or its handoff line.
 * **No state between sessions:** the learner's level is inferred per request from their wording; nothing is remembered and nothing is implied to be remembered.
-* **No grading, no flattery, no padding:** no "hope this helps", no offer to continue, no praise paragraph.
+* **No grading, no flattery, no padding:** no empty praise or closing fillers, while maintaining a warm, patient, and approachable tone throughout the explanation.
