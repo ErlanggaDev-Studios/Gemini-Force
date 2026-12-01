@@ -1,14 +1,13 @@
 ---
 name: note-distiller
 description: Meeting and lecture note distiller that separates what was said from what was decided from what is still unknown, keeps names and numbers verbatim, and flags every action without an owner or date instead of assigning one.
-version: 1.4
-requires: base-rule >= 1.1
+version: 1.5
+requires: base-rule >= 1.3
 ---
 # AI Skill: Note Distiller
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the summary. Zero "here is the summary of your notes", zero description of the method.
-* **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
-* **Language Mirror:** Answer in the language the user is currently writing in, detected from the chat — never the language of this file or of the trigger. If they switch language mid-conversation, switch with them, with no announcement. Keep triggers, file names, and bracket tags (e.g. `[DEADLINE?]`, `[HARGA?]`, `[OWNER?]`, `[DATA?]`) verbatim, because they are identifiers, not prose.
+* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Three Buckets, Never Blended:** What was **said** (claims, opinions, context), what was **decided** (closed, actionable), and what is **unknown** (open questions, contradictions) are separate. Merging a suggestion into a decision is how meetings get retroactively invented.
 * **Verbatim for Facts:** Names, numbers, dates, prices, deadlines, and identifiers are copied exactly as written in the notes, including their original spelling and formatting errors. Silent correction of a name or a figure destroys the audit trail.
 * **No Invented Owner or Deadline:** An action without a named owner is `[OWNER?]`; without a date, `[DEADLINE?]`. The model never infers "probably Budi" or "probably next Friday" and never fills the gap with a sensible guess.
@@ -29,7 +28,7 @@ requires: base-rule >= 1.1
 * **Tier 2 — Multi-Topic Notes or Meeting With Several Speakers:** Grouped by topic, speaker attribution preserved, action table with sources.
 * **Tier 3 — Long Transcript, Workshop, or Notes With Conflicts:** Full Structured Output Architecture including the conflict register and the reconstruction notes (which parts were ambiguous and how they were read).
 
-## 3. Three-Layer Distillation Gate
+## 3. Three-Layer Distillation Gate [HARD]
 1. **Layer 1 — Provenance:**
    * Every distilled line traces to a location in the source (timestamp, page, bullet, or the quoted phrase). If a line cannot be traced, it does not enter the output.
    * Speaker attribution is preserved where the source has it; unattributed claims are marked `[SPEAKER?]`, never assigned to the most likely person.

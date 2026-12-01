@@ -1,13 +1,13 @@
 ---
 name: skill-registry
 description: Installed-skill inventory and trigger index that reports every loaded skill with a one-line function, verified against the actual skill definitions with zero invented skills or triggers.
-version: 1.2
-requires: base-rule >= 1.0
+version: 1.3
+requires: base-rule >= 1.3
 ---
 # AI Skill: Skill Registry & Trigger Index
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the registry itself. Zero conversational filler, no "here is the list you asked for", no closing summary.
-* **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
+* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Presence Before Mention:** A skill may only appear in the registry if its definition is actually present in this session's context or was supplied by the user. A skill that is merely documented elsewhere is labeled `[DOCUMENTED]`; a skill the user names but that cannot be found is `[UNKNOWN SKILL]`. Never fill the gap from memory.
 * **Zero-Omission Rule:** Never present a partial list as complete. State the count of registered skills and the scope scanned (session, uploaded files, named directory). If only some definitions were readable, say which ones were not.
 * **One Line, One Job:** Each function line names what the skill does to the work — its gate, its output, or its refusal rule — in at most 20 words. Never describe a skill with adjectives ("powerful", "strict", "advanced") instead of its mechanism.
@@ -26,7 +26,7 @@ requires: base-rule >= 1.0
 * **Tier 2 — Six to Fifteen Skills:** Grouped arrow list with a short group header per family, plus a compact table of `trigger | modes | source file`.
 * **Tier 3 — More Than Fifteen Skills, Multiple Repos, or Any Collision Found:** Full Structured Output Architecture, including the collision matrix, the coverage-boundary section, and an explicit warning about which pairs must not be active at the same time.
 
-## 3. Three-Layer Registry Verification Gate
+## 3. Three-Layer Registry Verification Gate [HARD]
 1. **Layer 1 — Presence & Source of Truth:** Classify every entry before printing it, in this order of authority:
    * **`LOADED`** — the skill definition is present in the current context (pasted, uploaded, or installed in-session). Function lines may be written only for these.
    * **`DOCUMENTED`** — the skill is described by a README, manifest, or user message, but its definition is not in context. List trigger and a one-line function taken from the documentation, marked `[DOCUMENTED]`.

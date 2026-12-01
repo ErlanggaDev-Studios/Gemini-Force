@@ -8,7 +8,7 @@ Repo ini punya dua lapis:
 |---|---|---|
 | **Base** | [`base-rule.md`](base-rule.md) | Konstitusi tiga pasal (`/base`): bahasa mengikuti chat, trigger = delegasi, tangga presedensi. Semua skill lain merujuk ke sini. |
 | **Inti** | [`notebook-source-guide-v4.6.md`](notebook-source-guide-v4.6.md) | Mesin riset umum: verifikasi jurnal (Scopus Q1–Q2, SINTA 1–2), first-principles reasoning, three-layer source gating, dan audit metodologis. |
-| **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Tiga belas modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
+| **Split Force** | [`Gemini-split-force/`](Gemini-split-force) | Empat belas modul spesialis yang memecah aturan inti ke domain terpisah, supaya gerbang verifikasi yang dimuat hanya yang relevan dengan tugas. |
 
 ---
 
@@ -31,10 +31,14 @@ Gemini-Force/
 ├── base-rule.md                           # aturan dasar: /base (A1 bahasa, A2 delegasi, A3 presedensi)
 ├── notebook-source-guide-v4.6.md          # skill inti (riset & verifikasi)
 ├── README.md                              # file ini
+├── plaintext/                             # cermin .txt dari semua skill, untuk AI yang menolak .md
+├── evals/                                 # set uji 200 prompt + skrip penilai
+├── tools/                                 # check-conformance.py, build-plaintext.py
 └── Gemini-split-force/
     ├── 00-skill-router.md                 # router otomatis: deteksi intensi → modul
     ├── 01-closed-notebook-strict.md       # audit korpus tertutup
-    ├── 02-code-systems-auditor.md         # audit + belajar kode & arsitektur
+    ├── 02-code-systems-auditor.md         # audit kode: diagnosis, Big-O, keamanan, desain
+    ├── 02-learning-zone.md                # zona belajar kode: 10 metode ajar, arsitektur, alur kerja
     ├── 03-red-team-demolisher.md          # penghancur argumen / anti-sycophancy
     ├── 04-data-statistics-auditor.md      # rekonsiliasi angka & validitas inferensi
     ├── 05-academic-prose-compiler.md      # penulis prosa akademik berbasis bukti
@@ -70,6 +74,7 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 | 00 Skill Router | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-skill-router.md` |
 | 01 Closed-Notebook | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/01-closed-notebook-strict.md` |
 | 02 Code & Systems | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-code-systems-auditor.md` |
+| 02 Learning Zone | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-learning-zone.md` |
 | 03 Red-Team | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/03-red-team-demolisher.md` |
 | 04 Data & Statistics | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/04-data-statistics-auditor.md` |
 | 05 Academic Prose | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/05-academic-prose-compiler.md` |
@@ -168,6 +173,8 @@ https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/ma
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-code-systems-auditor.md
 
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-learning-zone.md
+
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/03-red-team-demolisher.md
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/04-data-statistics-auditor.md
@@ -251,20 +258,29 @@ Cocok untuk: audit kontrak, naskah sensitif, NotebookLM, telaah PDF tertutup.
 
 ### 02 — Code & Systems Auditor (`/csa`)
 
-Mengubah AI menjadi auditor arsitektur perangkat lunak: menolak kode malas/terpotong, menurunkan kompleksitas Big-O secara eksplisit, dan menekan kasus tepi (null, overflow, race condition, deadlock). Sejak v1.2 berkas ini juga punya zona belajar untuk koding, arsitektur, dan alur kerja aplikasi — cara kerjanya mirip `09`, tapi metode ajar dan aturan buktinya khas kode.
+Mengubah AI menjadi auditor arsitektur perangkat lunak: menolak kode malas/terpotong, menurunkan kompleksitas Big-O secara eksplisit, dan menekan kasus tepi (null, overflow, race condition, deadlock). Sejak v1.4 berkas ini **hanya audit**; mengajar kode pindah ke `02-learning-zone.md` supaya gerbang audit tidak ikut termuat saat kamu cuma ingin paham.
 
 | Perintah | Fungsi |
 |---|---|
 | `/csa` | Aktifkan skill; diagnosis akar masalah + implementasi utuh |
 | `/Audit` | Audit baris-per-baris: kerentanan, konkurensi, memori, edge case |
 | `/Architect` | Desain sistem dari batasan hardware/jaringan & modus kegagalan, sebelum menulis kode |
+
+Cocok untuk: code review, refactor, desain sistem, analisis performa.
+
+### 02b — Code Learning Zone (`/learn-code`)
+
+Zona belajar khusus koding, arsitektur, dan alur kerja aplikasi. Cara kerjanya seperti `09`, tapi metode dan aturan buktinya khas kode: sepuluh metode dalam dua grup (arsitektur/workflow dan bahasa/membaca kode), satu metode dinyatakan beserta alasannya di klausa pertama, dan metode diganti kalau kamu bilang tidak cocok.
+
+| Perintah | Fungsi |
+|---|---|
 | `/learn-code` | Pahami kode/arsitektur/alur kerja aplikasi; satu metode ajar dipilih dan disebut alasannya |
 | `/explain-code` | Sama seperti `/learn-code`, tapi dipanggil eksplisit dan pertanyaan penutup opsional |
 | `/teach-code` | Kamu menjelaskan dulu, AI menunjuk satu celah lalu meminta bagian itu diulang |
 
-Aturan penting di zona belajar: kode yang diklaim bisa dijalankan harus utuh, potongan kode harus diberi label, dan AI dilarang mengarang nama fungsi, flag, config, atau perilaku library. Kalau kode contoh bukan milikmu, ia harus disebut "contoh".
+Aturan penting: kode yang diklaim bisa dijalankan harus utuh, potongan kode harus diberi label, dan AI dilarang mengarang nama fungsi, flag, config, atau perilaku library. Kalau kode contoh bukan milikmu, ia harus disebut "contoh".
 
-Cocok untuk: code review, refactor, desain sistem, analisis performa, belajar koding, dan memahami cara kerja aplikasi orang lain.
+Cocok untuk: memahami repo orang lain, belajar bahasa/framework, menelusuri alur satu fitur, atau minta penjelasan arsitektur.
 
 ### 03 — Red-Team Demolisher (`/rtd`)
 
@@ -400,7 +416,7 @@ Cocok untuk: notulen rapat organisasi, catatan kuliah, hasil call klien, diskusi
 
 ### 12 — Budget Planner (`/budget`)
 
-Menghitung biaya dari baris per baris: setiap subtotal dihitung ulang, mata uang dan periode (bulanan/sekali) selalu eksplisit, harga yang tidak kamu sebutkan jadi `[HARGA?]` bukan rata-rata dari ingatan. Asumsi (pajak, pembulatan, buffer 10%) jadi satu blok yang bisa kamu ubah, dan totalnya selalu dinilai terhadap plafon atau pemasukanmu — bukan sekadar dicetak.
+Menghitung biaya dari baris per baris: setiap subtotal dihitung ulang, mata uang dan periode (bulanan/sekali) selalu eksplisit, harga yang tidak kamu sebutkan jadi `[PRICE?]` bukan rata-rata dari ingatan. Asumsi (pajak, pembulatan, buffer 10%) jadi satu blok yang bisa kamu ubah, dan totalnya selalu dinilai terhadap plafon atau pemasukanmu — bukan sekadar dicetak.
 
 | Perintah | Fungsi |
 |---|---|
@@ -460,7 +476,7 @@ Tidak memakai trigger pendek; aktif sebagai instruksi dasar dan mengenali mode `
 | Riset literatur, verifikasi jurnal, tinjauan pustaka | `notebook-source-guide-v4.6.md` |
 | Audit satu/beberapa dokumen tertutup, tanpa akses luar — **hanya manual**, tulis `/cns` | `01-closed-notebook-strict.md` (`/cns`) |
 | Review kode, performa, keamanan, desain sistem | `02-code-systems-auditor.md` (`/csa`) |
-| Ingin paham kode, arsitektur, atau alur kerja aplikasi | `02-code-systems-auditor.md` (`/learn-code`, `/explain-code`, `/teach-code`) |
+| Ingin paham kode, arsitektur, atau alur kerja aplikasi | `02-learning-zone.md` (`/learn-code`, `/explain-code`, `/teach-code`) |
 | Uji argumen, cari titik lemah tesis/rencana | `03-red-team-demolisher.md` (`/rtd`) |
 | Cek konsistensi tabel/angka, audit statistik & inferensi | `04-data-statistics-auditor.md` (`/dsta`) |
 | Menulis bab/abstrak dari catatan yang sudah terverifikasi | `05-academic-prose-compiler.md` (`/apc`) |
@@ -477,22 +493,50 @@ Modul split bisa digabung dengan skill inti, tapi jangan mengaktifkan dua modul 
 
 ---
 
+## Versi plaintext (`.txt`)
+
+Sebagian AI bawaan OS hanya menerima lampiran `.txt`, bukan `.md`. Folder [`plaintext/`](plaintext) berisi salinan **byte demi byte** dari setiap skill dengan ekstensi `.txt`, jadi isinya tidak pernah berbeda dari versi markdown.
+
+```
+python3 tools/build-plaintext.py     # buat ulang seluruh cermin .txt
+```
+
+Jangan menyunting file `.txt` langsung: sunting `.md`-nya, lalu jalankan perintah di atas. `tools/check-conformance.py` gagal kalau ada salinan yang basi, jadi keduanya tidak bisa berbeda diam-diam.
+
+---
+
+## Uji (eval)
+
+[`evals/`](evals) berisi 200 prompt (13–18 per skill) plus `run.py` untuk membandingkan jawaban *dengan skill* dan *tanpa skill*, lalu menilai empat hal: kepatuhan bentuk jawaban, klaim tanpa dasar, panjang jawaban, dan kegagalan total (jawaban kosong atau berhenti).
+
+```
+python3 evals/run.py --validate        # cek set prompt tanpa memanggil model
+python3 evals/run.py --baseline        # jalankan tanpa skill, simpan baseline
+python3 evals/run.py --with-skill      # jalankan dengan file skill disuntikkan
+python3 evals/run.py --compare         # cetak selisih baseline vs with-skill
+```
+
+Skrip memakai endpoint yang kompatibel OpenAI (`OPENAI_API_KEY`, opsional `OPENAI_BASE_URL`, `EVAL_MODEL`); tanpa key, hanya `--validate` yang bisa jalan. Belum ada baseline terukur di repo ini — angkanya baru ada setelah kamu menjalankan `--baseline`.
+
+---
+
 ## Versi
 
-- `base-rule` — v1.2
-- `notebook-source-guide` — v4.8 (kontrak `/base` A1–A4; nama berkas tetap `-v4.6` agar tautan instalasi lama tidak putus)
-- `skill-router` — v1.12 (zero-command, kecuali `01`; koding ke `02`, atau mundur bila `02` tak terpasang)
-- `closed-notebook-strict` — v1.4 (manual only; `/External-Compare` membuka segel untuk satu perbandingan)
-- `code-systems-auditor` — v1.3 (audit + zona belajar `/learn-code`, `/explain-code`, `/teach-code`)
-- `red-team-demolisher` — v1.1
-- `data-statistics-auditor` — v1.1
-- `academic-prose-compiler` — v1.2
-- `skill-registry` — v1.2
-- `web-research-grounding` — v1.5
-- `plan-builder` — v1.3
-- `concept-tutor` — v2.3 (18 metode ajar, dipilih dinamis; koding ke `02` lewat `/learn-code`, atau mundur bila `02` tak terpasang)
-- `option-comparator` — v1.3
-- `note-distiller` — v1.4
-- `budget-planner` — v1.3
+- `base-rule` — v1.3 (A1–A4 + tangga prioritas isi + pintu keluar anti-macet; kontrak hanya hidup di sini)
+- `notebook-source-guide` — v4.9 (kontrak `/base` A1–A4; nama berkas tetap `-v4.6` agar tautan instalasi lama tidak putus)
+- `skill-router` — v1.13 (zero-command, kecuali `01`; audit ke `02`, belajar kode ke `02-learning-zone.md`)
+- `closed-notebook-strict` — v1.5 (manual only; `/External-Compare` membuka segel untuk satu perbandingan)
+- `code-systems-auditor` — v1.4 (audit saja; mengajar kode pindah ke `code-learning-zone`)
+- `code-learning-zone` — v1.0 (10 metode ajar kode, tiga sumber sah, gerbang 10 invarian)
+- `red-team-demolisher` — v1.2
+- `data-statistics-auditor` — v1.2
+- `academic-prose-compiler` — v1.3
+- `skill-registry` — v1.3
+- `web-research-grounding` — v1.6
+- `plan-builder` — v1.4
+- `concept-tutor` — v2.4 (18 metode ajar, dipilih dinamis; koding ke `02-learning-zone.md`, atau mundur bila tidak terpasang)
+- `option-comparator` — v1.4
+- `note-distiller` — v1.5
+- `budget-planner` — v1.4
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.

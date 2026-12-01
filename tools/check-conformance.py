@@ -2,17 +2,45 @@
 """Conformance check for Gemini-Force skill files.
 
 Verifies the /base anchor contract, trigger uniqueness, version parity with the
-README, and byte hygiene. Exit code 1 means at least one check failed.
+README, byte hygiene, the per-file rule budget, the hard-gate cap, ghost
+triggers, duplicated rule sentences, and the plaintext mirror.
+
+Exit code 1 means at least one check failed.
 Run from the repository root: python3 tools/check-conformance.py
 """
 import glob
+import os
 import re
 import sys
 
-ROOT = '.'
 SKILLS = ['base-rule.md', 'notebook-source-guide-v4.6.md'] + sorted(glob.glob('Gemini-split-force/*.md'))
 MODULES = [p for p in SKILLS if p != 'base-rule.md']
 BASE_ANCHOR = re.compile(r'requires:\s*base-rule\s*>=\s*(\d+\.\d+)')
+RULE = re.compile(r'^\s*[\*\-] \*\*', re.M)
+MAX_BYTES = 24000
+
+# Rule budget, one entry per file. These are ratchets, not targets: each value is
+# the count measured after the 2026-12 deduplication pass, so adding a rule
+# requires merging or deleting one. Raising a number needs a written reason here.
+RULE_BUDGET = {
+    'base-rule.md': 36,
+    'notebook-source-guide-v4.6.md': 38,
+    '00-skill-router.md': 35,
+    '01-closed-notebook-strict.md': 12,
+    '02-code-systems-auditor.md': 12,
+    '02-learning-zone.md': 24,
+    '03-red-team-demolisher.md': 7,
+    '04-data-statistics-auditor.md': 28,
+    '05-academic-prose-compiler.md': 22,
+    '06-skill-registry.md': 18,
+    '07-web-research-grounding.md': 30,
+    '08-plan-builder.md': 16,
+    '09-concept-tutor.md': 42,
+    '10-option-comparator.md': 16,
+    '11-note-distiller.md': 21,
+    '12-budget-planner.md': 16,
+}
+HARD_CAP = 5
 failures = []
 
 
@@ -38,20 +66,32 @@ for path in SKILLS:
     raw = open(path, 'rb').read()
     text = raw.decode('utf-8')
     texts[path] = text
+    name = os.path.basename(path)
     m = meta(text)
     check(bool(m.get('name')), f'{path}: missing frontmatter name')
     check(bool(m.get('description')), f'{path}: missing frontmatter description')
     check(bool(m.get('version')), f'{path}: missing frontmatter version')
     check(not raw.endswith(b'\n'), f'{path}: trailing newline')
-    check(len(raw) < 24000, f'{path}: {len(raw)} bytes, over the 24 KB per-file budget')
+    check(len(raw) < MAX_BYTES, f'{path}: {len(raw)} bytes, over the 24 KB per-file budget')
 
-# Anchor contract: every split module carries the declaration and cites all three articles.
+    # Rule budget: a file may not grow past the count it was ratified at.
+    rules = len(RULE.findall(text))
+    budget = RULE_BUDGET.get(name)
+    check(budget is not None, f'{path}: no rule budget registered for {name}')
+    if budget is not None:
+        check(rules <= budget, f'{path}: {rules} rules, over its budget of {budget}')
+
+    # Hard-gate cap: a file declares at least one and at most five inviolable gates.
+    hard = text.count('[HARD]')
+    check(1 <= hard <= HARD_CAP, f'{path}: {hard} [HARD] gates, must be 1..{HARD_CAP}')
+
+# Anchor contract: every split module cites the anchor at >= 1.3 and names the articles by ID.
 for path in MODULES:
     text = texts[path]
     anchor = BASE_ANCHOR.search(text)
     check(bool(anchor), f'{path}: missing "requires: base-rule >= X.Y"')
     if anchor:
-        check(float(anchor.group(1)) >= 1.0, f'{path}: requires base-rule < 1.0')
+        check(float(anchor.group(1)) >= 1.3, f'{path}: requires base-rule < 1.3')
     for article in ('A1', 'A2', 'A3'):
         check(article in text, f'{path}: does not cite {article}')
     if re.search(r'/(01|07|11)-|notebook-source-guide', path):
@@ -62,8 +102,11 @@ base = texts['base-rule.md']
 for article in ('Article A1', 'Article A2', 'Article A3', 'Article A4'):
     check(article in base, f'base-rule.md: missing {article} section')
 check('/Rules' in base, 'base-rule.md: missing /Rules print mode')
+check('Content priority when objectives collide' in base, 'base-rule.md: missing the content-priority ladder')
+check('Never stall on a conflict' in base, 'base-rule.md: missing the no-stall escape hatch')
+check('Light path' in base, 'base-rule.md: missing the light path')
 
-# Invocation triggers must be unique across modules (case-insensitive).
+# Invocation triggers must be unique across files (case-insensitive).
 claim = re.compile(r'`(/[A-Za-z][\w+-]*)`\s*[—-]\s*Skill Invocation')
 owners = {}
 for path in MODULES:
@@ -73,12 +116,45 @@ for path in MODULES:
 for trigger, paths in owners.items():
     check(len(paths) == 1, f'trigger collision: {trigger} claimed by {paths}')
 
+# Ghost triggers: every trigger the router or the README offers must be declared somewhere.
+declared = set(owners)
+for path in SKILLS:
+    for line in texts[path].splitlines():
+        if line.startswith('* **'):
+            declared.update(t.lower() for t in re.findall(r'`(/[A-Za-z][\w+-]*)`', line))
+NON_TRIGGERS = {'/route'}
+offered = set()
+for source in ('Gemini-split-force/00-skill-router.md', 'README.md'):
+    found = re.findall(r'`(/[A-Za-z][\w+-]*)`', open(source, encoding='utf-8').read())
+    # `/A+B` is the documented shorthand for `/A && /B`, not a trigger of its own.
+    offered.update(t.lower() for t in found if '+' not in t)
+for trigger in sorted(offered - declared - NON_TRIGGERS):
+    failures.append(f'ghost trigger: {trigger} is offered but no file declares it')
+
+# Duplicated rule sentences: an identical long clause in two files is drift waiting to happen.
+def sentences(text):
+    for line in text.splitlines():
+        if not line.startswith('* **') or 'base-rule.md' in line:
+            continue
+        for part in re.split(r'(?<=[.!?])\s+', line):
+            clean = re.sub(r'\s+', ' ', part).strip()
+            if len(clean.split()) >= 15:
+                yield clean
+
+seen = {}
+for path in SKILLS:
+    for sentence in sentences(texts[path]):
+        seen.setdefault(sentence, []).append(path)
+for sentence, paths in seen.items():
+    if len(set(paths)) > 1:
+        failures.append(f'duplicated rule text in {sorted(set(paths))}: {sentence[:90]}…')
+
 # README parity: every skill file is listed and its declared version matches.
-readme = open('README.md').read()
+readme = open('README.md', encoding='utf-8').read()
 for path in SKILLS:
     m = meta(texts[path])
     name = m.get('name', '')
-    check(path.split('/')[-1] in readme, f'README: {path} not listed')
+    check(os.path.basename(path) in readme, f'README: {path} not listed')
     if name:
         pattern = re.compile(rf'`{re.escape(name)}`\s*—\s*v([\d.]+)')
         hit = pattern.search(readme)
@@ -93,6 +169,7 @@ router = texts['Gemini-split-force/00-skill-router.md']
 check('Manual-Only Module' in router, '00: missing manual-only rule for 01')
 check('Uploads PDF/text and asks to extract' not in router,
       '00: 01 is still auto-routed on uploaded documents')
+check('02-learning-zone.md' in router, '00: router does not point teaching requests at 02-learning-zone.md')
 
 # Adaptive tutoring contract: `09` must expose the five modes and key adaptation
 # on evidence rather than on learning-style labels.
@@ -103,10 +180,28 @@ check('Learning-style matching' in tutor,
       '09: missing the clause that rejects learning-style matching')
 check('/Fail' in router, '00: router does not list the /Fail route for 09')
 
+# The code zone split: audit and teaching live in separate files with separate triggers.
+audit = texts['Gemini-split-force/02-code-systems-auditor.md']
+learn = texts['Gemini-split-force/02-learning-zone.md']
+check('`/learn-code` — Skill Invocation' not in audit, '02: audit file still claims a teaching trigger')
+for trigger in ('/learn-code', '/explain-code', '/teach-code'):
+    check(f'`{trigger}` — Skill Invocation' in learn, f'02-learning-zone: missing {trigger} mode')
+check('Ten, Grouped by Question' in learn, '02-learning-zone: missing the ten-method catalogue')
+
+# Plaintext mirror must match the markdown byte for byte.
+for path in SKILLS:
+    mirror = os.path.join('plaintext', os.path.basename(path)[:-3] + '.txt')
+    check(os.path.exists(mirror), f'plaintext: {mirror} missing (run tools/build-plaintext.py)')
+    if os.path.exists(mirror):
+        check(open(mirror, 'rb').read() == open(path, 'rb').read(),
+              f'plaintext: {mirror} is stale (run tools/build-plaintext.py)')
+
 if failures:
     print(f'{len(failures)} conformance failure(s):')
     for item in failures:
         print('  -', item)
     sys.exit(1)
 
-print(f'conformance ok: {len(SKILLS)} files, {len(owners)} unique invocation triggers, anchor contract intact')
+total_rules = sum(len(RULE.findall(texts[p])) for p in SKILLS)
+print(f'conformance ok: {len(SKILLS)} files, {len(owners)} unique invocation triggers, '
+      f'{total_rules} rules inside budget, hard-gate cap intact, plaintext in sync')

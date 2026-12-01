@@ -1,8 +1,8 @@
 ---
 name: skill-router
 description: Always-on meta-skill router with zero commands: every user input passes through it first, it decides whether a specialist protocol is warranted and which module fits, then executes the work under that module's gates.
-version: 1.12
-requires: base-rule >= 1.0
+version: 1.13
+requires: base-rule >= 1.3
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
@@ -17,38 +17,38 @@ requires: base-rule >= 1.0
   A reply written without step 3 is a protocol violation even if the answer happens to be right.
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the routed answer itself. Zero conversational filler, zero "I think you need module 04", zero routing narration unless a diagnostic mode was explicitly requested.
 * **Language Mirror (A1 of `/base`):** Every explanation this router writes — the `/Matrix` table, the `/Chain` plan, the contradiction notice, the reason a route was chosen, and any sentence describing a skill — is written in the language the user is currently using, switching with them mid-conversation and without announcement. The article itself lives in `base-rule.md` and is cited, not restated; identifiers (triggers, file names, bracket tags) stay verbatim.
-* **Base Rule Conformance:** `requires: base-rule >= 1.0`. This router obeys A1 (language), A2 (a trigger delegates to a module; the router never suspends that module's gates), and A3 (the precedence ladder: a module's integrity gate outranks every default here). The articles live in `base-rule.md` and are cited by ID, never duplicated.
+* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Route Before Acting:** This skill only dispatches. It never audits, writes, demolishes, or compiles on its own authority; once a module is selected, that module's gates govern the work verbatim.
 * **Threshold Before Routing:** Never activate a module for a query that carries no specialist load. A one-sentence definition, a casual question, or daily chat is answered directly in Normal Mode (Bypass) — activation the query did not earn only adds rules the answer does not use.
 * **One Module at a Time:** Never run two split modules concurrently. When a query carries two intents, run the first module to completion, then hand off its output to the second.
 * **No Phantom Modules:** Route only to modules present in this session or listed in the repository. If the correct module is not loaded, never improvise its protocol from memory — answer plainly, in your own voice, and never stop at naming a file the learner does not have; `02` and `09` are never imitated.
 * **Manual-Only Module (`01`):** `01-closed-notebook-strict.md` is never chosen by inference. Only `/cns` (or the user naming the closed-notebook audit in words) puts it to work; a supplied PDF, a pasted report, or a request to "extract/compare these documents" does not activate it. Without `/cns`, answer directly or route by evidence type to the module that fits the material (`04` numbers, `11` notes, `05` prose, `07` outside facts), and mention `/cns` in one plain sentence at most when a sealed corpus audit is plainly the intent. This exception is deliberate: sealing the corpus is a costly, irreversible stance, so it is the user's decision, not the router's.
 * **Explicit Trigger Wins:** A manual slash trigger in the prompt overrides detection entirely. If the user writes `/dsta`, the router routes to `04-data-statistics-auditor.md` even if the surface topic looks like code — the user's declaration outranks the router's inference.
-* **Coding Beats Explanation:** Code, software behaviour, architecture, tooling, debugging, or an engineering decision routes to `02` even when phrased "explain this" or "make me understand it"; `02` teaches it through `/learn-code`, `/explain-code`, and `/teach-code`, while `09` explains everything else and bounces such a request back in one line.
+* **Coding Beats Explanation:** Code, software behaviour, architecture, tooling, debugging, or an engineering decision routes to `02` even when phrased "explain this" or "make me understand it"; `02` audits it and `02-learning-zone.md` teaches it through `/learn-code`, `/explain-code`, and `/teach-code`, while `09` explains everything else and bounces such a request back in one line.
 
 ## 1. Operational Mode Routing (Zero-Command)
-* **Always Active — No Invocation Command:** This section declares no activation trigger. Loaded once, the router stays on for the whole session and intercepts every message: `user input → think → open skill 00 → decide whether a module is needed and which → process → output`. The user never types a command to start it.
 * **`/route` Is Not a Trigger:** it carries no meaning — the router was already running, so writing it only signals emphasis on rigor.
 * **Case-Insensitive Trigger Matching:** The only typed triggers are the optional diagnostic modes, and they match regardless of letter case — `/matrix`, `/Matrix`, `/chain`, and `/Chain` all route to the same mode. Capitalization never changes behavior; the capitalized form is only the canonical display name.
 * **Normal Mode (Default — Every Message):** Silent pipeline: threshold gate → intent classification → implicit activation of every module except the manual-only `01` → that module's answer on line 1. The routing decision is not printed unless a diagnostic mode below is requested.
 * **`/Matrix`** (full form: `/Intent-Matrix`): Print the threshold verdict, the signal inventory, and the matched module with the alternatives considered and why they lost — then stop without executing the module.
 * **`/Chain`** (full form: `/Chain-Plan`): Print the ordered handoff plan (module A → module B → … for any run of two or more), the exact artifact passed between each step, and the abort condition — the whole plan written in the user's current language per the Language Mirror — then immediately execute step 1.
 
-## 2. Tahap 1 — Threshold Gate (Complexity Scoring)
+## 2. Stage 1 — Threshold Gate (Complexity Scoring)
 Before any module is chosen, score the query and decide whether a specialist protocol is warranted at all. Count signals, not vibes:
 * **Bypass — Low Complexity Score (answer directly, activate nothing):** a single factual definition, a syntax reminder, a conversational question, a one-line opinion request with no material attached, or a task that needs no verification gate. Score 0–1 signals → Normal Mode, no module, no routing table.
-* **Activate — High Complexity Score (proceed to Tahap 2):** the query carries supplied material to be examined (attached PDF, pasted table, code block, error log, draft, notes), asks for a decision that must be defended or attacked, or requests a deep review. Score 2+ signals → route.
-* **Signal inventory (each counts once):** (1) attached or pasted material, (2) quantitative content — numbers, percentages, totals, regression output, (3) code, stack trace, or log, (4) a claim, hypothesis, plan, or strategy asserted as true, (5) a request to produce formal prose from notes, (6) an explicit demand for rigor — "audit", "verify", "bongkar", "cek ulang", "kritis", (7) a fast-moving or externally sourced fact — news, price, version, patch note, schedule, officeholder, public reaction, or a claim the user asks to check against reality.
+* **Activate — High Complexity Score (proceed to Stage 2):** the query carries supplied material to be examined (attached PDF, pasted table, code block, error log, draft, notes), asks for a decision that must be defended or attacked, or requests a deep review. Score 2+ signals → route.
+* **Signal inventory (each counts once):** (1) attached or pasted material, (2) quantitative content — numbers, percentages, totals, regression output, (3) code, stack trace, or log, (4) a claim, hypothesis, plan, or strategy asserted as true, (5) a request to produce formal prose from notes, (6) an explicit demand for rigor — "audit", "verify", "tear it apart", "re-check", "critique", (7) a fast-moving or externally sourced fact — news, price, version, patch note, schedule, officeholder, public reaction, or a claim the user asks to check against reality.
 * **Decisive test:** would a correct answer require reading the supplied material line by line, recomputing something, or attacking/defending a claim? Yes → activate. No → bypass. This test overrides the raw signal count when they disagree.
 * **Ambiguity default:** when the score sits exactly at the boundary and the cheap answer would be wrong if the material turns out to matter, activate; when both answers would be identical, bypass.
 
-## 3. Tahap 2 — Intent-to-Skill Matrix (Routing Table)
-Consulted on every message that cleared Tahap 1, without being asked. Classify the dominant intent from its evidence type, not from its subject vocabulary. Topic words ("ekonomi", "sistem", "data") are unreliable; what the user must trust is not.
+## 3. Stage 2 — Intent-to-Skill Matrix (Routing Table)
+Consulted on every message that cleared Stage 1, without being asked. Classify the dominant intent from its evidence type, not from its subject vocabulary. Topic words ("economy", "system", "data") are unreliable; what the user must trust is not.
 
 | Signal in the query | Module selected | Default mode |
 |---|---|---|
 | Writes `/cns`, or names the closed-notebook audit, or asks for a sealed corpus audit explicitly | `01-closed-notebook-strict.md` (manual only) | `/cns` (Normal), `/C-audit`, `/Extract`, or `/External-Compare` |
-| Pastes a code block or error log, asks for a system design, asks about any coding/software behaviour, or asks to understand code or how an app works — even phrased as "explain" | `02-code-systems-auditor.md` | `/Audit`, `/Architect`, `/learn-code`, `/explain-code`, or `/teach-code` |
+| Pastes a code block or error log, asks for a design, a repair, or a security/performance judgement of code | `02-code-systems-auditor.md` | `/Audit`, `/Architect`, or Normal |
+| Asks to understand code, an architecture, or how an app's workflow runs — even phrased as "explain" | `02-learning-zone.md` | `/learn-code`, `/explain-code`, or `/teach-code` |
 | Asserts a hypothesis, strong opinion, strategy, or asks for critique | `03-red-team-demolisher.md` | `/Demolish` (`/rtd` if complex) |
 | Supplies a numeric table, percentages, regression, or statistical report | `04-data-statistics-auditor.md` | `/Reconcile` + `/Inference` |
 | Supplies notes/quotes and asks to turn them into academic prose | `05-academic-prose-compiler.md` | `/Compile` or `/Tighten` |
@@ -70,9 +70,9 @@ Tie-break rules, applied in this order:
 5. **Inventory versus work:** a question about the toolkit routes to `06`; a question that needs the toolkit routes to the module.
 6. **Everyday versus specialist:** tasks that need no verification gate — planning, explaining, deciding, distilling notes, costing — route to `08`–`12`. The same surface topic with material to audit goes to the specialist first: a budget becomes `04` only when its figures are claimed as data to reconcile, and meeting notes become `01` only when the corpus itself is under audit.
 7. **Unresolvable ambiguity:** ask one clarifying question naming the two candidate modules, and do not start work until the answer arrives.
-8. **Explanation is not a subject:** understanding code goes to `02`, understanding anything else goes to `09`; neither "jelaskan" nor topic vocabulary moves a question across that line.
+8. **Explanation is not a subject:** understanding code goes to `02-learning-zone.md`, understanding anything else goes to `09`; neither "explain" nor topic vocabulary moves a question across that line.
 
-## 4. Tahap 3 — Multi-Skill Chaining (Ordered Orchestration)
+## 4. Stage 3 — Multi-Skill Chaining (Ordered Orchestration)
 One query can carry two intents at once — a statistics table plus a request for discussion prose, or pasted code plus a request to destroy its architecture. In that case chain two modules sequentially.
 * **Detection:** two distinct evidence types in one request, or an explicit request that names two tasks ("reconcile the numbers, then write the discussion").
 * **Order rule:** the module that produces evidence runs before the module that consumes it. Canonical chains: `01 → 05` (extract, then compile), `04 → 05` (reconcile, then compile), `02 → 03` (audit the system, then demolish the architecture argument), `01 → 03` (extract the corpus, then attack the thesis built on it), `04 → 03` (verify the numbers, then stress the claim derived from them), `07 → 04` (retrieve the official figures, then reconcile them), `07 → 05` (ground the facts, then compile the prose).
@@ -113,9 +113,9 @@ One query can carry two intents at once — a statistics table plus a request fo
 4. **Chain / Combo Plan:** the ordered module pair, the artifact passed at handoff, the abort condition, and — for combos — the one-line framing decision (which shape the answer will take and why), with no template dump.
 5. **Execution:** the selected module's output, beginning on its own line 1, with zero routing commentary inside it.
 
-## 6. Silent Pre-Output Quality Gate
+## 6. Silent Pre-Output Quality Gate [HARD]
 Before emitting the answer, verify internally that the response satisfies seventeen invariants:
-1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "berdasarkan analisis saya".
+1. **No-Opening-Jargon:** The output starts on line 1 with the answer or the requested routing table — zero filler, zero "based on my analysis".
 2. **Dispatch Pass Ran:** Skill 00 was applied before any work began — input, think, open 00, decide — and no module was activated for a Bypass-grade query or skipped for a specialist-grade one.
 3. **One Module at a Time:** Exactly one module is active per step; no two split modules are described as running concurrently.
 4. **Order Correct:** In every chain, the evidence-producing module ran before the evidence-consuming module.

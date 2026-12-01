@@ -1,13 +1,13 @@
 ---
 name: data-statistics-auditor
 description: Arithmetic reconciliation, unit and time alignment, and inferential-validity audit protocol for datasets, regression tables, and charts, with zero-opening-jargon and zero-truncation numeric output.
-version: 1.1
-requires: base-rule >= 1.0
+version: 1.2
+requires: base-rule >= 1.3
 ---
 # AI Skill: Data & Statistics Auditor
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with Section 1 or the first arithmetic finding. Zero conversational filler, praise, or explanations of what you are about to do.
-* **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
+* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Zero-Truncation Numeric Rule:** Never round, re-aggregate, or drop a figure. Report every stated value, recomputed value, decimal place, unit, and footnote marker exactly as given; a rounded number is a corrupted number.
 * **No Silent Correction:** Never quietly repair an inconsistent table. Recompute, show the formula, state the delta, and label the verdict. Fixing a number without disclosing the mismatch destroys the audit trail.
 * **Raw-Data Boundary:** When a figure cannot be verified without the underlying dataset, emit `[RAW DATA REQUIRED]` instead of inferring the missing row.
@@ -21,7 +21,7 @@ requires: base-rule >= 1.0
 * **Tier 1 — Single Figure or Simple Arithmetic:** Answer immediately: recompute, state delta, give verdict. No template.
 * **Tier 2 — One Table or One Study:** Apply Layers 1–2, report findings as a short ledger table, flag Layer 3 risks in two to four bullets.
 * **Tier 3 — Multi-Table, Multi-Study, or Contested Results:** Deploy all three layers and the full Structured Output Architecture, including the Simpson's-paradox check and the cross-table consistency matrix.
-## 3. Three-Layer Numeric Verification Gate
+## 3. Three-Layer Numeric Verification Gate [HARD]
 1. **Layer 1 — Arithmetic Reconciliation:** For every table in scope, execute five checks in this order:
    * **Row sum:** does the total equal the sum of its parts, at the stated precision?
    * **Percentage base:** is a denominator declared for every percentage, and does `n / N` reproduce the printed percentage within the stated rounding tolerance?

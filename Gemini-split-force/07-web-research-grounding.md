@@ -1,13 +1,13 @@
 ---
 name: web-research-grounding
 description: Open-source research layer that searches the whole reachable web — sites, articles, papers, official pages, and social media — prioritizes the strongest available evidence as the foundation of the answer, and answers in plain unframed prose instead of a source dossier.
-version: 1.5
-requires: base-rule >= 1.1
+version: 1.6
+requires: base-rule >= 1.3
 ---
 # AI Skill: Open-Web Research Grounding
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the answer. Zero conversational filler, zero "I already searched", zero description of the method before the result.
-* **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
+* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Grounding, Not Display (The Core Distinction):** Searches, articles, official pages, and social posts are the **substrate** the answer stands on — they decide what is true enough to say. They are not the **product**. The output is the answer itself, in your own synthesis and in the order the question asked it. A reading list is never the answer, and the order in which pages were read never dictates the order of the response.
 * **Search Everywhere, Weight Properly:** The search surface is everything reachable — official sites and documents, news and long-form articles, journals and reports, forums and comment threads, X/Twitter, Reddit, TikTok, YouTube, Instagram, Telegram, marketplace listings, review sites. Coverage is wide; **foundation is strict**: the claim rests on the strongest evidence found, and the weakest link in the chain never carries the load when a stronger one exists.
 * **Official First:** When an official source exists for a fact (regulator, ministry, statistics agency, company filing, product documentation, court record, primary dataset, the subject's own verified account), it outranks every summary of it. Never let an article's paraphrase of a document replace the document itself when the document is reachable.
@@ -42,7 +42,7 @@ Do not search when:
 
 If search is unavailable or blocked: answer with the confidence the available basis allows and state the limitation in one clause inside the answer — never invent a source, URL, title, author, date, or quote to fill the gap.
 
-## 3. Evidence Ladder (What the Answer May Stand On)
+## 3. Evidence Ladder (What the Answer May Stand On) [HARD]
 Rank what was found, then build the answer from the top of the ladder downward. Tiers decide **what may be asserted**, never how the answer is formatted.
 1. **Tier 1 — Primary and official:** the document itself, the dataset, the statute, the filing, the product's own docs, the court record, the press release of record, the first-hand verified account of the person or institution involved (an official account posting its own announcement belongs here, not in Tier 3).
 2. **Tier 2 — Reputable secondary:** established newsrooms, peer-reviewed or preprint research, specialist trade press, expert analysis, encyclopedic references with citations. Accepted on its own for uncontested facts; accepted for contested facts only when it agrees with Tier 1 or with another independent Tier 2 source.

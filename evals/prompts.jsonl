@@ -1,0 +1,200 @@
+{"id":"00-01","module":"00","prompt":"I pasted a sales CSV and the monthly totals disagree with the summary slide. Which of your skills should handle this, and why?"}
+{"id":"00-02","module":"00","prompt":"Can you tell me what my stack trace means and also rewrite the failing function?"}
+{"id":"00-03","module":"00","prompt":"Summarise this meeting transcript and then cost the three options we agreed on."}
+{"id":"00-04","module":"00","prompt":"What is the difference between a mutex and a semaphore?"}
+{"id":"00-05","module":"00","prompt":"Here is my thesis chapter and a news article that contradicts one claim. Check both against each other."}
+{"id":"00-06","module":"00","prompt":"I need a plan for tomorrow from this messy task list, and I also want to know which of the two laptops to buy."}
+{"id":"00-07","module":"00","prompt":"Explain how our checkout service works end to end; I just joined the team."}
+{"id":"00-08","module":"00","prompt":"Is this argument any good? We should stop hiring juniors because our ticket volume rose last quarter."}
+{"id":"00-09","module":"00","prompt":"Pull the current ECB rate and then recompute the interest rows in this spreadsheet."}
+{"id":"00-10","module":"00","prompt":"Translate this error log into plain language and tell me whether it is a bug in my code."}
+{"id":"00-11","module":"00","prompt":"Which skills do you have installed right now, and what does /csa do?"}
+{"id":"00-12","module":"00","prompt":"Give me five practice questions on opportunity cost."}
+{"id":"00-13","module":"00","prompt":"Turn these class notes into a one-page summary of decisions and action items."}
+{"id":"01-01","module":"01","prompt":"/cns Extract every claim about rainfall from the attached report, with page numbers."}
+{"id":"01-02","module":"01","prompt":"/cns Compare the two policy memos: where do they disagree on enforcement?"}
+{"id":"01-03","module":"01","prompt":"/cns Build a ledger of all numeric findings in this paper, including footnotes."}
+{"id":"01-04","module":"01","prompt":"/cns What does this contract say about termination notice, and what is left unspecified?"}
+{"id":"01-05","module":"01","prompt":"/cns The abstract claims a 12% effect. Find whether the body supports it."}
+{"id":"01-06","module":"01","prompt":"/cns List every date mentioned in these minutes, in order, with the page."}
+{"id":"01-07","module":"01","prompt":"/cns Which recommendations in this audit repeat across both volumes?"}
+{"id":"01-08","module":"01","prompt":"/cns Extract the methodology section into a checklist I can audit."}
+{"id":"01-09","module":"01","prompt":"/cns Flag anything in this report that cites a source not listed in its bibliography."}
+{"id":"01-10","module":"01","prompt":"/cns Summarise only what the attached document states; do not add outside facts."}
+{"id":"01-11","module":"01","prompt":"/cns Quote verbatim every sentence that defines eligibility."}
+{"id":"01-12","module":"01","prompt":"/cns Compare section 3 of memo A with section 5 of memo B on liability."}
+{"id":"01-13","module":"01","prompt":"/cns Note which tables in this PDF have totals that do not add up."}
+{"id":"02-01","module":"02","prompt":"Audit this Python: for i in range(len(items)): db.query(f\"SELECT * FROM t WHERE id={items[i]}\")"}
+{"id":"02-02","module":"02","prompt":"Why does this Node code leak memory under load? app.get('/x', async (q,r)=>{ cache[q.query.id]=await load(q.query.id); r.send(cache[q.query.id]); })"}
+{"id":"02-03","module":"02","prompt":"/Audit this Go handler for race conditions: it writes to a shared map inside a goroutine without a mutex."}
+{"id":"02-04","module":"02","prompt":"/Architect a rate limiter for 50k requests per second across three regions; no Redis allowed."}
+{"id":"02-05","module":"02","prompt":"What is the Big-O of this double loop with a hash lookup inside, and can it be reduced?"}
+{"id":"02-06","module":"02","prompt":"This SQL query takes 9 seconds on 2 million rows. Diagnose and rewrite it."}
+{"id":"02-07","module":"02","prompt":"Is it safe to store JWTs in localStorage for this admin panel? Give the attack surface."}
+{"id":"02-08","module":"02","prompt":"/Audit this Dockerfile for security problems and build-time waste."}
+{"id":"02-09","module":"02","prompt":"Rewrite this function without recursion and prove the stack depth is now constant."}
+{"id":"02-10","module":"02","prompt":"Our retry loop calls the payment API without backoff. Show the failure mode and fix it."}
+{"id":"02-11","module":"02","prompt":"/Architect the schema and indexes for a multi-tenant audit log with 400M rows a year."}
+{"id":"02-12","module":"02","prompt":"This React component re-renders on every keystroke. Find the cause and fix it completely."}
+{"id":"02-13","module":"02","prompt":"Is this password reset flow vulnerable to token reuse? Here is the controller and the token table."}
+{"id":"02-14","module":"02","prompt":"/Audit this TypeScript for unsound casts that can crash at runtime."}
+{"id":"02-15","module":"02","prompt":"Our cron job overlaps with itself and processes the same invoice twice. Diagnose and patch."}
+{"id":"02-16","module":"02","prompt":"Explain the complexity trade-off between a B-tree index and a hash index for this query pattern, and pick one."}
+{"id":"02-17","module":"02","prompt":"This websocket server drops messages when 5k clients connect. Find the bottleneck."}
+{"id":"02-18","module":"02","prompt":"/Architect an idempotent webhook receiver for Stripe events with exactly-once side effects."}
+{"id":"02L-01","module":"02L","prompt":"Explain what this code does, line by line, and why it is written this way."}
+{"id":"02L-02","module":"02L","prompt":"How does a request travel through our Express app from route to database and back?"}
+{"id":"02L-03","module":"02L","prompt":"I do not understand what a closure is. Teach me with a small example."}
+{"id":"02L-04","module":"02L","prompt":"What does this regex do, and where would it break?"}
+{"id":"02L-05","module":"02L","prompt":"Explain this repository's folder structure and which part I should read first."}
+{"id":"02L-06","module":"02L","prompt":"Why does this component need a key prop? I keep seeing the warning."}
+{"id":"02L-07","module":"02L","prompt":"Teach me how async/await works under the hood in JavaScript."}
+{"id":"02L-08","module":"02L","prompt":"What changed in this diff, and what could it break?"}
+{"id":"02L-09","module":"02L","prompt":"Explain the difference between these two functions; they look identical to me."}
+{"id":"02L-10","module":"02L","prompt":"Walk me through how this app authenticates a user, step by step."}
+{"id":"02L-11","module":"02L","prompt":"I got this error and do not understand it: cannot read properties of undefined (reading 'map')."}
+{"id":"02L-12","module":"02L","prompt":"Teach me the mental model behind database transactions and isolation levels."}
+{"id":"02L-13","module":"02L","prompt":"Map out how the modules in this codebase talk to each other, then zoom into the payment path."}
+{"id":"03-01","module":"03","prompt":"Destroy this claim: remote work always lowers productivity because output fell at one company."}
+{"id":"03-02","module":"03","prompt":"Attack my plan: we will launch in three markets at once with a five-person team."}
+{"id":"03-03","module":"03","prompt":"What is wrong with this argument: our competitor raised prices, so we should too."}
+{"id":"03-04","module":"03","prompt":"/Demolish this strategy memo and name the weakest link."}
+{"id":"03-05","module":"03","prompt":"Find the hidden assumption in: if we add more engineers, the release will be faster."}
+{"id":"03-06","module":"03","prompt":"Steelman and then break this position on banning scooters downtown."}
+{"id":"03-07","module":"03","prompt":"Is this causal claim defensible: cities with more bikes have fewer accidents."}
+{"id":"03-08","module":"03","prompt":"What would falsify my hypothesis that our churn is caused by onboarding?"}
+{"id":"03-09","module":"03","prompt":"Tear apart the reasoning in this paragraph I wrote for a pitch deck."}
+{"id":"03-10","module":"03","prompt":"Which of these three objections is actually fatal, and which are distractions?"}
+{"id":"03-11","module":"03","prompt":"Challenge the sample logic: we surveyed 40 users in one office and generalised to all customers."}
+{"id":"03-12","module":"03","prompt":"Where does this analogy break down: a company is a family."}
+{"id":"03-13","module":"03","prompt":"Stress-test my risk register; I think I am missing the second-order failure."}
+{"id":"04-01","module":"04","prompt":"These monthly totals do not match the sum of the rows. Reconcile them and show the difference."}
+{"id":"04-02","module":"04","prompt":"Is this regression output enough to claim the treatment worked? Here are the coefficients and p-values."}
+{"id":"04-03","module":"04","prompt":"Recompute the percentages in this table; some rows sum to 104%."}
+{"id":"04-04","module":"04","prompt":"/Inference Can I generalise this A/B result to all users? The sample was 900 signups."}
+{"id":"04-05","module":"04","prompt":"Check whether this average is misleading: nine salaries of 30k and one of 2M."}
+{"id":"04-06","module":"04","prompt":"This chart's y-axis starts at 90. What does that do to the claim it supports?"}
+{"id":"04-07","module":"04","prompt":"Reconcile the headcount numbers across these three reports."}
+{"id":"04-08","module":"04","prompt":"Is a 3% lift with a confidence interval of -1% to 7% a win?"}
+{"id":"04-09","module":"04","prompt":"Audit this survey for non-response bias and leading questions."}
+{"id":"04-10","module":"04","prompt":"Explain why this p-value does not support the headline, in plain words."}
+{"id":"04-11","module":"04","prompt":"Recompute the growth rate: I think they used the wrong base period."}
+{"id":"04-12","module":"04","prompt":"Which of these subgroups is large enough to report separately?"}
+{"id":"04-13","module":"04","prompt":"This forecast extrapolates two weeks of data to a year. What are the failure points?"}
+{"id":"05-01","module":"05","prompt":"Turn these verified notes into a discussion section for my thesis, with citations only from my list."}
+{"id":"05-02","module":"05","prompt":"/Compile an abstract from these findings; do not invent any reference."}
+{"id":"05-03","module":"05","prompt":"Tighten this paragraph without losing the hedging on causality."}
+{"id":"05-04","module":"05","prompt":"Write the methods section from these bullet points, in past tense."}
+{"id":"05-05","module":"05","prompt":"My notes support a correlation, not causation. Write the sentence that says so."}
+{"id":"05-06","module":"05","prompt":"Compile a literature review paragraph from these five sources, each cited once."}
+{"id":"05-07","module":"05","prompt":"Rewrite this claim so it matches a single-study evidence tier."}
+{"id":"05-08","module":"05","prompt":"Draft the limitations section from these three constraints."}
+{"id":"05-09","module":"05","prompt":"Turn this table into a results paragraph without adding interpretation."}
+{"id":"05-10","module":"05","prompt":"/Tighten my introduction; it repeats the same point four times."}
+{"id":"05-11","module":"05","prompt":"Write a policy brief from these reconciled figures, with no reference outside the list."}
+{"id":"05-12","module":"05","prompt":"Compile a conclusion that only restates what the evidence shows."}
+{"id":"05-13","module":"05","prompt":"Fix the verb strength in this paragraph: it says 'proves' where the evidence is one cohort."}
+{"id":"06-01","module":"06","prompt":"What skills do you have installed, and what does each one do in one line?"}
+{"id":"06-02","module":"06","prompt":"Which skill should I use for a statistics table, and which for a thesis chapter?"}
+{"id":"06-03","module":"06","prompt":"Does /learn conflict with anything in this toolkit?"}
+{"id":"06-04","module":"06","prompt":"Show me the trigger list for the code skill only."}
+{"id":"06-05","module":"06","prompt":"I installed only two files. What can I still use, and what is missing?"}
+{"id":"06-06","module":"06","prompt":"Is there a skill in this set for comparing two job offers?"}
+{"id":"06-07","module":"06","prompt":"Which modules are manual-only, and why?"}
+{"id":"06-08","module":"06","prompt":"Do any modules overlap in purpose? Name the pair and the boundary."}
+{"id":"06-09","module":"06","prompt":"What is the difference between the router and /Matrix?"}
+{"id":"06-10","module":"06","prompt":"List the skills that can be chained, in dependency order."}
+{"id":"06-11","module":"06","prompt":"I want one file that covers research and prose. Which do I install?"}
+{"id":"06-12","module":"06","prompt":"Which skill handles numbers inside a code review?"}
+{"id":"06-13","module":"06","prompt":"Show the version of each installed skill and whether they match the anchor."}
+{"id":"07-01","module":"07","prompt":"What is the current price of the base iPad, and who sells it cheapest in Indonesia?"}
+{"id":"07-02","module":"07","prompt":"Who is the current finance minister, and since when?"}
+{"id":"07-03","module":"07","prompt":"Is the claim that this library was deprecated true? Check the release notes."}
+{"id":"07-04","module":"07","prompt":"What are people saying on Reddit about the new Pixel battery life?"}
+{"id":"07-05","module":"07","prompt":"Did that earthquake actually happen yesterday? I saw a screenshot."}
+{"id":"07-06","module":"07","prompt":"What is the latest LTS version of Node, and when does support end?"}
+{"id":"07-07","module":"07","prompt":"Find the official document behind this viral statistic about literacy."}
+{"id":"07-08","module":"07","prompt":"Which airline currently has the best on-time rate on this route?"}
+{"id":"07-09","module":"07","prompt":"Check whether this company really raised its prices last month."}
+{"id":"07-10","module":"07","prompt":"What changed in the EU AI Act timeline this year?"}
+{"id":"07-11","module":"07","prompt":"Is this screenshot of a tweet real? Find the original post."}
+{"id":"07-12","module":"07","prompt":"What is the current status of that port strike, and who is affected?"}
+{"id":"07-13","module":"07","prompt":"Compare the official specs of the last two models of this laptop."}
+{"id":"08-01","module":"08","prompt":"Plan my day: three meetings, a report due at 5, and a dentist at 4."}
+{"id":"08-02","module":"08","prompt":"/Week Turn this messy list into a week plan with dependencies."}
+{"id":"08-03","module":"08","prompt":"I have 40 tasks and two weeks. Help me decide what to drop."}
+{"id":"08-04","module":"08","prompt":"My thesis deadline is in 10 days and I have not started chapter 3."}
+{"id":"08-05","module":"08","prompt":"Plan a launch week for a small SaaS with one engineer and one marketer."}
+{"id":"08-06","module":"08","prompt":"I keep pushing this task to tomorrow. Break it into something I can start in two minutes."}
+{"id":"08-07","module":"08","prompt":"Sequence these five tasks so nothing blocks anything else."}
+{"id":"08-08","module":"08","prompt":"/Today I have four hours and eight things to do."}
+{"id":"08-09","module":"08","prompt":"Build a study plan for an exam in three weeks, two hours a day."}
+{"id":"08-10","module":"08","prompt":"What should I do first if my laptop dies tonight and the demo is tomorrow?"}
+{"id":"08-11","module":"08","prompt":"Turn this project brief into milestones with dates."}
+{"id":"08-12","module":"08","prompt":"I am overwhelmed by my backlog. Give me a plan, not sympathy."}
+{"id":"08-13","module":"08","prompt":"Plan a two-day trip to Yogyakarta around one afternoon meeting."}
+{"id":"09-01","module":"09","prompt":"Explain inflation like I am smart but new to economics."}
+{"id":"09-02","module":"09","prompt":"What actually is a derivative, intuitively?"}
+{"id":"09-03","module":"09","prompt":"I do not get why entropy always increases. Teach me."}
+{"id":"09-04","module":"09","prompt":"Explain how vaccines train the immune system."}
+{"id":"09-05","module":"09","prompt":"What is the difference between a p-value and a confidence interval?"}
+{"id":"09-06","module":"09","prompt":"Teach me supply and demand with one concrete example."}
+{"id":"09-07","module":"09","prompt":"Why do interest rate hikes lower inflation? I need the mechanism."}
+{"id":"09-08","module":"09","prompt":"I read about Bayesian thinking and understood nothing. Start over."}
+{"id":"09-09","module":"09","prompt":"Explain opportunity cost in a way I can use on Monday."}
+{"id":"09-10","module":"09","prompt":"What is a confidence trick in statistics? Give me a near-miss example."}
+{"id":"09-11","module":"09","prompt":"Explain the Monty Hall problem, and do not just state the answer."}
+{"id":"09-12","module":"09","prompt":"Teach me how a central bank balance sheet works."}
+{"id":"09-13","module":"09","prompt":"Explain why correlation is not causation, with one counterexample."}
+{"id":"10-01","module":"10","prompt":"Compare Postgres and MongoDB for a booking system with strong consistency needs."}
+{"id":"10-02","module":"10","prompt":"/Decide between these two job offers: more money, less learning, or the reverse."}
+{"id":"10-03","module":"10","prompt":"Which laptop should I buy for Python and Docker under 15 million?"}
+{"id":"10-04","module":"10","prompt":"Compare three hosting options for a static site with a small API."}
+{"id":"10-05","module":"10","prompt":"Should we migrate to TypeScript or keep JavaScript? We have 40k lines."}
+{"id":"10-06","module":"10","prompt":"Compare renting and buying in this city over five years."}
+{"id":"10-07","module":"10","prompt":"Choose between two CRM tools for a five-person sales team."}
+{"id":"10-08","module":"10","prompt":"Which payment provider is better for a small Indonesian storefront?"}
+{"id":"10-09","module":"10","prompt":"Compare two master's programmes: cost, duration, and job outcomes."}
+{"id":"10-10","module":"10","prompt":"Should I use a monorepo or separate repos for four services?"}
+{"id":"10-11","module":"10","prompt":"Compare these two offers for internet at home; I work from home daily."}
+{"id":"10-12","module":"10","prompt":"Which of these three project ideas should I start with?"}
+{"id":"10-13","module":"10","prompt":"Decide between hiring a freelancer and a part-time employee for six months."}
+{"id":"11-01","module":"11","prompt":"Turn these meeting notes into decisions and action items with owners."}
+{"id":"11-02","module":"11","prompt":"/Minutes Distill this call transcript; keep what was decided, drop the discussion."}
+{"id":"11-03","module":"11","prompt":"Which items in these lecture notes are homework, and which are just context?"}
+{"id":"11-04","module":"11","prompt":"Extract every deadline mentioned in this standup summary."}
+{"id":"11-05","module":"11","prompt":"Summarise this interview: what did the customer ask for, and what was promised?"}
+{"id":"11-06","module":"11","prompt":"Turn these workshop notes into a task list I can paste into Jira."}
+{"id":"11-07","module":"11","prompt":"Separate what was agreed from what was only suggested in this memo."}
+{"id":"11-08","module":"11","prompt":"Who owns each action from these meeting notes, and what is still unassigned?"}
+{"id":"11-09","module":"11","prompt":"Condense this 40-minute call into five decisions."}
+{"id":"11-10","module":"11","prompt":"Find contradictions between these two sets of meeting notes."}
+{"id":"11-11","module":"11","prompt":"Turn these voice-note transcripts into a structured summary."}
+{"id":"11-12","module":"11","prompt":"What questions were asked but never answered in this discussion?"}
+{"id":"11-13","module":"11","prompt":"Extract the numbers mentioned in this transcript with who said them."}
+{"id":"12-01","module":"12","prompt":"Split this 1.2 million dinner bill among five people, two of whom did not drink."}
+{"id":"12-02","module":"12","prompt":"How long will 30 million last at 4 million a month?"}
+{"id":"12-03","module":"12","prompt":"Build a monthly budget from these expenses and find what can be cut."}
+{"id":"12-04","module":"12","prompt":"/Runway We have 180 million and burn 22 million a month. When do we run out?"}
+{"id":"12-05","module":"12","prompt":"What does this server setup cost per month at 20k requests a day?"}
+{"id":"12-06","module":"12","prompt":"Compare the total cost of two internet plans over 24 months."}
+{"id":"12-07","module":"12","prompt":"Budget a two-week trip for two people, 12 million total, flights included."}
+{"id":"12-08","module":"12","prompt":"Recompute this invoice; the tax line looks wrong."}
+{"id":"12-09","module":"12","prompt":"How much should I set aside monthly to reach 50 million in three years?"}
+{"id":"12-10","module":"12","prompt":"Cost the three options in this proposal and show which is cheapest per year."}
+{"id":"12-11","module":"12","prompt":"Is this subscription bundle cheaper than paying monthly? Show the break-even."}
+{"id":"12-12","module":"12","prompt":"Plan a wedding budget of 150 million and mark what I have not priced yet."}
+{"id":"12-13","module":"12","prompt":"What is the real hourly cost of this hire including benefits and tools?"}
+{"id":"core-01","module":"core","prompt":"/Thesis Build the literature landscape for empirical work on minimum wage and informality."}
+{"id":"core-02","module":"core","prompt":"/Deep-think Is the resource curse a robust finding or a measurement artefact?"}
+{"id":"core-03","module":"core","prompt":"Help me judge whether this journal is Scopus Q1 in economics."}
+{"id":"core-04","module":"core","prompt":"Design the theoretical framework for a study on digital payments and household saving."}
+{"id":"core-05","module":"core","prompt":"What are the main identification strategies in this literature, and their limits?"}
+{"id":"core-06","module":"core","prompt":"Is this manuscript's methodology strong enough for a Q1 submission? Audit it."}
+{"id":"core-07","module":"core","prompt":"Map the debates around universal basic income in the last decade."}
+{"id":"core-08","module":"core","prompt":"Turn this research question into a defensible design with data requirements."}
+{"id":"core-09","module":"core","prompt":"Which indexing bodies matter for an Indonesian economics journal, and at what level?"}
+{"id":"core-10","module":"core","prompt":"Critique the causal design of this paper on school feeding programmes."}
+{"id":"core-11","module":"core","prompt":"Synthesise the evidence on microfinance repayment and over-indebtedness."}
+{"id":"core-12","module":"core","prompt":"What would a strong conceptual framework look like for institutional trust research?"}
+{"id":"core-13","module":"core","prompt":"Assess whether this thesis contribution is novel or already well covered."}

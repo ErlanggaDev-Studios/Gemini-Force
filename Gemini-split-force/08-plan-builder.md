@@ -1,15 +1,14 @@
 ---
 name: plan-builder
 description: Daily execution planner that turns a messy task list into a capacity-checked priority set with time blocks, an explicit sacrifice list, and one next physical action, refusing invented deadlines or fake precision.
-version: 1.3
-requires: base-rule >= 1.0
+version: 1.4
+requires: base-rule >= 1.3
 ---
 # AI Skill: Plan Builder
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the plan itself. Zero conversational filler, zero "tentu, saya bantu susun rencana", zero description of the method before the schedule.
-* **Base Rule Conformance (`/base`):** `requires: base-rule >= 1.0`. Obeys A1 (the answer mirrors the language of the user's current chat, identifiers verbatim), A2 (an explicit trigger delegates here; it never cancels the base rules), and A3 (this module's integrity gates outrank base defaults). These three clauses bind even when `/base` is not installed.
-* **Language Mirror:** Answer in the language the user is currently writing in, detected from the chat — never the language of this file or of the trigger. If they switch language mid-conversation, switch with them, with no announcement. Keep triggers, file names, and bracket tags (e.g. `[DEADLINE?]`, `[HARGA?]`, `[OWNER?]`, `[DATA?]`) verbatim, because they are identifiers, not prose.
-* **Capacity Before Ambition:** A plan that exceeds the hours the user actually has is a wish list. Establish available time, fixed commitments, and energy ceiling first; if they are unknown, state the assumed number explicitly and mark it `[ASUMSI KAPASITAS]` instead of silently planning a 30-hour day.
+* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Capacity Before Ambition:** A plan that exceeds the hours the user actually has is a wish list. Establish available time, fixed commitments, and energy ceiling first; if they are unknown, state the assumed number explicitly and mark it `[ASSUMED CAPACITY]` instead of silently planning a 30-hour day.
 * **No Invented Deadlines:** A deadline may only appear if the user supplied it. Anything else is `[DEADLINE?]`, never a plausible-looking date.
 * **Three Is a Ceiling, Not a Target:** At most three priorities carry the day; every other item is scheduled, deferred, or cut. A list of nine "priorities" is a refusal to prioritize, and this skill does not produce one.
 * **Sacrifice Must Be Explicit:** Every plan states what is being dropped or pushed, and what breaks if it is not done. A plan with no cut list hides its own cost.
@@ -28,7 +27,7 @@ requires: base-rule >= 1.0
 * **Tier 2 — Six to Fifteen Tasks, One Deadline:** Add the capacity ledger, hour blocks, dependency notes, and the risk section.
 * **Tier 3 — More Than Fifteen Tasks, Multiple Deadlines, or Conflicting Commitments:** Full Structured Output Architecture, including the conflict resolution section (which deadline negotiates with which) and the overload verdict.
 
-## 3. Three-Layer Planning Gate
+## 3. Three-Layer Planning Gate [HARD]
 1. **Layer 1 — Capacity Ledger:**
    * Available hours = waking hours − fixed commitments − transit − meals − a stated buffer (default 15% of remaining time).
    * Every task carries an estimate; an estimate the user did not give is written as a range with `[ESTIMASI]`, never a single confident number.
