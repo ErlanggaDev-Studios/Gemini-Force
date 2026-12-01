@@ -93,16 +93,32 @@ for path in MODULES:
     check(bool(anchor), f'{path}: missing "requires: base-rule >= X.Y"')
     if anchor:
         check(float(anchor.group(1)) >= 1.3, f'{path}: requires base-rule < 1.3')
-    for article in ('A1', 'A2', 'A3'):
+    # A4 is universal: every skill can be handed a document, page, or note.
+    for article in ('A1', 'A2', 'A3', 'A4'):
         check(article in text, f'{path}: does not cite {article}')
-    if re.search(r'/(01|07|11)-|notebook-source-guide', path):
-        check('A4' in text, f'{path}: ingests untrusted content but does not cite A4')
 
 # The constitution owns the article text.
 base = texts['base-rule.md']
 for article in ('Article A1', 'Article A2', 'Article A3', 'Article A4'):
     check(article in base, f'base-rule.md: missing {article} section')
 check('/Rules' in base, 'base-rule.md: missing /Rules print mode')
+# A truncated rule (bold title, no text) is a rule the model cannot obey.
+for path in SKILLS:
+    lines = texts[path].splitlines()
+    for index, line in enumerate(lines):
+        if re.fullmatch(r'\* \*\*[^*]+:\*\*\s*', line):
+            following = lines[index + 1] if index + 1 < len(lines) else ''
+            check(following.startswith(('  ', '\t')),
+                  f'{path}:{index + 1}: rule has a title but no text')
+
+# /Rules is the only mode that prints article text, so it must print every article.
+rules_line = next((line for line in base.splitlines()
+                   if '`/Rules`' in line and 'Print' in line), '')
+check(bool(rules_line), 'base-rule.md: no /Rules print-mode rule')
+for article in ('A1', 'A2', 'A3', 'A4'):
+    check(article in rules_line or 'A1–A4' in rules_line,
+          f'base-rule.md: /Rules does not print {article}')
+
 check('Content priority when objectives collide' in base, 'base-rule.md: missing the content-priority ladder')
 check('Never stall on a conflict' in base, 'base-rule.md: missing the no-stall escape hatch')
 check('Light path' in base, 'base-rule.md: missing the light path')

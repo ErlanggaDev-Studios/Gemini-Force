@@ -17,8 +17,18 @@ Usage (from the repository root):
     python3 evals/run.py --with-skill
     python3 evals/run.py --compare
 
-The model call uses any OpenAI-compatible endpoint:
-    OPENAI_API_KEY   required for --baseline / --with-skill
+Credentials, in order of precedence:
+    GEMINI_API_KEY   Google AI Studio key (AIza... or AQ...), always native
+    GOOGLE_API_KEY   same as GEMINI_API_KEY
+    OPENAI_API_KEY   any OpenAI-compatible key; an AQ.../AIza... value is
+                     treated as a Google key automatically
+
+Google keys call the native generateContent endpoint, because the OpenAI
+compatibility layer rejects the newer AQ... key format (400/401):
+    GEMINI_BASE_URL  optional, default https://generativelanguage.googleapis.com/v1beta
+    EVAL_MODEL       optional, default gemini-2.5-flash for Google keys
+
+OpenAI-compatible keys call /chat/completions:
     OPENAI_BASE_URL  optional, default https://api.openai.com/v1
     EVAL_MODEL       optional, default gpt-4o-mini
 """
@@ -28,11 +38,20 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROMPTS = os.path.join(ROOT, 'evals', 'prompts.jsonl')
 RESULTS = os.path.join(ROOT, 'evals', 'results')
+
+GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta'
+OPENAI_BASE_URL = 'https://api.openai.com/v1'
+# Google AI Studio keys: legacy AIza... and the AQ... format newer accounts get.
+GOOGLE_KEY = re.compile(r'^(AIza|AQ\.)')
+RETRY_STATUS = (429, 500, 502, 503, 504)
 
 # Module id -> skill file that answers it.
 MODULE_FILE = {
@@ -125,7 +144,36 @@ def validate(items):
     return True
 
 
-def complete(system, prompt, model, base_url, key):
+def is_google_key(key):
+    return bool(GOOGLE_KEY.match(key.strip()))
+
+
+def post_json(request, timeout=180, attempts=3):
+    """POST, retrying transient failures; surface the API's own error text."""
+    delay = 2
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode('utf-8', 'replace')[:600]
+            if error.code in RETRY_STATUS and attempt < attempts:
+                print(f'  HTTP {error.code}, retrying in {delay}s', file=sys.stderr)
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise SystemExit(f'HTTP {error.code} from {request.host}: {detail}')
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt < attempts:
+                print(f'  {error}, retrying in {delay}s', file=sys.stderr)
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise SystemExit(f'request to {request.host} failed: {error}')
+    raise SystemExit('request failed after retries')
+
+
+def complete_openai(system, prompt, model, base_url, key):
     payload = {
         'model': model,
         'temperature': 0,
@@ -140,9 +188,54 @@ def complete(system, prompt, model, base_url, key):
         headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {key}'},
         method='POST',
     )
-    with urllib.request.urlopen(request, timeout=180) as response:
-        body = json.loads(response.read().decode('utf-8'))
+    body = post_json(request)
     return body['choices'][0]['message']['content'].strip()
+
+
+def complete_gemini(system, prompt, model, base_url, key):
+    """Native generateContent call. AQ... keys only work here, not on /openai."""
+    model = model.strip()
+    if model.startswith('models/'):
+        model = model[len('models/'):]
+    url = (base_url.rstrip('/') + '/models/'
+           + urllib.parse.quote(model, safe='-._')
+           + ':generateContent')
+    payload = {
+        'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+        'generationConfig': {'temperature': 0},
+    }
+    if system:
+        payload['systemInstruction'] = {'parts': [{'text': system}]}
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode('utf-8'),
+        headers={'Content-Type': 'application/json', 'x-goog-api-key': key},
+        method='POST',
+    )
+    body = post_json(request)
+    candidates = body.get('candidates') or []
+    if not candidates:
+        reason = (body.get('promptFeedback') or {}).get('blockReason')
+        raise SystemExit('Gemini returned no candidates'
+                         + (f' (blockReason={reason})' if reason else ''))
+    parts = (candidates[0].get('content') or {}).get('parts') or []
+    # Skip thinking parts so they never leak into the scored answer.
+    return ''.join(part.get('text', '') for part in parts
+                   if not part.get('thought')).strip()
+
+
+def complete(system, prompt, model, base_url, key, backend=None):
+    """Send one turn, on the transport the key itself needs.
+
+    backend is optional on purpose: a caller that forgets it must not send an
+    AQ.../AIza... key to /chat/completions, because Google answers that with
+    401 Unauthorized. The key decides when no backend is given.
+    """
+    if backend is None:
+        backend = 'gemini' if is_google_key(key) else 'openai'
+    if backend == 'gemini':
+        return complete_gemini(system, prompt, model, base_url, key)
+    return complete_openai(system, prompt, model, base_url, key)
 
 
 def score(item, text):
@@ -168,23 +261,25 @@ def score(item, text):
     }
 
 
-def run(items, mode, model, base_url, key):
+def run(items, mode, model, base_url, key, backend='openai'):
     os.makedirs(RESULTS, exist_ok=True)
+    path = os.path.join(RESULTS, f'{mode}.json')
+    partial = path + '.partial'  # a crash mid-run must not leave a usable-looking baseline
     rows = []
     for index, item in enumerate(items, 1):
         system = ''
         if mode == 'with-skill':
             with open(os.path.join(ROOT, MODULE_FILE[item['module']]), encoding='utf-8') as handle:
                 system = handle.read()
-        text = complete(system, item['prompt'], model, base_url, key)
+        text = complete(system, item['prompt'], model, base_url, key, backend)
         row = {'id': item['id'], 'module': item['module'], 'mode': mode, 'words': None}
         row.update(score(item, text))
         rows.append(row)
+        with open(partial, 'w', encoding='utf-8') as handle:
+            json.dump(rows, handle, indent=1)
         print(f'[{index}/{len(items)}] {item["id"]}: {row["words"]}w '
               f'form={"ok" if row["form_ok"] else "FILLER"} failure={row["failure"]}')
-    path = os.path.join(RESULTS, f'{mode}.json')
-    with open(path, 'w', encoding='utf-8') as handle:
-        json.dump(rows, handle, indent=1)
+    os.replace(partial, path)
     summarise(rows, mode)
     print(f'saved {path}')
 
@@ -221,6 +316,26 @@ def compare():
         print('regressions (answered without skill, failed with skill):', ', '.join(worse))
 
 
+def resolve_credentials():
+    """Pick the key and the API style it needs; Google wins when both are set."""
+    key = source = ''
+    # Empty variables are skipped, so an exported-but-blank GEMINI_API_KEY
+    # cannot force an OpenAI key down the Google transport.
+    for name in ('GEMINI_API_KEY', 'GOOGLE_API_KEY', 'OPENAI_API_KEY'):
+        value = os.environ.get(name, '').strip()
+        if value:
+            key, source = value, name
+            break
+    else:
+        raise SystemExit('no API key: set GEMINI_API_KEY (Google) or OPENAI_API_KEY; '
+                         'only --validate runs without one')
+    # An AQ.../AIza... value in OPENAI_API_KEY is still a Google key, and the
+    # OpenAI compatibility layer rejects AQ... keys, so route it natively.
+    backend = ('gemini' if source != 'OPENAI_API_KEY' or is_google_key(key)
+               else 'openai')
+    return key, backend
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--validate', action='store_true', help='check the prompt set only')
@@ -234,12 +349,15 @@ def main():
     if args.compare:
         compare()
         return
-    key = os.environ.get('OPENAI_API_KEY')
-    if not key:
-        raise SystemExit('OPENAI_API_KEY is not set; only --validate runs without it')
-    model = os.environ.get('EVAL_MODEL', 'gpt-4o-mini')
-    base_url = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
-    run(items, 'with-skill' if args.with_skill else 'baseline', model, base_url, key)
+    key, backend = resolve_credentials()
+    if backend == 'gemini':
+        model = os.environ.get('EVAL_MODEL', 'gemini-2.5-flash')
+        base_url = os.environ.get('GEMINI_BASE_URL', GEMINI_BASE_URL)
+    else:
+        model = os.environ.get('EVAL_MODEL', 'gpt-4o-mini')
+        base_url = os.environ.get('OPENAI_BASE_URL', OPENAI_BASE_URL)
+    run(items, 'with-skill' if args.with_skill else 'baseline', model, base_url, key,
+        backend)
 
 
 if __name__ == '__main__':

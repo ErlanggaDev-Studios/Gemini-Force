@@ -23,13 +23,25 @@ python3 evals/run.py --with-skill   # one skill file injected as the system prom
 python3 evals/run.py --compare      # baseline vs with-skill, plus regressions
 ```
 
-Model calls use any OpenAI-compatible endpoint:
+```bash
+GEMINI_API_KEY=AQ... python3 evals/run.py --baseline
+```
+
+Model calls use any OpenAI-compatible endpoint, or Google's native Gemini API when
+the key is a Gemini key (`AIza...` or the newer `AQ...` format):
 
 | Variable | Meaning |
 |---|---|
-| `OPENAI_API_KEY` | required for runs, never committed |
+| `GEMINI_API_KEY` / `GOOGLE_API_KEY` | Google AI Studio key, sent with `x-goog-api-key` to `generateContent` |
+| `OPENAI_API_KEY` | required for OpenAI-compatible runs, never committed; an `AQ...`/`AIza...` value is routed to Gemini automatically |
+| `GEMINI_BASE_URL` | default `https://generativelanguage.googleapis.com/v1beta` |
 | `OPENAI_BASE_URL` | default `https://api.openai.com/v1` |
-| `EVAL_MODEL` | default `gpt-4o-mini` |
+| `EVAL_MODEL` | default `gemini-2.5-flash` for Gemini keys, `gpt-4o-mini` otherwise |
+
+Google's OpenAI compatibility layer rejects `AQ...` keys (`400 Multiple
+authentication credentials received` / `401`), so Google keys are called on the
+native endpoint; `Authorization: Bearer` is never sent there and the key is never
+put in the URL.
 
 Results land in `evals/results/baseline.json` and `evals/results/with-skill.json` with per-prompt rows, so a regression can be traced to one prompt.
 
