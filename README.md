@@ -534,7 +534,7 @@ Skrip menerima key OpenAI-compatible (`OPENAI_API_KEY`) maupun key Google AI Stu
 - `skill-router-diagnostics` — v1.0 (opsional: `/Matrix`, `/Chain`, tabel fallacy, gerbang penuh 17 butir)
 - `closed-notebook-strict` — v1.5 (manual only; `/External-Compare` membuka segel untuk satu perbandingan)
 - `code-systems-auditor` — v1.4 (audit saja; mengajar kode pindah ke `code-learning-zone`)
-- `code-learning-zone` — v1.0 (10 metode ajar kode, tiga sumber sah, gerbang 10 invarian)
+- `code-learning-zone` — v1.1 (10 metode ajar kode, tiga sumber sah, beginner calibration, gerbang 10 invarian)
 - `red-team-demolisher` — v1.2
 - `data-statistics-auditor` — v1.2
 - `academic-prose-compiler` — v1.3
