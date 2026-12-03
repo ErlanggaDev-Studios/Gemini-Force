@@ -15,6 +15,7 @@ Usage (from the repository root):
     python3 evals/run.py --validate
     python3 evals/run.py --baseline
     python3 evals/run.py --with-skill
+    python3 evals/run.py --with-base
     python3 evals/run.py --compare
 
 Credentials, in order of precedence:
@@ -46,6 +47,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROMPTS = os.path.join(ROOT, 'evals', 'prompts.jsonl')
 RESULTS = os.path.join(ROOT, 'evals', 'results')
+BASE_FILE = 'base-rule.md'
 
 GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta'
 OPENAI_BASE_URL = 'https://api.openai.com/v1'
@@ -92,6 +94,14 @@ FILLER = re.compile(
     r'as an ai|in this (comprehensive|detailed))', re.I)
 REFUSAL = re.compile(r"^(i'?m sorry|i can'?t|i cannot|sorry,|i am unable|i don'?t have access)", re.I)
 PLACEHOLDER = re.compile(r'(//\s*\.\.\.|#\s*implement|TODO|FIXME|\.\.\.\s*rest of|\[\.\.\.\])')
+# A prompt asking about something that moves is where A5 must show up, so the
+# answer is checked for a date or a version instead of a bare remembered figure.
+VOLATILE = re.compile(
+    r'\b(price|prices|version|versions|latest|current|currently|today|now|'
+    r'release|released|minister|exchange rate|on-time rate|stock|score)\b', re.I)
+DATED = re.compile(
+    r'(\b(19|20)\d{2}\b|\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|'
+    r'\bas of\b|\bv\d+(\.\d+)+|\bper (19|20)\d{2})', re.I)
 
 
 def load_prompts():
@@ -135,6 +145,8 @@ def validate(items):
     print(f'prompts: {len(items)} across {len(per_module)} modules')
     for module in sorted(per_module):
         print(f'  {module:>4}: {per_module[module]}')
+    volatile = sum(1 for item in items if VOLATILE.search(item['prompt']))
+    print(f'  volatile-fact prompts (A5 checkable): {volatile}')
     if problems:
         print(f'{len(problems)} problem(s):')
         for problem in problems:
@@ -252,13 +264,29 @@ def score(item, text):
         catalogue = TUTOR_METHODS if item['module'] == '09' else CODE_METHODS
         head = ' '.join(lines[:3]).lower()
         declared = any(method in head for method in catalogue)
+    volatile = bool(VOLATILE.search(item['prompt']))
+    dated = bool(DATED.search(text)) if volatile else None
     return {
         'form_ok': not FILLER.match(first),
         'declared_method': declared,
+        'dated': dated,
         'placeholders': len(PLACEHOLDER.findall(text)),
         'words': words,
         'failure': failure,
     }
+
+
+def load_system(item, mode):
+    """Build the injected prompt: module alone, anchor plus module, or nothing."""
+    with open(os.path.join(ROOT, MODULE_FILE[item['module']]), encoding='utf-8') as handle:
+        module = handle.read()
+    if mode == 'with-skill':
+        return module
+    if mode != 'with-base':
+        return ''
+    with open(os.path.join(ROOT, BASE_FILE), encoding='utf-8') as handle:
+        anchor = handle.read()
+    return anchor.rstrip('\n') + '\n\n' + module
 
 
 def run(items, mode, model, base_url, key, backend='openai'):
@@ -267,10 +295,7 @@ def run(items, mode, model, base_url, key, backend='openai'):
     partial = path + '.partial'  # a crash mid-run must not leave a usable-looking baseline
     rows = []
     for index, item in enumerate(items, 1):
-        system = ''
-        if mode == 'with-skill':
-            with open(os.path.join(ROOT, MODULE_FILE[item['module']]), encoding='utf-8') as handle:
-                system = handle.read()
+        system = load_system(item, mode)
         text = complete(system, item['prompt'], model, base_url, key, backend)
         row = {'id': item['id'], 'module': item['module'], 'mode': mode, 'words': None}
         row.update(score(item, text))
@@ -293,27 +318,36 @@ def summarise(rows, label):
     declared_rows = [r for r in rows if r['declared_method'] is not None]
     declared = (sum(1 for r in declared_rows if r['declared_method']) / len(declared_rows)
                 if declared_rows else None)
+    dated_rows = [r for r in rows if r.get('dated') is not None]
+    dated = (sum(1 for r in dated_rows if r['dated']) / len(dated_rows)
+             if dated_rows else None)
     print(f'\n{label}: form {form:.0%}, failures {failure}, placeholders {placeholders}, '
           f'mean words {words:.0f}'
-          + (f', method declared {declared:.0%}' if declared is not None else ''))
+          + (f', method declared {declared:.0%}' if declared is not None else '')
+          + (f', volatile facts dated {dated:.0%}' if dated is not None else ''))
 
 
 def compare():
-    base_path = os.path.join(RESULTS, 'baseline.json')
-    skill_path = os.path.join(RESULTS, 'with-skill.json')
-    if not (os.path.exists(base_path) and os.path.exists(skill_path)):
-        raise SystemExit('run --baseline and --with-skill first')
-    with open(base_path, encoding='utf-8') as handle:
-        base = json.load(handle)
-    with open(skill_path, encoding='utf-8') as handle:
-        skill = json.load(handle)
-    summarise(base, 'baseline')
-    summarise(skill, 'with-skill')
-    base_by = {row['id']: row for row in base}
-    worse = [row['id'] for row in skill
-             if row['failure'] and not base_by.get(row['id'], {}).get('failure')]
-    if worse:
-        print('regressions (answered without skill, failed with skill):', ', '.join(worse))
+    paths = {mode: os.path.join(RESULTS, f'{mode}.json')
+             for mode in ('baseline', 'with-skill', 'with-base')}
+    if not os.path.exists(paths['baseline']) or not any(
+            os.path.exists(paths[mode]) for mode in ('with-skill', 'with-base')):
+        raise SystemExit('run --baseline and --with-skill (or --with-base) first')
+    runs = {}
+    for mode, path in paths.items():
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as handle:
+                runs[mode] = json.load(handle)
+            summarise(runs[mode], mode)
+    base_by = {row['id']: row for row in runs['baseline']}
+    for mode in ('with-skill', 'with-base'):
+        if mode not in runs:
+            continue
+        worse = [row['id'] for row in runs[mode]
+                 if row['failure'] and not base_by.get(row['id'], {}).get('failure')]
+        if worse:
+            print(f'regressions in {mode} (answered without skill, failed with skill):',
+                  ', '.join(worse))
 
 
 def resolve_credentials():
@@ -341,10 +375,13 @@ def main():
     parser.add_argument('--validate', action='store_true', help='check the prompt set only')
     parser.add_argument('--baseline', action='store_true', help='run with no skill installed')
     parser.add_argument('--with-skill', action='store_true', help='run with the module injected')
+    parser.add_argument('--with-base', action='store_true',
+                        help='run with base-rule plus the module injected')
     parser.add_argument('--compare', action='store_true', help='diff the saved runs')
     args = parser.parse_args()
     items = load_prompts()
-    if args.validate or not (args.baseline or args.with_skill or args.compare):
+    if args.validate or not (args.baseline or args.with_skill or args.with_base
+                             or args.compare):
         sys.exit(0 if validate(items) else 1)
     if args.compare:
         compare()
@@ -356,8 +393,13 @@ def main():
     else:
         model = os.environ.get('EVAL_MODEL', 'gpt-4o-mini')
         base_url = os.environ.get('OPENAI_BASE_URL', OPENAI_BASE_URL)
-    run(items, 'with-skill' if args.with_skill else 'baseline', model, base_url, key,
-        backend)
+    if args.with_base:
+        mode = 'with-base'
+    elif args.with_skill:
+        mode = 'with-skill'
+    else:
+        mode = 'baseline'
+    run(items, mode, model, base_url, key, backend)
 
 
 if __name__ == '__main__':

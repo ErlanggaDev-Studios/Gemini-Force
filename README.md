@@ -28,11 +28,14 @@ Split Force adalah **kotak perkakas bedah**: satu modul, satu tugas, satu gerban
 
 ```
 Gemini-Force/
-├── base-rule.md                           # aturan dasar: /base (A1 bahasa, A2 delegasi, A3 presedensi)
+├── base-rule.md                           # aturan dasar: /base (A1 bahasa, A2 delegasi, A3 presedensi, A4 konten, A5 kesegaran)
 ├── notebook-source-guide-v4.6.md          # skill inti (riset & verifikasi)
 ├── README.md                              # file ini
+├── CHANGELOG.md                           # riwayat perubahan aturan
+├── LICENSE                                # lisensi MIT
 ├── plaintext/                             # cermin .txt dari semua skill, untuk AI yang menolak .md
 ├── evals/                                 # set uji 200 prompt + skrip penilai
+├── prompt test/                           # uji manual per skill, tiap prompt self-contained
 ├── tools/                                 # check-conformance.py, build-plaintext.py
 └── Gemini-split-force/
     ├── 00-skill-router.md                 # router otomatis: deteksi intensi → modul (selalu termuat)
@@ -88,75 +91,25 @@ Pasang hanya modul yang kamu butuhkan. Salin link raw sesuai kebutuhan:
 | 11 Note Distiller | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md` |
 | 12 Budget Planner | `https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md` |
 
-Perintah pasang siap salin:
+Perintah pasang siap salin (semua file, satu blok; hapus baris yang tidak dipakai):
 
 ```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/base-rule.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/notebook-source-guide-v4.6.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-skill-router.md
-```
-
-```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/00-diagnostics.md
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/01-closed-notebook-strict.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-code-systems-auditor.md
-```
-
-```
+install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/02-learning-zone.md
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/03-red-team-demolisher.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/04-data-statistics-auditor.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/05-academic-prose-compiler.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/06-skill-registry.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
-
-https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/08-plan-builder.md
-
-https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/09-concept-tutor.md
-
-https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/10-option-comparator.md
-
-https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md
-
-https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/08-plan-builder.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/09-concept-tutor.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/10-option-comparator.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md
-```
-
-```
 install https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md
 ```
 
@@ -188,9 +141,19 @@ https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/ma
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/06-skill-registry.md
 
 https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/07-web-research-grounding.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/08-plan-builder.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/09-concept-tutor.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/10-option-comparator.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/11-note-distiller.md
+
+https://raw.githubusercontent.com/ErlanggaDev-Studios/Gemini-Force/refs/heads/main/Gemini-split-force/12-budget-planner.md
 ```
 
-Semua file bisa dipasang sekaligus dengan mengirim kelima belas link raw di atas dalam satu pesan.
+Semua file bisa dipasang sekaligus dengan mengirim ketujuh belas link raw di atas dalam satu pesan.
 
 ### Kalau platform-mu bisa membaca GitHub
 
@@ -443,7 +406,7 @@ Kombo tidak butuh daftar pasangan yang didaftarkan satu per satu. Tulis saja tri
 ```
 
 - **Minimal dua token.** Satu token hanyalah pemanggilan biasa. Dua, tiga, empat token semuanya sah — termasuk mencampur modul split dengan mode skill inti seperti `/Deep-think` dan `/Thesis`.
-- **Batas default empat langkah.** Lebih dari itu, pecah jadi dua sesi: gerbang verifikasi berhenti dicek kalau rantainya terlalu panjang.
+- **Batas default tiga langkah.** Lebih dari itu, pecah jadi dua sesi: gerbang verifikasi berhenti dicek kalau rantainya terlalu panjang.
 - `/A+B` tetap diterima sebagai singkatan untuk `/A && /B`, tidak peka kapital.
 - **Urutan dihitung, bukan diatur.** Setiap skill punya rank dependensi; kombo diurutkan stabil menurut rank, dan urutan tulisanmu dipakai saat rank-nya seri. Jadi semua kombinasi yang mungkin jalan tanpa konfigurasi baru:
 
@@ -514,14 +477,17 @@ Jangan menyunting file `.txt` langsung: sunting `.md`-nya, lalu jalankan perinta
 
 ## Uji (eval)
 
-[`evals/`](evals) berisi 200 prompt (13–18 per skill) plus `run.py` untuk membandingkan jawaban *dengan skill* dan *tanpa skill*, lalu menilai empat hal: kepatuhan bentuk jawaban, klaim tanpa dasar, panjang jawaban, dan kegagalan total (jawaban kosong atau berhenti).
+[`evals/`](evals) berisi 200 prompt (13–18 per skill) plus `run.py` untuk membandingkan jawaban *dengan skill* dan *tanpa skill*, lalu menilai lima hal: kepatuhan bentuk jawaban, klaim tanpa dasar, panjang jawaban, kegagalan total (jawaban kosong atau berhenti), dan kesegaran fakta — apakah prompt yang bergerak dijawab dengan tanggal atau versi, bukan angka tanpa dasar.
 
 ```
 python3 evals/run.py --validate        # cek set prompt tanpa memanggil model
 python3 evals/run.py --baseline        # jalankan tanpa skill, simpan baseline
-python3 evals/run.py --with-skill      # jalankan dengan file skill disuntikkan
-python3 evals/run.py --compare         # cetak selisih baseline vs with-skill
+python3 evals/run.py --with-skill      # jalankan dengan satu file modul disuntikkan
+python3 evals/run.py --with-base       # jalankan dengan base-rule + modul (menguji A1–A5)
+python3 evals/run.py --compare         # cetak selisih baseline vs tiap mode skill
 ```
+
+Untuk uji manual per skill tanpa key — tiap prompt self-contained dan punya daftar `Checks` — lihat [`prompt test/`](prompt%20test).
 
 Skrip menerima key OpenAI-compatible (`OPENAI_API_KEY`) maupun key Google AI Studio (`GEMINI_API_KEY`/`GOOGLE_API_KEY`, format `AIza...` atau `AQ...`). Key Google otomatis dipanggil ke endpoint native `generateContent`, karena lapisan kompatibilitas OpenAI Google menolak key `AQ...`. Opsional: `OPENAI_BASE_URL`, `GEMINI_BASE_URL`, `EVAL_MODEL`. Tanpa key, hanya `--validate` yang bisa jalan. Belum ada baseline terukur di repo ini — angkanya baru ada setelah kamu menjalankan `--baseline`.
 
@@ -548,3 +514,9 @@ Skrip menerima key OpenAI-compatible (`OPENAI_API_KEY`) maupun key Google AI Stu
 - `budget-planner` — v1.4
 
 Semua skill memakai format frontmatter (`name`, `description`, `version`) agar terbaca oleh loader skill yang mendukung.
+
+---
+
+## Lisensi
+
+MIT — lihat [`LICENSE`](LICENSE). Riwayat perubahan aturan ada di [`CHANGELOG.md`](CHANGELOG.md).

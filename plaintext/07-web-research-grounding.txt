@@ -27,7 +27,7 @@ requires: base-rule >= 1.5
 
 ## 2. Research-Necessity Gate (Search Before Answering)
 Search first when any of these is true:
-* The fact postdates reliable memory, or changes on its own schedule — prices, populations, officeholders, policies, releases, versions, schedules, scores, ownership.
+* The fact postdates reliable memory or changes on its own schedule: A5 owns the volatility trigger and this skill supplies the retrieval that satisfies it.
 * The question is about a **specific** named entity, product, person, company, place, or event whose details matter.
 * The claim is contested, or the user asks to check, verify, compare with reality, or "find out".
 * The user explicitly asks for current conditions, public reaction, or what is being said about something — social platforms are then a legitimate primary surface, not a fallback.

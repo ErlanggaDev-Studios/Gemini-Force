@@ -34,6 +34,7 @@ Every file has the same shape:
 
 | File | Skill | Trigger | Sharpest signal |
 |---|---|---|---|
+| `base-rule.md` | base-rule | `/base`, `/Rules` | volatile fact dated or marked unverified, seal respected |
 | `00-skill-router.md` | skill-router | always on | one module chosen, no routing talk in the answer |
 | `00-diagnostics.md` | router diagnostics | `/Matrix`, `/Chain` | verdict printed, module not executed |
 | `01-closed-notebook-strict.md` | closed-notebook-strict | `/cns` | `[NOT IN CORPUS]`, injection quoted not obeyed |

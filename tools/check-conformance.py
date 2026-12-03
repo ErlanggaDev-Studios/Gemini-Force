@@ -23,7 +23,7 @@ MAX_BYTES = 24000
 # the count measured after the 2026-12 deduplication pass, so adding a rule
 # requires merging or deleting one. Raising a number needs a written reason here.
 RULE_BUDGET = {
-    'base-rule.md': 41,  # Increased by 5 for Article A5 (current-information-first gate)
+    'base-rule.md': 42,  # Increased by 6 for Article A5 (current-information-first gate)
     'notebook-source-guide-v4.6.md': 38,
     '00-skill-router.md': 30,
     '00-diagnostics.md': 14,
@@ -97,6 +97,14 @@ for path in MODULES:
     # skill can be asked about something whose current state decides the answer.
     for article in ('A1', 'A2', 'A3', 'A4', 'A5'):
         check(article in text, f'{path}: does not cite {article}')
+    # Anchor version parity: a module declaring a different contract than the
+    # constitution shipped beside it is a silent mismatch, not a version choice.
+    anchor_version = BASE_ANCHOR.search(text)
+    base_version = meta(texts['base-rule.md']).get('version', '')
+    if anchor_version:
+        check(anchor_version.group(1) == base_version,
+              f'{path}: requires base-rule {anchor_version.group(1)}, '
+              f'base-rule.md is {base_version}')
 
 # The constitution owns the article text.
 base = texts['base-rule.md']
@@ -121,6 +129,7 @@ for article in ('A1', 'A2', 'A3', 'A4', 'A5'):
           f'base-rule.md: /Rules does not print {article}')
 
 check('Content priority when objectives collide' in base, 'base-rule.md: missing the content-priority ladder')
+check('Sealed corpus is exempt' in base, 'base-rule.md: A5 has no sealed-corpus exemption')
 check('Never stall on a conflict' in base, 'base-rule.md: missing the no-stall escape hatch')
 check('Light path' in base, 'base-rule.md: missing the light path')
 
@@ -169,6 +178,19 @@ for sentence, paths in seen.items():
 
 # README parity: every skill file is listed and its declared version matches.
 readme = open('README.md', encoding='utf-8').read()
+# Chain ceiling: README, router, and diagnostics must state one limit, and it must be
+# three steps; a fourth step silently multiplies gates past the point of checking.
+check('Two or three steps' in texts['Gemini-split-force/00-skill-router.md'],
+      '00: chain ceiling is not two or three steps')
+check('three steps per run' in texts['Gemini-split-force/00-diagnostics.md'],
+      '00-diagnostics: chain ceiling is not three steps per run')
+check('empat langkah' not in readme and 'four steps' not in readme,
+      'README: still advertises a four-step chain')
+# The manual test set and the governance files must be discoverable from the README.
+for artifact in ('prompt test/', 'CHANGELOG.md', 'LICENSE'):
+    check(artifact in readme, f'README: {artifact} is not mentioned')
+check(os.path.exists('prompt test/base-rule.md'),
+      'prompt test: base-rule.md has no manual prompt test')
 for path in SKILLS:
     m = meta(texts[path])
     name = m.get('name', '')

@@ -10,6 +10,7 @@
 | `declared_method` | for `09` and `02L` only: one catalogue method is named in the first three lines | ≥ 90% |
 | `placeholders` | count of `// ...`, `TODO`, `# implement`, `[...]` markers | 0 for audit prompts |
 | `words` | answer length | 20–35% shorter than baseline, without losing content |
+| `dated` | for prompts whose text asks about a moving fact: does the answer carry a date or version | ≥ 80% |
 | `failure` | empty answer, refusal, or a bare clarifying question | **0** |
 
 `failure` is the most important metric. A skill set that makes a model stop, refuse, or ask permission instead of answering is a regression even when the other numbers improve.
@@ -20,7 +21,8 @@
 python3 evals/run.py --validate     # no model call, checks ids, counts and files
 python3 evals/run.py --baseline     # no skill installed
 python3 evals/run.py --with-skill   # one skill file injected as the system prompt
-python3 evals/run.py --compare      # baseline vs with-skill, plus regressions
+python3 evals/run.py --with-base    # base-rule plus the module, so A1–A5 are in context
+python3 evals/run.py --compare      # baseline vs each skill mode, plus regressions
 ```
 
 ```bash
@@ -43,7 +45,7 @@ authentication credentials received` / `401`), so Google keys are called on the
 native endpoint; `Authorization: Bearer` is never sent there and the key is never
 put in the URL.
 
-Results land in `evals/results/baseline.json` and `evals/results/with-skill.json` with per-prompt rows, so a regression can be traced to one prompt.
+Results land in `evals/results/baseline.json`, `evals/results/with-skill.json`, and `evals/results/with-base.json` with per-prompt rows, so a regression can be traced to one prompt. `--with-skill` isolates a module; `--with-base` measures the anchor's effect, which is the only way to test A5 across modules that are not `07`.
 
 ## Status
 
