@@ -23,7 +23,7 @@ MAX_BYTES = 24000
 # the count measured after the 2026-12 deduplication pass, so adding a rule
 # requires merging or deleting one. Raising a number needs a written reason here.
 RULE_BUDGET = {
-    'base-rule.md': 36,
+    'base-rule.md': 41,  # Increased by 5 for Article A5 (current-information-first gate)
     'notebook-source-guide-v4.6.md': 38,
     '00-skill-router.md': 30,
     '00-diagnostics.md': 14,
@@ -86,20 +86,21 @@ for path in SKILLS:
     hard = text.count('[HARD]')
     check(1 <= hard <= HARD_CAP, f'{path}: {hard} [HARD] gates, must be 1..{HARD_CAP}')
 
-# Anchor contract: every split module cites the anchor at >= 1.3 and names the articles by ID.
+# Anchor contract: every split module cites the anchor at >= 1.5 and names the articles by ID.
 for path in MODULES:
     text = texts[path]
     anchor = BASE_ANCHOR.search(text)
     check(bool(anchor), f'{path}: missing "requires: base-rule >= X.Y"')
     if anchor:
-        check(float(anchor.group(1)) >= 1.3, f'{path}: requires base-rule < 1.3')
-    # A4 is universal: every skill can be handed a document, page, or note.
-    for article in ('A1', 'A2', 'A3', 'A4'):
+        check(float(anchor.group(1)) >= 1.5, f'{path}: requires base-rule < 1.5')
+    # A4 and A5 are universal: every skill can be handed supplied material, and every
+    # skill can be asked about something whose current state decides the answer.
+    for article in ('A1', 'A2', 'A3', 'A4', 'A5'):
         check(article in text, f'{path}: does not cite {article}')
 
 # The constitution owns the article text.
 base = texts['base-rule.md']
-for article in ('Article A1', 'Article A2', 'Article A3', 'Article A4'):
+for article in ('Article A1', 'Article A2', 'Article A3', 'Article A4', 'Article A5'):
     check(article in base, f'base-rule.md: missing {article} section')
 check('/Rules' in base, 'base-rule.md: missing /Rules print mode')
 # A truncated rule (bold title, no text) is a rule the model cannot obey.
@@ -115,8 +116,8 @@ for path in SKILLS:
 rules_line = next((line for line in base.splitlines()
                    if '`/Rules`' in line and 'Print' in line), '')
 check(bool(rules_line), 'base-rule.md: no /Rules print-mode rule')
-for article in ('A1', 'A2', 'A3', 'A4'):
-    check(article in rules_line or 'A1–A4' in rules_line,
+for article in ('A1', 'A2', 'A3', 'A4', 'A5'):
+    check(article in rules_line or 'A1–A5' in rules_line,
           f'base-rule.md: /Rules does not print {article}')
 
 check('Content priority when objectives collide' in base, 'base-rule.md: missing the content-priority ladder')

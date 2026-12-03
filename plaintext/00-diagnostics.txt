@@ -2,13 +2,13 @@
 name: skill-router-diagnostics
 description: Opt-in appendix to 00-skill-router.md holding the diagnostic modes (/Matrix, /Chain), their output architecture, the framing-ownership rules for runs, the contradiction case table, and the full seventeen-item gate. Load it only when a diagnostic token is typed.
 version: 1.0
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Router Diagnostics (Opt-In)
 ## 0. Core Execution Directive
 * **Opt-In Only:** this file is opened when the user types `/Matrix`, `/Intent-Matrix`, `/Chain`, or `/Chain-Plan`, or asks how the router classified something. It is never loaded for a normal message, and its absence never blocks routing.
 * **Silent by Default:** outside those tokens, none of this file appears in an answer — no matrix, no plan, no signal inventory, no alternative list.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Routing Rules Stay in the Router:** the threshold gate, routing table, tie-breaks, and chaining order are defined in `00-skill-router.md` and are referenced here, never re-decided.
 ## 1. Diagnostic Modes
 * **`/Matrix`** (full form: `/Intent-Matrix`): print the threshold verdict, the signal inventory, and the matched module with the alternatives considered and why they lost — then stop without executing the module.

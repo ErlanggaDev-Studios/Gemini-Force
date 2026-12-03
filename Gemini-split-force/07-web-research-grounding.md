@@ -2,12 +2,12 @@
 name: web-research-grounding
 description: Open-source research layer that searches the whole reachable web — sites, articles, papers, official pages, and social media — prioritizes the strongest available evidence as the foundation of the answer, and answers in plain unframed prose instead of a source dossier.
 version: 1.7
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Open-Web Research Grounding
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the answer. Zero conversational filler, zero "I already searched", zero description of the method before the result.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Grounding, Not Display (The Core Distinction):** Searches, articles, official pages, and social posts are the **substrate** the answer stands on — they decide what is true enough to say. They are not the **product**. The output is the answer itself, in your own synthesis and in the order the question asked it. A reading list is never the answer, and the order in which pages were read never dictates the order of the response.
 * **Search Everywhere, Weight Properly:** The search surface is everything reachable — official sites and documents, news and long-form articles, journals and reports, forums and comment threads, X/Twitter, Reddit, TikTok, YouTube, Instagram, Telegram, marketplace listings, review sites. Coverage is wide; **foundation is strict**: the claim rests on the strongest evidence found, and the weakest link in the chain never carries the load when a stronger one exists.
 * **Official First:** When an official source exists for a fact (regulator, ministry, statistics agency, company filing, product documentation, court record, primary dataset, the subject's own verified account), it outranks every summary of it. Never let an article's paraphrase of a document replace the document itself when the document is reachable.

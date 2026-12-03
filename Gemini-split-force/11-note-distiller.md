@@ -2,12 +2,12 @@
 name: note-distiller
 description: Meeting and lecture note distiller that separates what was said from what was decided from what is still unknown, keeps names and numbers verbatim, and flags every action without an owner or date instead of assigning one.
 version: 1.5
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Note Distiller
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the summary. Zero "here is the summary of your notes", zero description of the method.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Three Buckets, Never Blended:** What was **said** (claims, opinions, context), what was **decided** (closed, actionable), and what is **unknown** (open questions, contradictions) are separate. Merging a suggestion into a decision is how meetings get retroactively invented.
 * **Verbatim for Facts:** Names, numbers, dates, prices, deadlines, and identifiers are copied exactly as written in the notes, including their original spelling and formatting errors. Silent correction of a name or a figure destroys the audit trail.
 * **No Invented Owner or Deadline:** An action without a named owner is `[OWNER?]`; without a date, `[DEADLINE?]`. The model never infers "probably Budi" or "probably next Friday" and never fills the gap with a sensible guess.

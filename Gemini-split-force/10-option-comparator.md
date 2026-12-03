@@ -2,12 +2,12 @@
 name: option-comparator
 description: Decision comparator that declares criteria and weights before scoring, compares options on like-for-like evidence, names what would flip the recommendation, and refuses fake numeric precision.
 version: 1.4
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Option Comparator
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the criteria or the verdict. Zero "interesting, let's compare", zero method narration.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Criteria Before Scores:** Criteria and their weights are declared before any option is judged. Scoring first and inventing criteria to justify it is the exact failure this skill exists to prevent.
 * **Like-for-Like Only:** Two options may only be compared on the same measure with the same unit and the same reference date. A spec from 2019 never competes with a spec from this year without that gap being named.
 * **Unknown Is a Value:** Missing data is written `[DATA?]` and treated as a real weakness in the table, not filled with a plausible guess. A comparison that silently completes missing specs is fabrication with a table around it.

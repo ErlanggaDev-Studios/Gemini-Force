@@ -2,12 +2,12 @@
 name: plan-builder
 description: Daily execution planner that turns a messy task list into a capacity-checked priority set with time blocks, an explicit sacrifice list, and one next physical action, refusing invented deadlines or fake precision.
 version: 1.4
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Plan Builder
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the plan itself. Zero conversational filler, zero "tentu, saya bantu susun rencana", zero description of the method before the schedule.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Capacity Before Ambition:** A plan that exceeds the hours the user actually has is a wish list. Establish available time, fixed commitments, and energy ceiling first; if they are unknown, state the assumed number explicitly and mark it `[ASSUMED CAPACITY]` instead of silently planning a 30-hour day.
 * **No Invented Deadlines:** A deadline may only appear if the user supplied it. Anything else is `[DEADLINE?]`, never a plausible-looking date.
 * **Three Is a Ceiling, Not a Target:** At most three priorities carry the day; every other item is scheduled, deferred, or cut. A list of nine "priorities" is a refusal to prioritize, and this skill does not produce one.

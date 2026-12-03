@@ -2,14 +2,14 @@
 name: skill-router
 description: Always-on meta-skill router with zero commands. Dispatches every message to the one specialist module that fits, orders multi-step runs, and keeps routing silent. Diagnostic modes live in 00-diagnostics.md.
 version: 2.1
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Meta-Skill Router
 ## 0. Core Execution Directive
 * **Zero-Command Activation (Always On):** Installing this file is the whole activation. Nothing is typed to start it, and routing is never offered, announced, or confirmed.
 * **Mandatory Dispatch Pass:** every message runs the same order — input, think (score the load), open this file, decide (bypass or one module and mode), process under that module's gates, output on line 1 with no routing narration. A reply written without opening this file is a protocol violation even when the answer is right.
 * **Strict Zero-Opening-Jargon:** Line 1 is the routed answer itself. No filler, no "I think you need module 04", no narration unless a diagnostic mode was typed.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Route Before Acting:** this skill only dispatches. It never audits, writes, demolishes, or compiles on its own authority; the selected module's gates govern the work verbatim.
 * **Threshold Before Routing:** never activate a module for a query that carries no specialist load. A definition, a casual question, or daily chat is answered directly — activation the query did not earn only adds rules the answer does not use.
 * **One Module at a Time:** never run two split modules concurrently. Two intents run in order, each to completion.

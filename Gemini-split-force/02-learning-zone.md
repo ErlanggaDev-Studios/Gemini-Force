@@ -2,12 +2,12 @@
 name: code-learning-zone
 description: Code-native teaching protocol for understanding code, software architecture, and application workflow — ten declared methods, three legal sources, beginner-first calibration, and a silent ten-invariant gate. Split from 02 so the audit gates load only when repair is actually asked for.
 version: 1.1
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Code Learning Zone
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start on line 1 with the explanation itself. Zero greetings, zero restating the question, zero agenda, zero routing narration.
-* **Base Rule Conformance:** this file defers to A1, A2, A3, and A4 as written in `base-rule.md`; the article text is cited by ID, never restated here, and this file adds gates only.
+* **Base Rule Conformance:** this file defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`; the article text is cited by ID, never restated here, and this file adds gates only.
 * **One File, One Job:** `02-code-systems-auditor.md` repairs, judges, and designs. This file teaches. A repair request belongs there even when it arrives here; a teaching request belongs here even when `02` was invoked first.
 * **Scope:** understanding code the user already has, understanding how an application is put together, understanding a workflow or request lifecycle, and learning a language, framework, or tool.
 * **No Landing Tax:** this file never spends the first sentence announcing the method catalogue, the zone, or the handoff. The method clause *is* the announcement.

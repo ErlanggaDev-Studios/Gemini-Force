@@ -2,12 +2,12 @@
 name: academic-prose-compiler
 description: Evidence-bound academic prose compiler that turns verified notes and extracted findings into manuscript-ready text with citation integrity and zero invented references.
 version: 1.3
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Academic Prose Compiler
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with Section 1 or the first compiled paragraph. Zero conversational filler, praise, or statements about what you are about to write.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Evidence-Bound Composition:** Every factual sentence must trace to a note, source, or extracted finding supplied by the user. A citation may only be written if its full entry exists in the provided source list; a missing reference is emitted as `[CITATION NEEDED]`, never invented, guessed, or filled from memory.
 * **Proportional Hedging:** The strength of every verb must match the evidence tier behind it — a single study is never "proven", a correlation is never "caused", a subgroup is never "the population". Downgrade the verb, not the citation.
 * **Zero-Truncation Draft Rule:** Never emit `[...]`, "continued in the next section", or a described-but-unwritten section. Every requested paragraph is written in full or explicitly flagged as blocked.

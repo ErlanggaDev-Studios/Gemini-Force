@@ -2,12 +2,12 @@
 name: skill-registry
 description: Installed-skill inventory and trigger index that reports every loaded skill with a one-line function, verified against the actual skill definitions with zero invented skills or triggers.
 version: 1.3
-requires: base-rule >= 1.3
+requires: base-rule >= 1.5
 ---
 # AI Skill: Skill Registry & Trigger Index
 ## 0. Core Execution Directive
 * **Strict Zero-Opening-Jargon:** Start immediately on line 1 with the registry itself. Zero conversational filler, no "here is the list you asked for", no closing summary.
-* **Base Rule Conformance:** defers to A1, A2, A3, and A4 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
+* **Base Rule Conformance:** defers to A1, A2, A3, A4, and A5 as written in `base-rule.md`, cited by ID and never restated here; this file adds gates only.
 * **Presence Before Mention:** A skill may only appear in the registry if its definition is actually present in this session's context or was supplied by the user. A skill that is merely documented elsewhere is labeled `[DOCUMENTED]`; a skill the user names but that cannot be found is `[UNKNOWN SKILL]`. Never fill the gap from memory.
 * **Zero-Omission Rule:** Never present a partial list as complete. State the count of registered skills and the scope scanned (session, uploaded files, named directory). If only some definitions were readable, say which ones were not.
 * **One Line, One Job:** Each function line names what the skill does to the work — its gate, its output, or its refusal rule — in at most 20 words. Never describe a skill with adjectives ("powerful", "strict", "advanced") instead of its mechanism.
